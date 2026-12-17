@@ -1,0 +1,1586 @@
+{
+  "versao": "2026.12-rascunho-1",
+  "atualizadoEm": "2026-12-17",
+  "aviso": "BASE INICIAL DE EXEMPLO. Todos os valores, números de item e enquadramentos estão marcados como A VALIDAR e devem ser conferidos pelo especialista com o texto oficial do Decreto Estadual nº 69.118/2024 e das Instruções Técnicas do CBPMESP em vigor antes do uso com clientes.",
+  "fontes": [
+    {
+      "id": "DEC-69118",
+      "sigla": "Decreto 69.118/2024",
+      "titulo": "Decreto Estadual nº 69.118/2024 – Regulamento de Segurança Contra Incêndios das edificações e áreas de risco do Estado de São Paulo",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-01",
+      "sigla": "IT 01",
+      "titulo": "Procedimentos administrativos",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-03",
+      "sigla": "IT 03",
+      "titulo": "Terminologia de segurança contra incêndio",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-11",
+      "sigla": "IT 11",
+      "titulo": "Saídas de emergência",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-14",
+      "sigla": "IT 14",
+      "titulo": "Carga de incêndio nas edificações e áreas de risco",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-18",
+      "sigla": "IT 18",
+      "titulo": "Iluminação de emergência",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-19",
+      "sigla": "IT 19",
+      "titulo": "Sistemas de detecção e alarme de incêndio",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-20",
+      "sigla": "IT 20",
+      "titulo": "Sinalização de emergência",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-21",
+      "sigla": "IT 21",
+      "titulo": "Sistema de proteção por extintores de incêndio",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-28",
+      "sigla": "IT 28",
+      "titulo": "Manipulação, armazenamento, comercialização e utilização de gás liquefeito de petróleo (GLP)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-41",
+      "sigla": "IT 41",
+      "titulo": "Inspeção visual em instalações elétricas de baixa tensão (inclui SAVE – sistemas de alimentação de veículos elétricos)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "IT-42",
+      "sigla": "IT 42",
+      "titulo": "Projeto Técnico Simplificado (PTS)",
+      "status": "A VALIDAR"
+    }
+  ],
+  "ocupacoes": [
+    {
+      "id": "res_uni",
+      "categoria": "residencial_uni",
+      "nome": "Casa (unifamiliar)",
+      "grupo": "A",
+      "divisao": "A-1",
+      "descricao": "Habitação unifamiliar",
+      "cargaIncendio": 300,
+      "icone": "casa",
+      "referencia": "Decreto 69.118/2024 – tabela de classificação das ocupações; IT 14 – anexo de cargas (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "res_multi",
+      "categoria": "residencial_multi",
+      "nome": "Condomínio / prédio residencial",
+      "grupo": "A",
+      "divisao": "A-2",
+      "descricao": "Habitação multifamiliar",
+      "cargaIncendio": 300,
+      "icone": "predio",
+      "referencia": "Decreto 69.118/2024 – tabela de classificação das ocupações; IT 14 – anexo de cargas (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "loja",
+      "categoria": "comercial",
+      "nome": "Loja / varejo",
+      "grupo": "C",
+      "divisao": "C-2",
+      "descricao": "Comércio com média e alta carga de incêndio",
+      "cargaIncendio": 500,
+      "icone": "loja",
+      "referencia": "Decreto 69.118/2024 – tabela de classificação; IT 14 – anexo (A VALIDAR: carga varia com o produto vendido)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "mercado",
+      "categoria": "comercial",
+      "nome": "Mercado / mercearia",
+      "grupo": "C",
+      "divisao": "C-2",
+      "descricao": "Comércio varejista de alimentos e utilidades",
+      "cargaIncendio": 700,
+      "icone": "mercado",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "farmacia",
+      "categoria": "comercial",
+      "nome": "Farmácia / drogaria",
+      "grupo": "C",
+      "divisao": "C-2",
+      "descricao": "Comércio varejista",
+      "cargaIncendio": 500,
+      "icone": "farmacia",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "escritorio",
+      "categoria": "comercial",
+      "nome": "Escritório",
+      "grupo": "D",
+      "divisao": "D-1",
+      "descricao": "Local para prestação de serviço profissional ou condução de negócios",
+      "cargaIncendio": 700,
+      "icone": "escritorio",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "salao_beleza",
+      "categoria": "comercial",
+      "nome": "Salão de beleza / barbearia",
+      "grupo": "D",
+      "divisao": "D-1",
+      "descricao": "Prestação de serviço pessoal (A VALIDAR: conferir divisão no Decreto)",
+      "cargaIncendio": 200,
+      "icone": "salao",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "clinica",
+      "categoria": "comercial",
+      "nome": "Clínica / consultório",
+      "grupo": "H",
+      "divisao": "H-6",
+      "descricao": "Clínica e consultório médico ou odontológico",
+      "cargaIncendio": 200,
+      "icone": "clinica",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "restaurante",
+      "categoria": "comercial",
+      "nome": "Restaurante / lanchonete / bar",
+      "grupo": "F",
+      "divisao": "F-8",
+      "descricao": "Local para refeição",
+      "cargaIncendio": 300,
+      "icone": "restaurante",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "oficina",
+      "categoria": "comercial",
+      "nome": "Oficina mecânica / manutenção",
+      "grupo": "G",
+      "divisao": "G-4",
+      "descricao": "Serviço de conservação, manutenção e reparos",
+      "cargaIncendio": 300,
+      "icone": "oficina",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "deposito",
+      "categoria": "comercial",
+      "nome": "Depósito / galpão",
+      "grupo": "J",
+      "divisao": "J-3",
+      "descricao": "Depósito com média carga de incêndio (A VALIDAR: J-1 a J-4 conforme o material)",
+      "cargaIncendio": 800,
+      "icone": "deposito",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "academia",
+      "categoria": "comercial",
+      "nome": "Academia",
+      "grupo": "E",
+      "divisao": "E-3",
+      "descricao": "Espaço para cultura física",
+      "cargaIncendio": 300,
+      "icone": "academia",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "escola",
+      "categoria": "comercial",
+      "nome": "Escola / curso",
+      "grupo": "E",
+      "divisao": "E-1",
+      "descricao": "Escola em geral",
+      "cargaIncendio": 300,
+      "icone": "escola",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "hotel",
+      "categoria": "comercial",
+      "nome": "Hotel / pousada",
+      "grupo": "B",
+      "divisao": "B-1",
+      "descricao": "Hotel e assemelhado",
+      "cargaIncendio": 500,
+      "icone": "hotel",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    {
+      "id": "igreja",
+      "categoria": "comercial",
+      "nome": "Igreja / templo",
+      "grupo": "F",
+      "divisao": "F-2",
+      "descricao": "Local religioso",
+      "cargaIncendio": 200,
+      "icone": "igreja",
+      "referencia": "Decreto 69.118/2024; IT 14 (A VALIDAR)",
+      "status": "A VALIDAR"
+    }
+  ],
+  "classificacao": {
+    "riscoPorCarga": {
+      "faixas": [
+        {
+          "ate": 300,
+          "nivel": "baixo",
+          "nome": "Risco baixo"
+        },
+        {
+          "ate": 1200,
+          "nivel": "medio",
+          "nome": "Risco médio"
+        },
+        {
+          "ate": null,
+          "nivel": "alto",
+          "nome": "Risco alto"
+        }
+      ],
+      "referencia": "IT 14 / Decreto 69.118/2024 – classificação quanto à carga de incêndio (MJ/m²) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "altura": {
+      "faixas": [
+        {
+          "ate": 0,
+          "tipo": "I",
+          "nome": "Edificação térrea"
+        },
+        {
+          "ate": 6,
+          "tipo": "II",
+          "nome": "Edificação baixa (H ≤ 6 m)"
+        },
+        {
+          "ate": 12,
+          "tipo": "III",
+          "nome": "Média altura (6 < H ≤ 12 m)"
+        },
+        {
+          "ate": 23,
+          "tipo": "IV",
+          "nome": "Medianamente alta (12 < H ≤ 23 m)"
+        },
+        {
+          "ate": 30,
+          "tipo": "V",
+          "nome": "Alta (23 < H ≤ 30 m)"
+        },
+        {
+          "ate": null,
+          "tipo": "VI",
+          "nome": "Muito alta (H > 30 m)"
+        }
+      ],
+      "referencia": "Decreto 69.118/2024 – classificação quanto à altura; IT 03 – definição de altura da edificação (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "processos": [
+      {
+        "id": "isento",
+        "condicao": {
+          "categorias": [
+            "residencial_uni"
+          ]
+        },
+        "nome": "Não exige licenciamento no Corpo de Bombeiros",
+        "descricao": "Residência unifamiliar não precisa de AVCB/CLCB. Todo o diagnóstico é recomendação preventiva.",
+        "referencia": "Decreto 69.118/2024 – edificações dispensadas (A VALIDAR)",
+        "status": "A VALIDAR"
+      },
+      {
+        "id": "pts",
+        "condicao": {
+          "areaMax": 750,
+          "alturaMax": 12
+        },
+        "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
+        "descricao": "Edificação de menor porte: regularização pelo processo simplificado, resultando no Certificado de Licença do Corpo de Bombeiros (CLCB).",
+        "referencia": "IT 42 / IT 01 – limites de área e altura (A VALIDAR)",
+        "status": "A VALIDAR"
+      },
+      {
+        "id": "pt",
+        "condicao": {},
+        "nome": "Projeto Técnico (PT) → AVCB",
+        "descricao": "Edificação acima dos limites do PTS: exige projeto técnico elaborado por profissional habilitado e vistoria para emissão do AVCB.",
+        "referencia": "IT 01 – procedimentos administrativos (A VALIDAR)",
+        "status": "A VALIDAR"
+      }
+    ]
+  },
+  "pesosNota": {
+    "descricao": "Nota = fatorConformidade × (falhas ponderadas ÷ total ponderado) + riscos presentes (até maxRiscos), que pesam mais quando há falhas. Exigências ligadas à vida pesam pesoVida, obrigatórias pesoObrigatoria e recomendações pesoRecomendada; itens conformes aumentam o total e assim reduzem a nota.",
+    "pesoVida": 3,
+    "pesoObrigatoria": 2,
+    "pesoRecomendada": 1,
+    "pesoEquipamento": 1,
+    "severidade": {
+      "vermelho": 1,
+      "azulExigenciaEmCasa": 0.8,
+      "azulRecomendacao": 0.4,
+      "amarelo": 0.5,
+      "amareloGraveEmCasa": 0.75
+    },
+    "fatorConformidade": 70,
+    "maxRiscos": 30,
+    "riscos": {
+      "oleo": 6,
+      "glp": 8,
+      "painel_eletrico": 4,
+      "veiculo_eletrico": 6,
+      "carregador_ve": 5,
+      "solar_baterias": 6,
+      "powerbanks": 3,
+      "material_combustivel": 6,
+      "inflamaveis": 8
+    },
+    "faixas": [
+      {
+        "ate": 24,
+        "nivel": "Baixo"
+      },
+      {
+        "ate": 49,
+        "nivel": "Moderado"
+      },
+      {
+        "ate": 74,
+        "nivel": "Alto"
+      },
+      {
+        "ate": 100,
+        "nivel": "Crítico"
+      }
+    ]
+  },
+  "verificacoesItem": {
+    "vencido": {
+      "cor": "vermelho",
+      "prioridade": "imediato",
+      "titulo": "Validade / recarga vencida",
+      "explicacao": "Um equipamento com prazo vencido pode não funcionar na hora do incêndio. Precisa de recarga, inspeção ou troca por empresa registrada.",
+      "referencia": "IT 21 – manutenção e inspeção (item a confirmar); ABNT NBR 12962, citada pela IT 21 (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "vencendo": {
+      "cor": "amarelo",
+      "dias": 60,
+      "prioridade": "curto",
+      "titulo": "Validade próxima do vencimento",
+      "explicacao": "O prazo vence nos próximos dias. Programe a recarga ou inspeção para não ficar descoberto.",
+      "referencia": "IT 21 – manutenção (item a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "semInmetro": {
+      "cor": "vermelho",
+      "prioridade": "imediato",
+      "titulo": "Sem selo do Inmetro",
+      "explicacao": "Extintores precisam ter o selo de conformidade do Inmetro. Sem ele, não há garantia de que o equipamento funciona.",
+      "referencia": "IT 21 – requisitos dos extintores (item a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "obstruido": {
+      "cor": "vermelho",
+      "prioridade": "imediato",
+      "titulo": "Equipamento obstruído",
+      "explicacao": "O equipamento precisa estar livre e visível. Se algo estiver na frente, ninguém consegue pegar ou ver em uma emergência.",
+      "referencia": "IT 21 e IT 20 – instalação e visibilidade (itens a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "estadoRuim": {
+      "cor": "vermelho",
+      "prioridade": "imediato",
+      "titulo": "Estado ruim",
+      "explicacao": "Danos, corrosão, lacre rompido ou manômetro fora da faixa indicam que o equipamento pode falhar. Precisa ser substituído ou revisado.",
+      "referencia": "IT 21 – inspeção (item a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "estadoRegular": {
+      "cor": "amarelo",
+      "prioridade": "curto",
+      "titulo": "Precisa de manutenção",
+      "explicacao": "O equipamento existe, mas apresenta desgaste. Recomenda-se manutenção preventiva.",
+      "referencia": "IT 21 – inspeção (item a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "semSinalizacao": {
+      "cor": "amarelo",
+      "prioridade": "curto",
+      "titulo": "Sem sinalização",
+      "explicacao": "Cada equipamento de combate deve ter placa indicando onde ele está, para ser encontrado rapidamente.",
+      "referencia": "IT 20 – sinalização de equipamentos (item a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "alturaFora": {
+      "cor": "amarelo",
+      "prioridade": "curto",
+      "titulo": "Altura de instalação fora do padrão",
+      "explicacao": "O equipamento está instalado em altura diferente da indicada. Precisa ser reposicionado.",
+      "referencia": "IT 21 / IT 20 – altura de instalação (itens a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    },
+    "alturas": {
+      "extintor": {
+        "max": 1.6,
+        "rotulo": "altura da alça (m)",
+        "texto": "alça no máximo a 1,60 m do piso (A VALIDAR)"
+      },
+      "placa_equipamento": {
+        "min": 1.8,
+        "rotulo": "altura da base da placa (m)",
+        "texto": "base da placa a cerca de 1,80 m do piso (A VALIDAR)"
+      },
+      "placa_saida": {
+        "min": 1.8,
+        "rotulo": "altura da base da placa (m)",
+        "texto": "acima da porta ou a partir de 1,80 m (A VALIDAR)"
+      }
+    },
+    "naoFotoluminescente": {
+      "cor": "amarelo",
+      "prioridade": "curto",
+      "titulo": "Placa não fotoluminescente",
+      "explicacao": "Placas de saída e de equipamentos devem brilhar no escuro (fotoluminescentes) para serem vistas quando falta energia ou há fumaça.",
+      "referencia": "IT 20 – características das placas (item a confirmar) (A VALIDAR)",
+      "status": "A VALIDAR"
+    }
+  },
+  "regras": [
+    {
+      "id": "EXT-001",
+      "equipamento": "extintor",
+      "titulo": "Mínimo de extintores por pavimento",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "edificacao"
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_abc",
+          "extintor_ap",
+          "extintor_co2"
+        ],
+        "minimoPorPavimento": 2,
+        "excecaoAreaPavimentoAte": 50,
+        "quantidadeExcecao": 1,
+        "texto": "Pelo menos 2 extintores por pavimento (1 se o pavimento tiver até 50 m²)",
+        "sugestao": {
+          "equipamento": "extintor_abc",
+          "descricao": "Extintor ABC 4 kg (2-A:20-B:C)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 21 – número mínimo de unidades por pavimento (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Cada andar precisa ter extintores suficientes para que qualquer pessoa alcance um rapidamente no início do fogo.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-002",
+      "equipamento": "extintor",
+      "titulo": "Proteção para fogo classe A (sólidos) conforme a área",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "edificacao"
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_abc",
+          "extintor_ap"
+        ],
+        "areaPorUnidade": {
+          "baixo": 500,
+          "medio": 250,
+          "alto": 150
+        },
+        "distanciaMaxima": {
+          "baixo": 25,
+          "medio": 20,
+          "alto": 15
+        },
+        "capacidade": {
+          "baixo": "2-A",
+          "medio": "3-A",
+          "alto": "4-A"
+        },
+        "texto": "Unidades para fogo classe A em número suficiente para a área e a distância máxima a percorrer",
+        "sugestao": {
+          "equipamento": "extintor_abc",
+          "descricao": "Extintor ABC 4 kg ou Água Pressurizada 10 L"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 21 – capacidade extintora e distância máxima a percorrer por risco (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Papel, madeira, tecido e móveis queimam como fogo classe A. A norma limita a distância até o extintor mais próximo: quanto maior a carga de incêndio, menor a distância.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-003",
+      "equipamento": "extintor",
+      "titulo": "Proteção para fogo classes B e C (líquidos e eletricidade)",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "edificacao"
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_abc",
+          "extintor_co2"
+        ],
+        "minimoPorPavimento": 1,
+        "capacidade": "20-B:C",
+        "texto": "Pelo menos 1 extintor para classes B e C por pavimento",
+        "sugestao": {
+          "equipamento": "extintor_abc",
+          "descricao": "Extintor ABC 4 kg ou CO₂ 6 kg"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 21 – proteção por classe de fogo (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Fogo em líquidos (classe B) e em equipamentos energizados (classe C) não pode ser combatido com água. É preciso um extintor adequado por andar.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-004",
+      "equipamento": "extintor",
+      "titulo": "Extintor próximo ao quadro / painel elétrico",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo_risco",
+        "riscos": [
+          "painel_eletrico"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_co2",
+          "extintor_abc"
+        ],
+        "quantidadeMinima": 1,
+        "capacidade": "C",
+        "texto": "1 extintor para classe C (CO₂ ou ABC) próximo ao quadro elétrico",
+        "sugestao": {
+          "equipamento": "extintor_co2",
+          "descricao": "Extintor CO₂ 6 kg (não deixa resíduo em equipamentos)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 21 – proteção de riscos específicos (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Curto-circuito é uma das principais causas de incêndio. Perto do quadro deve haver extintor que possa ser usado em eletricidade, sem risco de choque.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-005",
+      "equipamento": "extintor",
+      "titulo": "Extintor próximo aos botijões / central de GLP",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo_risco",
+        "riscos": [
+          "glp"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_abc",
+          "extintor_co2"
+        ],
+        "quantidadeMinima": 1,
+        "capacidade": "20-B:C",
+        "texto": "1 extintor classe B:C próximo ao GLP, em local de fácil acesso e fora do abrigo",
+        "sugestao": {
+          "equipamento": "extintor_abc",
+          "descricao": "Extintor ABC 6 kg (20-B:C)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 21 e IT 28 – proteção de recipientes de GLP (itens a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Vazamento de gás pode virar fogo em segundos. Um extintor perto do botijão (mas fora do abrigo) permite agir antes que o fogo se espalhe.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-006",
+      "equipamento": "extintor_k",
+      "titulo": "Extintor classe K na cozinha profissional com óleo",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "cozinha_industrial"
+        ],
+        "riscos": [
+          "oleo"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_k"
+        ],
+        "quantidadeMinima": 1,
+        "capacidade": "K",
+        "texto": "1 extintor classe K junto às fritadeiras / chapas",
+        "sugestao": {
+          "equipamento": "extintor_k",
+          "descricao": "Extintor Classe K 6 L (acetato de potássio)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 21 – cozinhas com óleo e gordura (item a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Óleo de fritura pegando fogo não se apaga com água nem com pó comum: o fogo volta. O extintor classe K forma uma camada que abafa e resfria o óleo.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-007",
+      "equipamento": "extintor",
+      "titulo": "Extintor B:C na cozinha profissional",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "cozinha_industrial"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_abc",
+          "extintor_co2"
+        ],
+        "quantidadeMinima": 1,
+        "capacidade": "20-B:C",
+        "texto": "1 extintor ABC ou CO₂ na cozinha",
+        "sugestao": {
+          "equipamento": "extintor_abc",
+          "descricao": "Extintor ABC 4 kg"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 21 – proteção por classe de fogo (item a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "A cozinha reúne gás, eletricidade e calor. É o ambiente com maior chance de início de incêndio e precisa de extintor no próprio local.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-101",
+      "equipamento": "extintor",
+      "titulo": "Extintor ABC na cozinha da residência",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "cozinha"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_abc",
+          "extintor_co2"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 extintor ABC na cozinha ou na saída dela",
+        "sugestao": {
+          "equipamento": "extintor_abc",
+          "descricao": "Extintor ABC 4 kg com suporte de parede"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva – não exigida nas ITs para unidades residenciais (A VALIDAR)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "A maioria dos incêndios em casa começa na cozinha. Um extintor ABC perto dela permite apagar o fogo no início, antes que ele atinja o resto da casa.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-102",
+      "equipamento": "extintor_k",
+      "titulo": "Extintor classe K na cozinha com fritura",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "cozinha"
+        ],
+        "riscos": [
+          "oleo"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_k"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 extintor classe K pequeno para óleo de cozinha",
+        "sugestao": {
+          "equipamento": "extintor_k",
+          "descricao": "Extintor Classe K 2 L ou 6 L"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Panela com óleo em chamas é perigosa: jogar água causa uma explosão de fogo. O extintor classe K é o mais seguro para esse tipo de fogo.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "EXT-103",
+      "equipamento": "extintor_litio",
+      "titulo": "Extintor para baterias de íon-lítio",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo_risco",
+        "riscos": [
+          "veiculo_eletrico",
+          "carregador_ve",
+          "solar_baterias"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "extintor_litio"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 extintor específico para baterias de lítio no local de recarga",
+        "sugestao": {
+          "equipamento": "extintor_litio",
+          "descricao": "Extintor para baterias de íon-lítio (AVD/encapsulante) 6 L"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva – sem exigência específica nas ITs cadastradas (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Bateria de lítio em chamas se reacende e libera gases tóxicos. Extintores comuns têm pouca eficácia; os específicos resfriam e isolam a bateria.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "DET-001",
+      "equipamento": "detector_fumaca",
+      "titulo": "Detecção de incêndio em hospedagem",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "ocupacoes": [
+          "hotel"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "quarto",
+          "corredor",
+          "sala",
+          "escritorio",
+          "estoque"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "detector_fumaca"
+        ],
+        "quantidadeMinima": 1,
+        "areaPorUnidade": 81,
+        "texto": "Detector em cada ambiente (aprox. 1 a cada 81 m²)",
+        "sugestao": {
+          "equipamento": "detector_fumaca",
+          "descricao": "Detector de fumaça (endereçável ou autônomo, conforme projeto)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "Decreto 69.118/2024 – tabela de exigências do grupo B; IT 19 – área de cobertura (itens a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Hóspedes dormem em local que não conhecem. O detector avisa cedo, enquanto ainda há tempo de sair.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "DET-002",
+      "equipamento": "detector_fumaca",
+      "titulo": "Detecção de incêndio em edificações de maior porte",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "areaMin": 750.01,
+        "escopo": "comodo",
+        "comodos": [
+          "salao_vendas",
+          "escritorio",
+          "estoque",
+          "corredor"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "detector_fumaca"
+        ],
+        "quantidadeMinima": 1,
+        "areaPorUnidade": 81,
+        "texto": "Sistema de detecção nas áreas (conferir exigência para a divisão)",
+        "sugestao": {
+          "equipamento": "detector_fumaca",
+          "descricao": "Detector de fumaça"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "Decreto 69.118/2024 – tabela de exigências para área > 750 m² (A VALIDAR: depende da divisão e da altura); IT 19",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Em edificações maiores, o fogo pode começar em um lugar sem ninguém por perto. A detecção automática dá o alarme logo no início.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "DET-101",
+      "equipamento": "detector_fumaca",
+      "titulo": "Detector de fumaça em cada quarto",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "quarto"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "detector_fumaca"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 detector de fumaça autônomo no teto de cada quarto",
+        "sugestao": {
+          "equipamento": "detector_fumaca",
+          "descricao": "Detector de fumaça autônomo com bateria de longa duração"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva – não exigida para unidades residenciais (A VALIDAR)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Quem está dormindo não sente o cheiro da fumaça. A maioria das mortes em incêndios residenciais acontece à noite, por inalação de fumaça. O detector acorda a família a tempo.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "DET-102",
+      "equipamento": "detector_fumaca",
+      "titulo": "Detector de fumaça na sala e no corredor",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "sala",
+          "corredor"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "detector_fumaca"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 detector na sala e no corredor que dá acesso aos quartos",
+        "sugestao": {
+          "equipamento": "detector_fumaca",
+          "descricao": "Detector de fumaça autônomo"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva (A VALIDAR)",
+      "prioridade": "melhoria",
+      "vidaEmRisco": false,
+      "explicacao": "Detectores no caminho até os quartos dão o aviso antes de a fumaça chegar onde as pessoas dormem.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "DET-103",
+      "equipamento": "detector_fumaca",
+      "titulo": "Detector no local de recarga de baterias",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo_risco",
+        "riscos": [
+          "veiculo_eletrico",
+          "carregador_ve",
+          "solar_baterias",
+          "powerbanks"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "detector_fumaca"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 detector de fumaça onde as baterias ficam carregando",
+        "sugestao": {
+          "equipamento": "detector_fumaca",
+          "descricao": "Detector de fumaça autônomo"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Baterias costumam pegar fogo durante a recarga, muitas vezes à noite. O detector dá o alarme logo no começo.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ILU-001",
+      "equipamento": "iluminacao_emergencia",
+      "titulo": "Iluminação de emergência nas rotas de fuga",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "corredor",
+          "escada"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "iluminacao_emergencia"
+        ],
+        "quantidadeMinima": 1,
+        "areaPorUnidade": 60,
+        "texto": "Pontos de luz de emergência ao longo da rota (espaçamento máximo de 15 m, autonomia mínima de 1 h)",
+        "sugestao": {
+          "equipamento": "iluminacao_emergencia",
+          "descricao": "Luminária de emergência LED (autonomia ≥ 1 h)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 18 – distribuição, iluminância e autonomia (itens a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Durante um incêndio a energia costuma cair e a fumaça escurece o ambiente. A iluminação de emergência acende sozinha e mostra o caminho até a saída.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ILU-002",
+      "equipamento": "iluminacao_emergencia",
+      "titulo": "Iluminação de emergência nos ambientes de trabalho e atendimento",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "salao_vendas",
+          "escritorio",
+          "cozinha_industrial",
+          "estoque"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "iluminacao_emergencia"
+        ],
+        "quantidadeMinima": 1,
+        "areaPorUnidade": 100,
+        "texto": "Iluminação de emergência que permita sair do ambiente com segurança",
+        "sugestao": {
+          "equipamento": "iluminacao_emergencia",
+          "descricao": "Luminária de emergência LED (autonomia ≥ 1 h)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 18 – áreas a iluminar (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Clientes e funcionários precisam enxergar a saída mesmo sem energia elétrica.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ILU-101",
+      "equipamento": "iluminacao_emergencia",
+      "titulo": "Luminária de emergência na escada e no corredor",
+      "condicao": {
+        "categorias": [
+          "residencial_uni"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "escada",
+          "corredor"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "iluminacao_emergencia"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 luminária de emergência de tomada",
+        "sugestao": {
+          "equipamento": "iluminacao_emergencia",
+          "descricao": "Luminária de emergência LED de tomada"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva (A VALIDAR)",
+      "prioridade": "melhoria",
+      "vidaEmRisco": false,
+      "explicacao": "Se faltar energia durante um incêndio à noite, a luminária ajuda a família a descer a escada e sair sem tropeçar.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "SIN-001",
+      "equipamento": "placa_saida",
+      "titulo": "Sinalização de saída e rota de fuga",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "corredor",
+          "escada",
+          "salao_vendas"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "placa_saida"
+        ],
+        "quantidadeMinima": 1,
+        "areaPorUnidade": 60,
+        "texto": "Placas fotoluminescentes indicando a saída e o sentido da rota (a cada 15 m, aprox.)",
+        "sugestao": {
+          "equipamento": "placa_saida",
+          "descricao": "Placa fotoluminescente de saída / rota de fuga"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 20 – sinalização de orientação e salvamento (itens a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Com fumaça e pânico, as pessoas se perdem. As placas que brilham no escuro mostram o caminho mais curto até a saída.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "SIN-002",
+      "equipamento": "placa_equipamento",
+      "titulo": "Sinalização dos equipamentos de combate",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "edificacao"
+      },
+      "exigencia": {
+        "aceita": [
+          "placa_equipamento"
+        ],
+        "quantidadeIgualAoTotalDe": [
+          "extintor_abc",
+          "extintor_ap",
+          "extintor_co2",
+          "extintor_k",
+          "extintor_litio"
+        ],
+        "texto": "1 placa de identificação acima de cada extintor",
+        "sugestao": {
+          "equipamento": "placa_equipamento",
+          "descricao": "Placa fotoluminescente de extintor"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 20 – sinalização de equipamentos (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "A placa mostra de longe onde está o extintor, mesmo que haja algo na frente dele.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "SIN-003",
+      "equipamento": "placa_alerta",
+      "titulo": "Placa de alerta nos locais de risco",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo_risco",
+        "riscos": [
+          "glp",
+          "painel_eletrico",
+          "inflamaveis",
+          "carregador_ve"
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "placa_alerta"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "Placa de alerta (ex.: risco de choque, inflamável, proibido fumar)",
+        "sugestao": {
+          "equipamento": "placa_alerta",
+          "descricao": "Placa de alerta (choque elétrico / inflamável / proibido fumar)"
+        }
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 20 – sinalização de alerta (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "A placa de alerta avisa quem passa pelo local de que ali existe um risco específico e o que não deve ser feito.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "SAI-001",
+      "equipamento": "verificacao",
+      "titulo": "Rotas de fuga desobstruídas",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "Corredores, escadas e portas de saída estão livres de objetos, trancas e mercadorias?",
+        "texto": "Rotas de fuga sempre livres e portas de saída destrancadas durante o uso"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 11 – saídas de emergência (item a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Em um incêndio, cada segundo conta. Uma caixa no corredor ou uma porta trancada pode impedir a saída das pessoas.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "SAI-002",
+      "equipamento": "verificacao",
+      "titulo": "Largura das saídas compatível com a lotação",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "Portas, corredores e escadas têm largura de pelo menos 1,20 m (ou a calculada pela lotação)?",
+        "texto": "Largura mínima das saídas calculada pela população (unidade de passagem)"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 11 – dimensionamento das saídas (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Se a saída for estreita para a quantidade de pessoas, forma-se um funil e as pessoas ficam presas.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "SAI-003",
+      "equipamento": "verificacao",
+      "titulo": "Portas de saída abrem facilmente no sentido da fuga",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "lotacaoMin": 50,
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "As portas de saída abrem para fora (sentido da fuga) e sem necessidade de chave?",
+        "texto": "Portas abrindo no sentido do fluxo de saída, com abertura simples (barra antipânico quando exigido)"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 11 – portas nas rotas de saída (item a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Com muita gente empurrando, uma porta que abre para dentro trava. A porta precisa abrir para fora e sem chave.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "GLP-001",
+      "equipamento": "verificacao",
+      "titulo": "Botijões de GLP em local ventilado",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "glp"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "Os botijões ficam em área ventilada, fora de armário fechado, longe de ralos, tomadas e fontes de calor?",
+        "texto": "Recipientes em local ventilado, sobre piso firme, afastados de ralos, fontes de ignição e aberturas para níveis inferiores"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 28 – instalação de recipientes (item a confirmar)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "O gás de cozinha é mais pesado que o ar e se acumula em lugares fechados ou baixos. Basta uma faísca para uma explosão.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "GLP-002",
+      "equipamento": "verificacao",
+      "titulo": "Mangueira e regulador de gás dentro da validade",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "glp"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "A mangueira e o regulador têm selo do Inmetro, estão dentro da validade e sem ressecamento?",
+        "texto": "Mangueira e regulador certificados, dentro do prazo de validade impresso"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 28 – componentes da instalação (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "A mangueira resseca com o tempo e começa a vazar. A validade vem impressa nela e precisa ser respeitada.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "GLP-003",
+      "equipamento": "verificacao",
+      "titulo": "Abrigo / central de GLP para quantidades maiores",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "glp"
+        ],
+        "glpKgMin": 26.01
+      },
+      "exigencia": {
+        "pergunta": "Existe abrigo ou central de GLP construído conforme a IT 28 (ventilado, sinalizado e com afastamentos)?",
+        "texto": "Acima de 2 botijões P13 (26 kg), os recipientes devem ficar em abrigo ou central de GLP"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 28 – limites de armazenamento e abrigos (item e limite a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Quanto mais gás armazenado, maior o estrago em caso de vazamento. Acima de certa quantidade, a norma exige um abrigo próprio do lado de fora.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ELE-001",
+      "equipamento": "verificacao",
+      "titulo": "Quadro elétrico em condições seguras",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "painel_eletrico"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "O quadro tem tampa, circuitos identificados, disjuntores adequados, DR e nenhum fio exposto ou emenda aparente?",
+        "texto": "Quadro fechado, identificado, sem partes energizadas expostas, com dispositivo DR"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 41 – inspeção visual em instalações elétricas de baixa tensão (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Fios expostos, disjuntores errados e emendas aquecem e podem iniciar um incêndio. O DR também protege as pessoas contra choque.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ELE-002",
+      "equipamento": "verificacao",
+      "titulo": "Ponto de recarga de veículo elétrico (SAVE)",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "carregador_ve"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "O carregador tem circuito exclusivo, DR, DPS, botão de desligamento de emergência e está em local ventilado e sinalizado?",
+        "texto": "SAVE com circuito dedicado, proteções DR e DPS, desligamento de emergência e sinalização"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 41 – sistemas de alimentação de veículos elétricos (SAVE) (item a confirmar)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "O carregador puxa muita energia por horas seguidas. Sem circuito próprio e proteções, os fios superaquecem.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "LIT-001",
+      "equipamento": "verificacao",
+      "titulo": "Recarga segura de baterias de lítio",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "veiculo_eletrico",
+          "powerbanks"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "Bicicletas, patinetes e baterias carregam fora de quartos e rotas de fuga, sobre superfície não combustível e com supervisão?",
+        "texto": "Recarga longe de quartos e rotas de fuga, com carregador original e sem carga noturna sem supervisão"
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Se uma bateria pegar fogo no corredor, ela bloqueia a saída. Carregar em local seguro e com o carregador original reduz muito o risco.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "LIT-002",
+      "equipamento": "verificacao",
+      "titulo": "Baterias do sistema solar instaladas com segurança",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "solar_baterias"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "O banco de baterias está em local ventilado, sinalizado, protegido e afastado de materiais combustíveis?",
+        "texto": "Banco de baterias ventilado, sinalizado e afastado de combustíveis"
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva; IT 41 quando aplicável (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Bancos de baterias guardam muita energia. Em local abafado ou perto de materiais que queimam, uma falha pode virar um incêndio grande.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "COMB-001",
+      "equipamento": "verificacao",
+      "titulo": "Armazenamento de material combustível",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "material_combustivel"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "O material está afastado de luminárias, quadros e tomadas, empilhado de forma estável e sem bloquear passagens?",
+        "texto": "Estoque organizado, afastado de fontes de calor e sem obstruir circulações"
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva; IT 11 quanto à obstrução de rotas (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Papelão, tecido e plástico perto de lâmpadas ou tomadas pegam fogo fácil e fazem o incêndio crescer muito rápido.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "INF-001",
+      "equipamento": "verificacao",
+      "titulo": "Guarda de produtos inflamáveis",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "inflamaveis"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "Os inflamáveis (álcool, solventes, tintas, combustível) ficam em embalagem original, em local ventilado e longe de fontes de ignição?",
+        "texto": "Inflamáveis em pequena quantidade, em armário ventilado, longe de calor e faíscas"
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva; conferir IT específica de líquidos inflamáveis quando houver armazenamento relevante (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Os vapores desses produtos pegam fogo com uma faísca, mesmo de longe. Guardar certo evita que um pequeno acidente vire um incêndio.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "COZ-001",
+      "equipamento": "verificacao",
+      "titulo": "Coifa e exaustão limpas",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "riscos": [
+          "oleo"
+        ],
+        "temComodo": [
+          "cozinha_industrial"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "A coifa, os filtros e os dutos estão limpos, sem acúmulo de gordura, com limpeza periódica registrada?",
+        "texto": "Limpeza periódica de coifa, filtros e dutos de exaustão"
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva (A VALIDAR)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "A gordura acumulada nos dutos é um combustível escondido. Uma chama da chapa pode subir pelo duto e espalhar o fogo pelo telhado.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    }
+  ]
+}
