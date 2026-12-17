@@ -49,7 +49,7 @@ export function exemploRestaurante(tecnico = 'Técnico Fire Command') {
     comodo('corredor', 'Corredor de saída', 15, [], { x: 45, y: 80 }),
     comodo('area_externa', 'Área dos fundos', 20, [], { x: 85, y: 78 }),
   ];
-  D.verificacoes = { 'SAI-001': false, 'GLP-001': true, 'GLP-002': false, 'ELE-001': true, 'SAI-003': true };
+  D.verificacoes = { 'SAI-001': false, 'GLP-001': true, 'GLP-002': false, 'ELE-001': true, 'SAI-003': true, 'EXT-008': true };
   D.etapa = 6;
   return D;
 }

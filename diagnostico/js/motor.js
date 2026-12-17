@@ -256,7 +256,9 @@ export function avaliar(D, base, hoje = new Date()) {
     if (esc === 'edificacao') {
       let q = Number(x.quantidadeMinima) || 0;
       if (x.minimoPorPavimento) {
-        const porPav = x.excecaoAreaPavimentoAte && area / pav <= x.excecaoAreaPavimentoAte ? x.quantidadeExcecao ?? 1 : x.minimoPorPavimento;
+        const ap = area / pav;
+        const exc = (x.excecaoAreaPavimentoMenorQue && ap < x.excecaoAreaPavimentoMenorQue) || (x.excecaoAreaPavimentoAte && ap <= x.excecaoAreaPavimentoAte);
+        const porPav = exc ? x.quantidadeExcecao ?? 1 : x.minimoPorPavimento;
         q = Math.max(q, porPav * pav);
       }
       const apu = porNivel(x.areaPorUnidade, nivel);

@@ -166,7 +166,7 @@ Ver `sql/supabase.sql`. Resumo:
   "exigencia": {
     "aceita": ["extintor_abc", "extintor_co2"],   // equipamentos que atendem
     "quantidadeMinima": 1,
-    "minimoPorPavimento": 2, "excecaoAreaPavimentoAte": 50, "quantidadeExcecao": 1,
+    "minimoPorPavimento": 2, "excecaoAreaPavimentoMenorQue": 50, "quantidadeExcecao": 1,
     "areaPorUnidade": { "baixo": 500, "medio": 250, "alto": 150 },   // ou um número
     "distanciaMaxima": { "baixo": 25, "medio": 20, "alto": 15 },
     "capacidade": "20-B:C",

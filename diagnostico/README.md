@@ -7,6 +7,8 @@ e gerar o relatório em PDF.
 Base normativa: Decreto Estadual nº 69.118/2024 e Instruções Técnicas do CBPMESP.
 **A base de regras inicial está marcada "A VALIDAR"**: confira cada regra em *Administração* antes de usar com clientes.
 
+Os números de item das ITs 11, 14, 18, 19, 20 e 21 (edição 2026, em vigor desde 07/12/2026) foram conferidos com o texto reproduzido em guiasegci.com.br. Ainda faltam conferir: o enquadramento e as tabelas de exigências do Decreto 69.118/2024 e as ITs 01, 28 (GLP), 41 (elétrica e SAVE) e 42.
+
 ## Como abrir
 
 - Publicado no GitHub Pages: `https://<usuario>.github.io/<repo>/diagnostico/` → no celular/tablet, "Adicionar à tela inicial".
