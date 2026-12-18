@@ -449,7 +449,7 @@ export function itensSugeridos(av) {
       vistos.add(v);
       if (p.chave === 'vencido' || p.chave === 'vencendo') add('srv:recarga:' + it.tipo, `Recarga / inspeção – ${equipInfo(it.tipo).nome}`, q, it.tipo);
       else if (p.chave === 'semInmetro' || p.chave === 'estadoRuim') add('troca:' + it.tipo, `${equipInfo(it.tipo).nome}${it.capacidade ? ' ' + it.capacidade : ''} (substituição)`, q, it.tipo);
-      else if (p.chave === 'semSinalizacao') add('novo:placa', 'Placa fotoluminescente de extintor', q, 'placa_equipamento');
+      else if (p.chave === 'semSinalizacao') { if (![...mapa.values()].some((x) => x.equipamento === 'placa_equipamento' && x.chave.startsWith('novo:'))) add('novo:placa', 'Placa fotoluminescente de extintor', q, 'placa_equipamento'); }
       else if (p.chave === 'naoFotoluminescente') add('troca:' + it.tipo, `${equipInfo(it.tipo).nome} fotoluminescente (substituição)`, q, it.tipo);
       else if (p.chave === 'placaPequena') add('troca:tam:' + it.tipo + ':' + (p.sugerido || ''), `${equipInfo(it.tipo).nome} fotoluminescente${p.sugerido ? ' ' + p.sugerido + ' cm' : ' maior'} (substituição por tamanho)`, q, it.tipo);
       else if (p.chave === 'estadoRegular') add('srv:manut:' + it.tipo, `Manutenção – ${equipInfo(it.tipo).nome}`, q, it.tipo);

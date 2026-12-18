@@ -20,6 +20,9 @@ export function pontosPrincipais(av) {
   return out.slice(0, 5);
 }
 
+const CHAVE_INST = 'servico:instalacao';
+const valorLinha = (l) => (Number(l.quantidade) || 0) * (Number(l.preco) || 0);
+
 function linhasProposta(S) {
   const sug = itensSugeridos(S.av);
   const salvos = new Map((S.D.proposta.itens || []).map((i) => [i.chave, i]));
@@ -29,7 +32,17 @@ function linhasProposta(S) {
     return { chave: s.chave, descricao: s.descricao, quantidade: sv?.quantidade ?? s.quantidade, preco: sv?.preco ?? precos[s.chave] ?? '', incluir: sv?.incluir ?? true };
   });
   for (const sv of S.D.proposta.itens || []) if (sv.manual) linhas.push(sv);
+  // serviço de instalação: sempre a última linha, com valor próprio
+  const si = salvos.get(CHAVE_INST);
+  linhas.push({ chave: CHAVE_INST, servico: true, descricao: si?.descricao ?? 'Serviço de instalação (mão de obra)', quantidade: si?.quantidade ?? 1, preco: si?.preco ?? precos[CHAVE_INST] ?? '', incluir: si?.incluir ?? true });
   return linhas;
+}
+
+function textoTotal(linhas) {
+  const inc = linhas.filter((x) => x.incluir);
+  const equip = inc.filter((x) => !x.servico).reduce((s, x) => s + valorLinha(x), 0);
+  const inst = inc.filter((x) => x.servico).reduce((s, x) => s + valorLinha(x), 0);
+  return `Equipamentos: ${reais(equip)} • Instalação: ${reais(inst)} • Total: ${reais(equip + inst)}`;
 }
 
 export async function telaRelatorio(S) {
@@ -42,13 +55,13 @@ export async function telaRelatorio(S) {
     const linhas = linhasProposta(S);
     const total = linhas.filter((l) => l.incluir).reduce((s, l) => s + (Number(l.quantidade) || 0) * (Number(l.preco) || 0), 0);
     tabProp = `<div class="tab-rolagem"><table class="tabela"><thead><tr><th></th><th>Item</th><th class="num">Qtd.</th><th class="num">Preço unit. (R$)</th><th class="num">Total</th></tr></thead><tbody>
-      ${linhas.map((l, i) => `<tr><td><input type="checkbox" style="width:24px;min-height:24px" data-prop="${i}" data-campo="incluir" ${l.incluir ? 'checked' : ''}></td>
-        <td>${l.manual ? `<input data-prop="${i}" data-campo="descricao" value="${esc(l.descricao)}">` : esc(l.descricao)}</td>
+      ${linhas.map((l, i) => `<tr${l.servico ? ' class="linha-servico"' : ''}><td><input type="checkbox" style="width:24px;min-height:24px" data-prop="${i}" data-campo="incluir" ${l.incluir ? 'checked' : ''}></td>
+        <td>${l.manual || l.servico ? `<input data-prop="${i}" data-campo="descricao" value="${esc(l.descricao)}">` : esc(l.descricao)}${l.servico ? '<div class="peq mudo">Valor do serviço de instalação. Desmarque se não for cobrado.</div>' : ''}</td>
         <td class="num" style="width:80px"><input type="number" inputmode="numeric" min="0" data-prop="${i}" data-campo="quantidade" value="${esc(l.quantidade)}"></td>
         <td class="num" style="width:130px"><input type="number" inputmode="decimal" min="0" step="0.01" data-prop="${i}" data-campo="preco" value="${esc(l.preco)}" placeholder="0,00"></td>
         <td class="num" data-total-linha="${i}">${reais((Number(l.quantidade) || 0) * (Number(l.preco) || 0))}</td></tr>`).join('')}
       </tbody></table></div>
-      <div class="linha entre" style="margin-top:8px"><button class="btn peq" data-a="prop-add">${icon('mais')} Item avulso</button><div class="total" data-total-prop>Total: ${reais(total)}</div></div>
+      <div class="linha entre" style="margin-top:8px"><button class="btn peq" data-a="prop-add">${icon('mais')} Item avulso</button><div class="total" data-total-prop>${textoTotal(linhas)}</div></div>
       <button class="btn bloco" style="margin-top:12px" data-a="proposta-pdf">${icon('pdf')} Gerar proposta comercial (PDF à parte)</button>`;
   }
   return `<div class="cab-tela"><h1>Relatório final</h1><p>PDF gerado no próprio aparelho, pronto para enviar ao cliente.</p></div>
@@ -96,7 +109,7 @@ document.addEventListener('input', async (ev) => {
   const tl = document.querySelector(`[data-total-linha="${el.dataset.prop}"]`);
   if (tl) tl.textContent = reais((Number(l.quantidade) || 0) * (Number(l.preco) || 0));
   const tt = document.querySelector('[data-total-prop]');
-  if (tt) tt.textContent = 'Total: ' + reais(linhas.filter((x) => x.incluir).reduce((s, x) => s + (Number(x.quantidade) || 0) * (Number(x.preco) || 0), 0));
+  if (tt) tt.textContent = textoTotal(linhas);
 });
 
 export async function acaoRelatorio(a, el, S) {
@@ -119,7 +132,7 @@ export async function acaoRelatorio(a, el, S) {
   }
   if (a === 'prop-add') {
     const linhas = linhasProposta(S);
-    linhas.push({ chave: 'manual:' + Date.now(), descricao: 'Novo item', quantidade: 1, preco: '', incluir: true, manual: true });
+    linhas.splice(linhas.length - 1, 0, { chave: 'manual:' + Date.now(), descricao: 'Novo item', quantidade: 1, preco: '', incluir: true, manual: true });
     S.D.proposta.itens = linhas;
     agendarSalvar();
     render();
@@ -598,18 +611,28 @@ export async function gerarPropostaPDF(S) {
   y = paragrafo(doc, y, `Cliente: ${D.cliente.nome}`, { tam: 11, estilo: 'bold' });
   y = paragrafo(doc, y, `${D.cliente.endereco || ''}${D.cliente.municipio ? ' – ' + D.cliente.municipio : ''}`, { tam: 9.5, cor: COR.mudo });
   y = paragrafo(doc, y, `Referente ao diagnóstico de ${dataBR(D.visita.data)} • Emitida em ${dataBR(new Date().toISOString())}`, { tam: 9.5, cor: COR.mudo }) + 4;
-  const linhas = linhasProposta(S).filter((l) => l.incluir && Number(l.quantidade) > 0);
-  const total = linhas.reduce((s, l) => s + (Number(l.quantidade) || 0) * (Number(l.preco) || 0), 0);
+  const todas = linhasProposta(S).filter((l) => l.incluir && Number(l.quantidade) > 0);
+  const linhas = todas.filter((l) => !l.servico);
+  const inst = todas.find((l) => l.servico);
+  const subtotal = linhas.reduce((s, l) => s + valorLinha(l), 0);
+  const total = subtotal + (inst ? valorLinha(inst) : 0);
+  const foot = [];
+  if (inst) {
+    const cl = (c, i) => ({ content: c, styles: { fillColor: [243, 241, 237], textColor: COR.grafite, halign: i >= 3 ? 'right' : 'left' } });
+    foot.push(['', '', '', 'Subtotal equipamentos', reais(subtotal)].map(cl));
+    foot.push(['', t(inst.descricao), '', '', inst.preco === '' ? 'a definir' : reais(valorLinha(inst))].map(cl));
+  }
+  foot.push(['', '', '', 'Total', reais(total)]);
   doc.autoTable({
     startY: y, margin: { left: M, right: M, top: 30, bottom: 28 }, rowPageBreak: 'avoid', theme: 'striped',
     head: [['#', 'Equipamento / serviço', 'Qtd.', 'Preço unit.', 'Total']],
     body: linhas.map((l, i) => [i + 1, t(l.descricao), l.quantidade, l.preco === '' ? 'a definir' : reais(l.preco), l.preco === '' ? '—' : reais(l.quantidade * l.preco)]),
-    foot: [['', '', '', 'Total', reais(total)]],
+    foot,
     styles: { fontSize: 9, cellPadding: 2.2 }, headStyles: { fillColor: COR.grafite }, footStyles: { fillColor: COR.fogo, textColor: 255, fontStyle: 'bold' },
     columnStyles: { 0: { cellWidth: 8 }, 2: { halign: 'right', cellWidth: 14 }, 3: { halign: 'right', cellWidth: 28 }, 4: { halign: 'right', cellWidth: 30 } },
   });
   y = doc.lastAutoTable.finalY + 8;
-  y = paragrafo(doc, y, 'Condições: proposta válida por 15 dias. Instalação, prazos e forma de pagamento a combinar. Equipamentos com certificação Inmetro. Itens marcados "a definir" serão orçados após confirmação das quantidades.', { tam: 9, cor: COR.mudo }) + 4;
+  y = paragrafo(doc, y, `Condições: proposta válida por 15 dias. ${inst && inst.preco !== '' ? 'Serviço de instalação incluído no valor acima.' : 'Instalação a combinar.'} Prazos e forma de pagamento a combinar. Equipamentos com certificação Inmetro. Itens marcados "a definir" serão orçados após confirmação das quantidades.`, { tam: 9, cor: COR.mudo }) + 4;
   y = paragrafo(doc, y, `Fire Command • ${EMPRESA.telefone} (WhatsApp) • ${EMPRESA.email}`, { tam: 10, estilo: 'bold' });
   doc.setTextColor(31, 175, 84);
   doc.textWithLink('Falar no WhatsApp', M, y + 2, { url: `https://wa.me/${EMPRESA.whatsapp}` });
