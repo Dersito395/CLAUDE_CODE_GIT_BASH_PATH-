@@ -42,6 +42,21 @@ export function calcularLevantamento(lev, base) {
   return { area, itens, totalMJ, qfi, risco };
 }
 
+// Itens da base que ainda não foram conferidos pelo especialista (fora as regras)
+export function secoesValidacao(base) {
+  const c = base.classificacao || {};
+  return [
+    { id: 'ocupacoes', nome: 'Ocupações e atividades (grupo, divisão e carga de incêndio)', itens: base.ocupacoes || [] },
+    { id: 'classificacao', nome: 'Classificação: altura, classe de risco e processos', itens: [c.altura, c.riscoPorCarga, ...(c.processos || [])].filter(Boolean) },
+    { id: 'verificacoesItem', nome: 'Verificações de equipamento (validade, Inmetro, altura, placa…)', itens: Object.values(base.verificacoesItem || {}).filter((x) => x && typeof x === 'object' && 'status' in x) },
+  ];
+}
+export function statusClassificacao(cls, base) {
+  const c = base.classificacao || {};
+  const itens = [cls.ocupacao, c.altura, c.riscoPorCarga, cls.processo].filter(Boolean);
+  return itens.length && itens.every((x) => x.status === 'VALIDADA') ? 'VALIDADA' : 'A VALIDAR';
+}
+
 function faixa(faixas, valor) {
   return faixas.find((f) => f.ate === null || valor <= f.ate) || faixas[faixas.length - 1];
 }

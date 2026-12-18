@@ -164,7 +164,7 @@
       "descricao": "Habitação unifamiliar",
       "cargaIncendio": 300,
       "icone": "casa",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Casas térreas ou sobrados – A-1, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Casas térreas ou sobrados – A-1, 300 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -176,7 +176,7 @@
       "descricao": "Habitação multifamiliar",
       "cargaIncendio": 300,
       "icone": "predio",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Apartamentos – A-2, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Apartamentos – A-2, 300 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -286,7 +286,7 @@
       "descricao": "Comércio varejista de alimentos e utilidades",
       "cargaIncendio": 400,
       "icone": "mercado",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Supermercados – C-2, 400 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Supermercados – C-2, 400 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -298,7 +298,7 @@
       "descricao": "Comércio varejista",
       "cargaIncendio": 1000,
       "icone": "farmacia",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Farmácia sem manipulação – C-2, 1000 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Farmácia sem manipulação – C-2, 1000 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -310,7 +310,7 @@
       "descricao": "Local para prestação de serviço profissional ou condução de negócios",
       "cargaIncendio": 700,
       "icone": "escritorio",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Serviços de escritório e apoio administrativo – D-1, 700 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Serviços de escritório e apoio administrativo – D-1, 700 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -322,7 +322,7 @@
       "descricao": "Prestação de serviço pessoal (A VALIDAR: conferir divisão no Decreto)",
       "cargaIncendio": 700,
       "icone": "salao",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Cabeleireiros, manicure e pedicure – D-1, 700 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Cabeleireiros, manicure e pedicure – D-1, 700 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -334,7 +334,7 @@
       "descricao": "Clínica e consultório médico ou odontológico",
       "cargaIncendio": 250,
       "icone": "clinica",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Atividade médica ambulatorial restrita a consultas – H-6, 250 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Atividade médica ambulatorial restrita a consultas – H-6, 250 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -346,7 +346,7 @@
       "descricao": "Local para refeição",
       "cargaIncendio": 300,
       "icone": "restaurante",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Restaurantes e similares – F-8, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Restaurantes e similares – F-8, 300 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -358,7 +358,7 @@
       "descricao": "Serviço de conservação, manutenção e reparos",
       "cargaIncendio": 300,
       "icone": "oficina",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Manutenção e reparação mecânica de veículos – G-4, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Manutenção e reparação mecânica de veículos – G-4, 300 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -452,7 +452,7 @@
       "descricao": "Espaço para cultura física",
       "cargaIncendio": 300,
       "icone": "academia",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Atividades de condicionamento físico – E-3, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Atividades de condicionamento físico – E-3, 300 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -464,7 +464,7 @@
       "descricao": "Escola em geral",
       "cargaIncendio": 300,
       "icone": "escola",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Ensino fundamental – E-1, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Ensino fundamental – E-1, 300 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -476,7 +476,7 @@
       "descricao": "Hotel e assemelhado",
       "cargaIncendio": 500,
       "icone": "hotel",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Hotéis – B-1, 500 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Hotéis – B-1, 500 MJ/m²",
       "status": "A VALIDAR"
     },
     {
@@ -488,7 +488,7 @@
       "descricao": "Local religioso",
       "cargaIncendio": 200,
       "icone": "igreja",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Organizações religiosas ou filosóficas – F-2, 200 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Organizações religiosas ou filosóficas – F-2, 200 MJ/m²",
       "status": "A VALIDAR"
     }
   ],
@@ -635,7 +635,7 @@
       "prioridade": "imediato",
       "titulo": "Validade / recarga vencida",
       "explicacao": "Um equipamento com prazo vencido pode não funcionar na hora do incêndio. Precisa de recarga, inspeção ou troca por empresa registrada.",
-      "referencia": "IT 21/2026 – item 4.3.2 (inspeção e manutenção conforme Inmetro e ABNT NBR 12962) (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.3.2 (inspeção e manutenção conforme Inmetro e ABNT NBR 12962)",
       "status": "A VALIDAR"
     },
     "vencendo": {
@@ -644,7 +644,7 @@
       "prioridade": "curto",
       "titulo": "Validade próxima do vencimento",
       "explicacao": "O prazo vence nos próximos dias. Programe a recarga ou inspeção para não ficar descoberto.",
-      "referencia": "IT 21/2026 – item 4.3.2 (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.3.2",
       "status": "A VALIDAR"
     },
     "semInmetro": {
@@ -652,7 +652,7 @@
       "prioridade": "imediato",
       "titulo": "Sem selo do Inmetro",
       "explicacao": "Extintores precisam ter o selo de conformidade do Inmetro. Sem ele, não há garantia de que o equipamento funciona.",
-      "referencia": "IT 21/2026 – item 4.3.1 (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.3.1",
       "status": "A VALIDAR"
     },
     "obstruido": {
@@ -660,7 +660,7 @@
       "prioridade": "imediato",
       "titulo": "Equipamento obstruído",
       "explicacao": "O equipamento precisa estar livre e visível. Se algo estiver na frente, ninguém consegue pegar ou ver em uma emergência.",
-      "referencia": "IT 21/2026 – item 4.2.1.4; IT 11/2026 – item 4.5.1.2 (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.2.1.4; IT 11/2026 – item 4.5.1.2",
       "status": "A VALIDAR"
     },
     "estadoRuim": {
@@ -668,7 +668,7 @@
       "prioridade": "imediato",
       "titulo": "Estado ruim",
       "explicacao": "Danos, corrosão, lacre rompido ou manômetro fora da faixa indicam que o equipamento pode falhar. Precisa ser substituído ou revisado.",
-      "referencia": "IT 21/2026 – item 4.3.2 (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.3.2",
       "status": "A VALIDAR"
     },
     "estadoRegular": {
@@ -676,7 +676,7 @@
       "prioridade": "curto",
       "titulo": "Precisa de manutenção",
       "explicacao": "O equipamento existe, mas apresenta desgaste. Recomenda-se manutenção preventiva.",
-      "referencia": "IT 21/2026 – item 4.3.2; IT 20/2026 – item 5.6.1 (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.3.2; IT 20/2026 – item 5.6.1",
       "status": "A VALIDAR"
     },
     "semSinalizacao": {
@@ -684,7 +684,7 @@
       "prioridade": "curto",
       "titulo": "Sem sinalização",
       "explicacao": "Cada equipamento de combate deve ter placa indicando onde ele está, para ser encontrado rapidamente.",
-      "referencia": "IT 21/2026 – item 4.2.1.4; IT 20/2026 – item 5.1.5.1 (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.2.1.4; IT 20/2026 – item 5.1.5.1",
       "status": "A VALIDAR"
     },
     "alturaFora": {
@@ -692,24 +692,24 @@
       "prioridade": "curto",
       "titulo": "Altura de instalação fora do padrão",
       "explicacao": "O equipamento está instalado em altura diferente da indicada. Precisa ser reposicionado.",
-      "referencia": "IT 21/2026 – item 4.2.1.1 (suporte a no máximo 1,60 m; fundo a no mínimo 0,10 m); IT 20/2026 – itens 5.1.4.1 e 5.1.5.1 (base das placas a 1,80 m) (A VALIDAR)",
+      "referencia": "IT 21/2026 – item 4.2.1.1 (suporte a no máximo 1,60 m; fundo a no mínimo 0,10 m); IT 20/2026 – itens 5.1.4.1 e 5.1.5.1 (base das placas a 1,80 m)",
       "status": "A VALIDAR"
     },
     "alturas": {
       "extintor": {
         "max": 1.6,
         "rotulo": "altura da alça (m)",
-        "texto": "suporte no máximo a 1,60 m do piso (IT 21/2026, 4.2.1.1) (A VALIDAR)"
+        "texto": "suporte no máximo a 1,60 m do piso (IT 21/2026, 4.2.1.1)"
       },
       "placa_equipamento": {
         "min": 1.8,
         "rotulo": "altura da base da placa (m)",
-        "texto": "base da placa a no mínimo 1,80 m, logo acima do equipamento (IT 20/2026, 5.1.5.1) (A VALIDAR)"
+        "texto": "base da placa a no mínimo 1,80 m, logo acima do equipamento (IT 20/2026, 5.1.5.1)"
       },
       "placa_saida": {
         "min": 1.8,
         "rotulo": "altura da base da placa (m)",
-        "texto": "acima da porta (até 0,10 m da verga) ou base a 1,80 m (IT 20/2026, 5.1.4.1) (A VALIDAR)"
+        "texto": "acima da porta (até 0,10 m da verga) ou base a 1,80 m (IT 20/2026, 5.1.4.1)"
       }
     },
     "naoFotoluminescente": {
@@ -717,7 +717,7 @@
       "prioridade": "curto",
       "titulo": "Placa não fotoluminescente",
       "explicacao": "Placas de saída e de equipamentos devem brilhar no escuro (fotoluminescentes) para serem vistas quando falta energia ou há fumaça.",
-      "referencia": "IT 20/2026 – item 5.3.1, alínea e, e item 5.5.3 (A VALIDAR)",
+      "referencia": "IT 20/2026 – item 5.3.1, alínea e, e item 5.5.3",
       "status": "A VALIDAR"
     },
     "placaPequena": {
@@ -725,7 +725,7 @@
       "prioridade": "curto",
       "titulo": "Placa pequena para a distância de visualização",
       "explicacao": "Quanto mais longe a pessoa está, maior a placa precisa ser para ser lida. A área da placa deve ser maior que L²/2000 (L = distância em metros).",
-      "referencia": "IT 20/2026 – Anexo A, Tabela A-1 e nota 1 (A > L²/2000, válido para L < 50 m, distância mínima de 4 m) (A VALIDAR)",
+      "referencia": "IT 20/2026 – Anexo A, Tabela A-1 e nota 1 (A > L²/2000, válido para L < 50 m, distância mínima de 4 m)",
       "status": "A VALIDAR",
       "divisor": 2000,
       "tamanhosReferencia": {
@@ -863,7 +863,7 @@
           "equipamento": "extintor_abc",
           "descricao": "Extintor ABC 4 kg ou Água Pressurizada 10 L"
         },
-        "observacaoAreaPorUnidade": "A IT 21/2026 não define área máxima por extintor; o app usa areaPorUnidade apenas para estimar a quantidade (A VALIDAR)"
+        "observacaoAreaPorUnidade": "A IT 21/2026 não define área máxima por extintor; o app usa areaPorUnidade apenas para estimar a quantidade"
       },
       "tipo": "OBRIGATORIA",
       "referencia": "IT 21/2026 – item 4.1.1 (capacidade mínima), item 4.1.4 e Tabela 1 (distância máxima de caminhamento); 4.1.3 permite exigir capacidade maior",

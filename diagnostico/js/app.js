@@ -2,7 +2,7 @@
 // App principal: estado, navegação, salvamento automático e telas 1 a 5.
 import { icon, equipIcon } from './icons.js';
 import { COMODOS, EQUIPAMENTOS, RISCOS, BOTIJOES, CATEGORIAS, comodoInfo, equipInfo, grupoAltura, CLASSES_FOGO, EMPRESA, SIGLAS } from './catalogo.js';
-import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses, nomeOcupacao, tamanhoMinimoPlaca } from './motor.js';
+import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses, nomeOcupacao, tamanhoMinimoPlaca, statusClassificacao, secoesValidacao } from './motor.js';
 import { db, comprimirImagem, pdfParaImagem, fotosDe } from './db.js';
 import { esc, toast, abrirModal, fecharModal, confirmar, selo, seloValidacao, contador, simNao, lerArquivo, sha256, getPath, setPath, dataBR, num, $, $$ } from './ui.js';
 import { htmlMapa, ativarMapa, localizarPino } from './mapa.js';
@@ -312,7 +312,8 @@ async function telaInicio() {
     <p>Compare o que existe no local com o que a norma do Estado de São Paulo exige e com o que é recomendado. Funciona sem internet.</p>
     <div class="linha" style="margin-top:14px"><button class="btn prim" data-a="novo">${icon('mais')} Novo diagnóstico</button>
     <button class="btn" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)" data-a="exemplo">${icon('olho')} Carregar exemplo</button></div></div>
-    ${S.base?.regras?.some((r) => r.status !== 'VALIDADA') ? `<div class="aviso laranja">${icon('alerta')}<div><b>Base normativa em validação.</b> ${S.base.regras.filter((r) => r.status !== 'VALIDADA').length} de ${S.base.regras.length} regras ainda estão marcadas "A VALIDAR". Confira cada uma em Administração antes de usar com clientes.</div></div>` : ''}
+    ${(() => { if (!S.base) return ''; const nr = S.base.regras.filter((r) => r.status !== 'VALIDADA').length; const ns = secoesValidacao(S.base).filter((x) => x.itens.some((i) => i.status !== 'VALIDADA')).length;
+      return nr || ns ? `<div class="aviso laranja">${icon('alerta')}<div><b>Base normativa em validação.</b> ${nr ? `${nr} de ${S.base.regras.length} regras` : ''}${nr && ns ? ' e ' : ''}${ns ? `${ns} seç${ns > 1 ? 'ões' : 'ão'} de classificação` : ''} ainda estão marcadas "A VALIDAR". Confira em Administração antes de usar com clientes.</div></div>` : ''; })()}
     <div class="linha entre" style="margin:18px 0 10px"><h2 style="margin:0">Clientes</h2>
       <div class="linha">${nuvem.nuvemConfigurada() ? `<button class="btn peq" data-a="sync">${icon('sync')} Sincronizar${pendentes ? ` (${pendentes})` : ''}</button>` : ''}
       <button class="btn peq" data-a="nav" data-h="admin">${icon('config')} Administração</button></div></div>
@@ -357,7 +358,7 @@ function tela2() {
   } else if (grupo === 'comercial') {
     sub = `<h3 style="margin-top:18px">Qual é a atividade do local?</h3><div class="grade g3">
       ${ocs.filter((o) => o.categoria === 'comercial').map((o) => `<button class="escolha ${e.ocupacaoId === o.id ? 'on' : ''}" data-a="ocup" data-id="${o.id}"><span class="tag">${esc(o.divisao)}</span>${icon(o.icone)}${esc(o.nome)}</button>`).join('')}</div>
-      <p class="peq mudo" style="margin-top:8px">Grupo/divisão conforme a tabela de classificação do Decreto 69.118/2024 ${seloValidacao('A VALIDAR')}</p>`;
+      <p class="peq mudo" style="margin-top:8px">Grupo/divisão conforme a tabela de classificação do Decreto 69.118/2024 ${seloValidacao(ocs.filter((o) => o.categoria === 'comercial').every((o) => o.status === 'VALIDADA') ? 'VALIDADA' : 'A VALIDAR')}</p>`;
     const sel = ocs.find((o) => o.id === e.ocupacaoId);
     if (sel?.atividades?.length) {
       sub += `<h3 style="margin-top:18px">Qual a atividade específica? <span class="peq mudo">(${esc(sel.nome)})</span></h3>
@@ -392,7 +393,7 @@ function htmlClassif() {
     ${cls.processo ? `<div class="proc"><b>${esc(cls.processo.nome)}</b><br><span class="peq">${esc(cls.processo.descricao)}</span></div>` : ''}
     ${cls.alertas.length ? `<div class="aviso laranja" style="margin-top:12px">${icon('alerta')}<div><b>Pontos a confirmar antes de afirmar a classe de risco</b><ul style="margin:6px 0 0;padding-left:18px">${cls.alertas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div></div>` : ''}
     <details class="siglas" style="margin-top:10px"><summary><b>O que significam MJ, GJ e as outras siglas?</b></summary><dl class="peq">${SIGLAS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>
-    <div class="refs">Fontes: ${cls.referencias.map(esc).join(' • ')} ${seloValidacao('A VALIDAR')}</div></div>`;
+    <div class="refs">Fontes: ${cls.referencias.map(esc).join(' • ')} ${seloValidacao(statusClassificacao(cls, S.base))}</div></div>`;
 }
 
 function tela3() {

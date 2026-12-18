@@ -1,7 +1,7 @@
 // Tela 7: relatório final em PDF (gerado no aparelho), proposta comercial opcional e WhatsApp.
 import { icon } from './icons.js';
 import { STATUS, PRIORIDADES, EMPRESA, AVISO_LEGAL, comodoInfo, equipInfo, RISCOS, CLASSES_FOGO, CATEGORIAS, SIGLAS } from './catalogo.js';
-import { itensSugeridos, kgGLP, localDoRisco, nomeOcupacao } from './motor.js';
+import { itensSugeridos, kgGLP, localDoRisco, nomeOcupacao, statusClassificacao } from './motor.js';
 import { esc, toast, dataBR, num, reais, medidor, selo } from './ui.js';
 import { db } from './db.js';
 import { mapaParaImagem } from './mapa.js';
@@ -364,7 +364,7 @@ export async function gerarRelatorioPDF(S) {
       ['Carga de incêndio', t(`${num(cls.cargaEspecifica)} MJ/m²${cls.cargaInformada ? ' (informada pelo técnico)' : ' (valor de tabela)'} • total ${num(cls.cargaTotalMJ / 1000, 1)} GJ • ${cls.risco?.nome || 'risco não definido'}`)],
       ['Pontos a confirmar na classe de risco', t(cls.alertas.map((a) => '- ' + a).join('\n'))],
       ['Processo aplicável', t(`${cls.processo?.nome || '—'}`)],
-      ['Fontes', t(cls.referencias.join('; '))],
+      ['Fontes', t(cls.referencias.join('; ') + (statusClassificacao(cls, S.base) === 'VALIDADA' ? '' : ' (A VALIDAR)'))],
     ],
     styles: { fontSize: 8.5, cellPadding: 2, textColor: COR.grafite, lineColor: COR.linha },
     headStyles: { fillColor: COR.grafite, textColor: 255 },

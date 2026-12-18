@@ -4,6 +4,7 @@ import { esc, toast, abrirModal, fecharModal, confirmar, seloValidacao, lerArqui
 import { db } from './db.js';
 import { salvarBase, render, sincronizarSilencioso } from './app.js';
 import * as nuvem from './sync.js';
+import { secoesValidacao } from './motor.js';
 
 const hoje = () => new Date().toISOString().slice(0, 10);
 
@@ -44,6 +45,13 @@ export async function telaAdmin(S) {
         ${r.verificadoEm ? `<span class="peq mudo">• verificada em ${dataBR(r.verificadoEm)}</span>` : ''}</div>
       <div class="linha">${r.status !== 'VALIDADA' ? `<button class="btn peq flor" data-a="adm-validar" data-id="${esc(r.id)}">${icon('check')} Validar</button>` : ''}
         <button class="btn-ic" data-a="adm-editar" data-id="${esc(r.id)}" aria-label="Editar">${icon('editar')}</button></div></div>`).join('') || '<p class="mudo">Nenhuma regra encontrada.</p>'}
+  </div>
+  <div class="cartao"><h3>${icon('escudo')} Classificação, ocupações e verificações</h3>
+    <p class="peq mudo">Além das regras, estes valores também aparecem como "A VALIDAR" até serem conferidos. Para conferir ou corrigir os valores, use os botões de edição acima; depois, valide a seção inteira.</p>
+    ${secoesValidacao(B).map((sec) => { const nv = sec.itens.filter((x) => x.status === 'VALIDADA').length; return `<div class="regra-linha">
+      <code>${nv}/${sec.itens.length}</code>
+      <div><b>${esc(sec.nome)}</b><br>${seloValidacao(nv === sec.itens.length ? 'VALIDADA' : 'A VALIDAR')}</div>
+      <div class="linha">${nv < sec.itens.length ? `<button class="btn peq flor" data-a="adm-validar-sec" data-sec="${sec.id}">${icon('check')} Validar seção</button>` : ''}</div></div>`; }).join('')}
   </div>
   <div class="cartao"><h3>${icon('nuvem')} Nuvem (Supabase)</h3>
     <p class="peq mudo">Informe a URL do projeto e a chave pública (anon). Elas ficam só neste aparelho. Antes, rode o arquivo <code>sql/supabase.sql</code> no SQL Editor do Supabase.</p>
@@ -114,6 +122,15 @@ export async function acaoAdmin(a, el, S) {
   const B = JSON.parse(JSON.stringify(S.base));
   switch (a) {
     case 'adm-filtro': S.adminFiltro = el.dataset.f; render(); return true;
+    case 'adm-validar-sec': {
+      const sec = secoesValidacao(B).find((x) => x.id === el.dataset.sec);
+      if (!(await confirmar('Validar seção', `Confirma que todos os itens de <b>${esc(sec.nome)}</b> (${sec.itens.length}) foram conferidos com o texto oficial do Decreto 69.118/2024 e das ITs, e que valores e referências estão corretos?`, 'Sim, validar'))) return true;
+      for (const x of sec.itens) { x.status = 'VALIDADA'; x.verificadoEm = hoje(); }
+      await salvarBase(B);
+      toast('Seção validada');
+      render();
+      return true;
+    }
     case 'adm-validar': {
       const r = B.regras.find((x) => x.id === el.dataset.id);
       if (!(await confirmar('Validar regra', `Confirma que <b>${esc(r.id)} – ${esc(r.titulo)}</b> foi conferida com o texto oficial (${esc(r.referencia)}) e que valores e item estão corretos?`, 'Sim, validar'))) return true;
