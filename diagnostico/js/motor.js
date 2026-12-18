@@ -32,6 +32,16 @@ export function alturaConsiderada(D) {
   return Number.isFinite(h) && h > 0 ? h : (pav - 1) * 3;
 }
 
+// Levantamento pela fórmula do Anexo C da IT 14: qfi = Σ(Mi × Hi) ÷ Af
+export function calcularLevantamento(lev, base) {
+  const area = Number(lev?.area) || 0;
+  const itens = (lev?.itens || []).map((i) => ({ ...i, mj: (Number(i.kg) || 0) * (Number(i.hi) || 0) }));
+  const totalMJ = itens.reduce((s, i) => s + i.mj, 0);
+  const qfi = area > 0 ? totalMJ / area : 0;
+  const risco = qfi > 0 ? faixa(base.classificacao.riscoPorCarga.faixas, qfi) : null;
+  return { area, itens, totalMJ, qfi, risco };
+}
+
 function faixa(faixas, valor) {
   return faixas.find((f) => f.ate === null || valor <= f.ate) || faixas[faixas.length - 1];
 }
@@ -47,6 +57,7 @@ export function classificar(D, base) {
   const carga = informada > 0 ? informada : cargaTabela;
   const risco = oc && carga > 0 ? faixa(base.classificacao.riscoPorCarga.faixas, carga) : null;
   const divisao = atividade?.divisao || oc?.divisao || '';
+  const grupoOc = oc?.grupo || '';
   // o que ainda pode mudar a classe de risco indicada
   const alertas = [];
   if (oc?.atividades?.length && !atividade && !informada) {
@@ -54,6 +65,7 @@ export function classificar(D, base) {
     alertas.push(`Escolha a atividade específica: neste tipo de ocupação a carga varia de ${Math.min(...cs)} a ${Math.max(...cs)} MJ/m², e a classe de risco pode mudar.`);
   }
   if (!informada && (oc?.grupo === 'J' || e.riscos?.material_combustivel?.ativo)) alertas.push('Há estoque ou depósito: a carga real depende do material e da altura de armazenamento (IT 14/2026, Anexo B). Para confirmar, informe a carga do projeto ou faça o levantamento.');
+  if (informada && e.levantamentoCarga?.aplicado === informada && grupoOc && !['L', 'M'].includes(grupoOc)) alertas.push('A carga informada veio do levantamento dos materiais (IT 14/2026, Anexo C). Para esta ocupação a IT manda usar o valor do Anexo A (ou o Anexo B em depósitos): use o levantamento como conferência e confirme com o projeto.');
   if (informada && cargaTabela && informada !== cargaTabela) alertas.push(`A carga informada (${informada} MJ/m²) é diferente da carga de tabela (${cargaTabela} MJ/m²): a divisão da ocupação (${divisao}) pode mudar. Confira no Decreto 69.118/2024.`);
   if (e.riscos?.inflamaveis?.ativo) alertas.push('Há produtos inflamáveis: em quantidade relevante eles aumentam a carga de incêndio e podem exigir IT específica.');
   if (!informada) alertas.push('Se o prédio tiver mais de uma atividade (ex.: loja com depósito ou fábrica com escritório): atividades secundárias de até 750 m² seguem a atividade principal; acima disso é ocupação mista e valem as exigências de maior rigor (Decreto 69.118/2024, art. 4º, §§ 3º a 5º).');

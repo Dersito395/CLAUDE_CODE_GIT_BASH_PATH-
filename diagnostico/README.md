@@ -34,3 +34,7 @@ Na primeira vez, o técnico informa o nome e cria um PIN. Toque em **Carregar ex
 - `docs/modelo-relatorio.pdf` e `docs/modelo-proposta.pdf`: exemplos gerados pelo app (dados fictícios).
 - `data/regras.json`: base de regras (editável também pela tela de Administração).
 - `sql/supabase.sql`: esquema do banco na nuvem.
+
+## Calculadora de carga de incêndio
+
+Na etapa Estrutura, o botão "Calcular pela massa dos materiais" aplica a fórmula do Anexo C da IT 14/2026 (qfi = soma de Mi × Hi ÷ Af), com os 108 materiais da Tabela C.1 (em `data/regras.json`, chave `calculadoraCarga`). O resultado pode ser usado como carga informada e o levantamento sai no relatório. Pela IT 14 (itens 4.1 a 4.4), a carga oficial da maioria das ocupações continua sendo a do Anexo A (ou Anexo B em depósitos); o app avisa isso quando o levantamento está em uso.

@@ -371,6 +371,22 @@ export async function gerarRelatorioPDF(S) {
     columnStyles: { 0: { cellWidth: 52, fontStyle: 'bold' } },
   });
   y = doc.lastAutoTable.finalY + 10;
+  const lev = D.edificacao.levantamentoCarga;
+  if (lev?.itens?.length) {
+    y = garantir(doc, y, 14 + 7 * (lev.itens.length + 4), S, logo);
+    doc.autoTable({
+      startY: y, margin: { left: M, right: M, top: 30, bottom: 28 }, rowPageBreak: 'avoid', theme: 'grid',
+      head: [[{ content: t(`Levantamento da carga de incêndio – IT 14/2026, Anexo C: qfi = soma (Mi × Hi) ÷ Af${lev.aplicado === Number(D.edificacao.cargaInformada) ? '' : ' – não usado na classificação'}`), colSpan: 4 }], ['Material', 'Hi (MJ/kg)', 'Massa (kg)', 'Energia (MJ)']],
+      body: lev.itens.map((i) => [t(i.nome), num(i.hi, 1), num(i.kg, 1), num(Math.round(i.kg * i.hi))]),
+      foot: [[t(`Área do piso: ${num(lev.area)} m²`), '', 'Total', num(lev.totalMJ)], [t('Carga de incêndio específica (qfi)'), '', '', `${num(lev.qfi)} MJ/m²`]],
+      styles: { fontSize: 8.5, cellPadding: 2, textColor: COR.grafite, lineColor: COR.linha },
+      headStyles: { fillColor: COR.grafite, textColor: 255 },
+      footStyles: { fillColor: [245, 244, 241], textColor: COR.grafite, fontStyle: 'bold' },
+      showFoot: 'lastPage',
+      columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } },
+    });
+    y = doc.lastAutoTable.finalY + 10;
+  }
   y = garantir(doc, y, 30, S, logo);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...COR.grafite);
   doc.text('Pontos principais', M, y);

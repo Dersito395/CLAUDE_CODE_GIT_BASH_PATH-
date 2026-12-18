@@ -10,6 +10,7 @@ import { novoDiagnostico, exemploRestaurante, plantaExemplo, uid } from './exemp
 import { telaPainel, modalPorque } from './painel.js';
 import { telaRelatorio, acaoRelatorio } from './relatorio.js';
 import { telaAdmin, acaoAdmin } from './admin.js';
+import { abrirCalculadora } from './calccarga.js';
 import * as nuvem from './sync.js';
 import { MUNICIPIOS_SP } from './municipios.js';
 
@@ -416,7 +417,9 @@ function tela3() {
     <div class="campo"><span>Número de pavimentos</span>${contador('edificacao.pavimentos', e.pavimentos || 1, { min: 1 })}</div>
     <div class="campo"><span>Altura aproximada (piso do térreo ao piso do último andar)</span>${contador('edificacao.altura', e.altura, { passo: 1, un: 'm', decimal: true })}<small class="peq mudo" data-parcial="altura">${alturaConsiderada(S.D) ? 'Considerada: ' + num(alturaConsiderada(S.D), 1) + ' m' : 'Edificação térrea'}</small></div>
     <div class="campo"><span>Ocupantes / lotação estimada</span>${contador('edificacao.lotacao', e.lotacao, { passo: 5, un: 'pessoas' })}</div>
-    <div class="campo"><span>Carga de incêndio do projeto ou levantamento (opcional)</span>${contador('edificacao.cargaInformada', e.cargaInformada, { passo: 50, un: 'MJ/m²' })}<small class="peq mudo">Deixe vazio para usar o valor de tabela da IT 14. Preencha se houver projeto aprovado ou cálculo pelo Anexo C.</small></div>
+    <div class="campo"><span>Carga de incêndio do projeto ou levantamento (opcional)</span>${contador('edificacao.cargaInformada', e.cargaInformada, { passo: 50, un: 'MJ/m²' })}<small class="peq mudo">Deixe vazio para usar o valor de tabela da IT 14. Preencha se houver projeto aprovado ou levantamento dos materiais.</small>
+      <button class="btn peq" data-a="calc-carga" style="margin-top:8px">${icon('balanca')} Calcular pela massa dos materiais (IT 14, Anexo C)</button>
+      ${e.levantamentoCarga?.itens?.length ? `<small class="peq mudo cc-resumo">Levantamento salvo: ${e.levantamentoCarga.itens.length} material(is), ${num(e.levantamentoCarga.totalMJ)} MJ em ${num(e.levantamentoCarga.area)} m² = <b>${num(e.levantamentoCarga.qfi)} MJ/m²</b>${Number(e.cargaInformada) === e.levantamentoCarga.aplicado ? ' (em uso)' : ' (não está em uso)'}.</small>` : ''}</div>
   </div></div>
   <h2>Itens de risco</h2><p class="mudo">Ligue o que existe no local.</p>
   <div class="grade g2" style="margin-bottom:16px">${riscos}</div>
@@ -584,6 +587,14 @@ async function acao(a, el) {
       return irEtapa(Number(el.dataset.n));
     }
     case 'fechar-modal': return fecharModal();
+    case 'calc-carga':
+      return abrirCalculadora(D, S.base, async (lev) => {
+        D.edificacao.levantamentoCarga = lev;
+        D.edificacao.cargaInformada = lev.aplicado;
+        await salvarAgora();
+        toast(`Carga de ${num(lev.aplicado)} MJ/m² aplicada ao diagnóstico.`);
+        render();
+      });
     case 'novo': {
       const d = novoDiagnostico(S.perfil?.nome || S.tecnicoLocal?.nome || '');
       await db.salvar(d);

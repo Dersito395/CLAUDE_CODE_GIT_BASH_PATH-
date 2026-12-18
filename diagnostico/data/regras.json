@@ -2170,5 +2170,463 @@
       "area_servico"
     ],
     "observacao": "Se o local não tiver nenhum detector de fumaça, a proposta comercial inclui 1 detector por ambiente listado (mínimo 1)."
+  },
+  "calculadoraCarga": {
+    "referencia": "IT 14/2026 – Anexo C (fórmula qfi = Σ(Mi × Hi) ÷ Af) e Tabela C.1 (potencial calorífico Hi)",
+    "avisos": [
+      "Pela IT 14/2026 (itens 4.1 a 4.4), a carga oficial da maioria das ocupações é a do Anexo A (tabela por atividade); depósitos (Grupo J) usam o Anexo B (altura de armazenamento). O cálculo do Anexo C é o método previsto para explosivos (Grupo L) e ocupações especiais (Grupo M) e serve aqui como conferência do que existe no local.",
+      "Faça o levantamento em módulos de no máximo 1.000 m² de piso (IT 14/2026, item 4.5).",
+      "Mi é a massa total de cada material e não pode ser excedida durante o uso da edificação (IT 14/2026, Anexo C)."
+    ],
+    "comuns": [
+      "Madeira",
+      "Papel",
+      "Plástico",
+      "Algodão",
+      "Borracha espuma",
+      "Couro",
+      "Poliuretano",
+      "Poliestireno",
+      "Gordura e óleo vegetal",
+      "Graxa, lubrificante",
+      "Etanol (álcool etílico)",
+      "Gasolina",
+      "Diesel",
+      "Propano"
+    ],
+    "materiais": [
+      {
+        "nome": "Acetileno",
+        "hi": 50.0
+      },
+      {
+        "nome": "Acetileno dissolvido",
+        "hi": 17.0
+      },
+      {
+        "nome": "Acetona",
+        "hi": 30.0
+      },
+      {
+        "nome": "Acrílico",
+        "hi": 28.0
+      },
+      {
+        "nome": "Algodão",
+        "hi": 18.0
+      },
+      {
+        "nome": "Amido",
+        "hi": 17.0
+      },
+      {
+        "nome": "Açúcar",
+        "hi": 17.0
+      },
+      {
+        "nome": "Benzeno",
+        "hi": 40.0
+      },
+      {
+        "nome": "Benzina",
+        "hi": 42.0
+      },
+      {
+        "nome": "Biodiesel",
+        "hi": 39.0
+      },
+      {
+        "nome": "Borracha em tiras",
+        "hi": 32.0
+      },
+      {
+        "nome": "Borracha espuma",
+        "hi": 37.0
+      },
+      {
+        "nome": "Butano",
+        "hi": 46.0
+      },
+      {
+        "nome": "C-Heptano",
+        "hi": 46.0
+      },
+      {
+        "nome": "C-Hexano",
+        "hi": 46.0
+      },
+      {
+        "nome": "C-Pentano",
+        "hi": 46.0
+      },
+      {
+        "nome": "C-Propano",
+        "hi": 50.0
+      },
+      {
+        "nome": "Cacau em pó",
+        "hi": 17.0
+      },
+      {
+        "nome": "Cafeína",
+        "hi": 21.0
+      },
+      {
+        "nome": "Café",
+        "hi": 17.0
+      },
+      {
+        "nome": "Carbono",
+        "hi": 34.0
+      },
+      {
+        "nome": "Carvão",
+        "hi": 36.0
+      },
+      {
+        "nome": "Celulose",
+        "hi": 16.0
+      },
+      {
+        "nome": "Cereais",
+        "hi": 17.0
+      },
+      {
+        "nome": "Chocolate",
+        "hi": 25.0
+      },
+      {
+        "nome": "Chá",
+        "hi": 17.0
+      },
+      {
+        "nome": "Couro",
+        "hi": 19.0
+      },
+      {
+        "nome": "Creosoto/fenol",
+        "hi": 37.0
+      },
+      {
+        "nome": "Cálcio",
+        "hi": 4.0
+      },
+      {
+        "nome": "D-glucose",
+        "hi": 15.0
+      },
+      {
+        "nome": "Diesel",
+        "hi": 43.0
+      },
+      {
+        "nome": "Dietilamina",
+        "hi": 42.0
+      },
+      {
+        "nome": "Dietilcetona",
+        "hi": 34.0
+      },
+      {
+        "nome": "Dietiléter",
+        "hi": 37.0
+      },
+      {
+        "nome": "Enxofre",
+        "hi": 8.4
+      },
+      {
+        "nome": "Epóxi",
+        "hi": 34.0
+      },
+      {
+        "nome": "Etano",
+        "hi": 47.0
+      },
+      {
+        "nome": "Etanol (álcool etílico)",
+        "hi": 27.0
+      },
+      {
+        "nome": "Eteno (etileno)",
+        "hi": 50.0
+      },
+      {
+        "nome": "Etino",
+        "hi": 48.0
+      },
+      {
+        "nome": "Farinha de trigo",
+        "hi": 17.0
+      },
+      {
+        "nome": "Fenol",
+        "hi": 34.0
+      },
+      {
+        "nome": "Fibra sintética 6,6",
+        "hi": 29.0
+      },
+      {
+        "nome": "Fósforo",
+        "hi": 25.0
+      },
+      {
+        "nome": "Gasolina",
+        "hi": 47.0
+      },
+      {
+        "nome": "Glicerina",
+        "hi": 17.0
+      },
+      {
+        "nome": "Gordura e óleo vegetal",
+        "hi": 42.0
+      },
+      {
+        "nome": "Graxa, lubrificante",
+        "hi": 41.0
+      },
+      {
+        "nome": "Grãos",
+        "hi": 17.0
+      },
+      {
+        "nome": "Gás natural",
+        "hi": 26.0
+      },
+      {
+        "nome": "Heptano",
+        "hi": 46.0
+      },
+      {
+        "nome": "Hexametileno",
+        "hi": 46.0
+      },
+      {
+        "nome": "Hexano",
+        "hi": 46.0
+      },
+      {
+        "nome": "Hexaptano",
+        "hi": 46.0
+      },
+      {
+        "nome": "Hidreto de magnésio",
+        "hi": 17.0
+      },
+      {
+        "nome": "Hidreto de sódio",
+        "hi": 9.0
+      },
+      {
+        "nome": "Hidrogênio",
+        "hi": 143.0
+      },
+      {
+        "nome": "Leite em pó",
+        "hi": 17.0
+      },
+      {
+        "nome": "Linho",
+        "hi": 17.0
+      },
+      {
+        "nome": "Linóleo",
+        "hi": 20.0
+      },
+      {
+        "nome": "Lixo de cozinha",
+        "hi": 18.0
+      },
+      {
+        "nome": "Látex",
+        "hi": 44.0
+      },
+      {
+        "nome": "Lã",
+        "hi": 23.0
+      },
+      {
+        "nome": "Madeira",
+        "hi": 19.0
+      },
+      {
+        "nome": "Magnésio",
+        "hi": 25.0
+      },
+      {
+        "nome": "Manteiga",
+        "hi": 37.0
+      },
+      {
+        "nome": "Metano",
+        "hi": 50.0
+      },
+      {
+        "nome": "Metanol (álcool metílico)",
+        "hi": 20.0
+      },
+      {
+        "nome": "Monóxido de carbono",
+        "hi": 10.0
+      },
+      {
+        "nome": "N-Butano",
+        "hi": 45.0
+      },
+      {
+        "nome": "N-Octano",
+        "hi": 44.0
+      },
+      {
+        "nome": "N-Pentano",
+        "hi": 45.0
+      },
+      {
+        "nome": "Nafta",
+        "hi": 42.0
+      },
+      {
+        "nome": "Nitrocelulose",
+        "hi": 8.4
+      },
+      {
+        "nome": "Palha",
+        "hi": 16.0
+      },
+      {
+        "nome": "Papel",
+        "hi": 17.0
+      },
+      {
+        "nome": "Parafina",
+        "hi": 46.0
+      },
+      {
+        "nome": "Petróleo",
+        "hi": 41.0
+      },
+      {
+        "nome": "Plástico",
+        "hi": 31.0
+      },
+      {
+        "nome": "Poliacrilonitrico",
+        "hi": 30.0
+      },
+      {
+        "nome": "Policarbonato",
+        "hi": 29.0
+      },
+      {
+        "nome": "Policloreto de vinila (PVC, cloreto de polivinil, Polivinilclorido)",
+        "hi": 16.0
+      },
+      {
+        "nome": "Poliestireno",
+        "hi": 39.0
+      },
+      {
+        "nome": "Polietileno",
+        "hi": 44.0
+      },
+      {
+        "nome": "Polimetilmetacrilico",
+        "hi": 24.0
+      },
+      {
+        "nome": "Polioximetileno",
+        "hi": 15.0
+      },
+      {
+        "nome": "Polipropileno",
+        "hi": 43.0
+      },
+      {
+        "nome": "Poliuretano",
+        "hi": 23.0
+      },
+      {
+        "nome": "Poliéster",
+        "hi": 27.0
+      },
+      {
+        "nome": "Propano",
+        "hi": 46.0
+      },
+      {
+        "nome": "Resina de fenol",
+        "hi": 25.0
+      },
+      {
+        "nome": "Resina de ureia",
+        "hi": 21.0
+      },
+      {
+        "nome": "Resina melamínica",
+        "hi": 18.0
+      },
+      {
+        "nome": "Seda",
+        "hi": 19.0
+      },
+      {
+        "nome": "Sisal",
+        "hi": 17.0
+      },
+      {
+        "nome": "Sulfureto de carbono",
+        "hi": 12.5
+      },
+      {
+        "nome": "Sódio",
+        "hi": 4.5
+      },
+      {
+        "nome": "Tabaco",
+        "hi": 17.0
+      },
+      {
+        "nome": "Tolueno",
+        "hi": 42.0
+      },
+      {
+        "nome": "Turfa",
+        "hi": 34.0
+      },
+      {
+        "nome": "Ureia (ver também resina de ureia)",
+        "hi": 9.0
+      },
+      {
+        "nome": "Viscose",
+        "hi": 17.0
+      },
+      {
+        "nome": "Álcool alílico",
+        "hi": 34.0
+      },
+      {
+        "nome": "Álcool amílico",
+        "hi": 42.0
+      },
+      {
+        "nome": "Éter amílico",
+        "hi": 42.0
+      },
+      {
+        "nome": "Éter etílico",
+        "hi": 34.0
+      },
+      {
+        "nome": "Óleo de linhaça",
+        "hi": 37.0
+      },
+      {
+        "nome": "Óleo vegetal",
+        "hi": 42.0
+      }
+    ]
   }
 }

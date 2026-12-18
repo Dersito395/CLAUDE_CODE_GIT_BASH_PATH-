@@ -368,3 +368,33 @@ body.apresentacao .so-apres { display: inherit; }
 .classif .siglas dt { font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 13px; opacity: 1; }
 .classif .siglas dd { margin: 0; font-size: 13px; font-weight: 400; }
 .linha-servico td { background: #FFF3E8; }
+
+/* calculadora de carga de incêndio */
+.modal-calc { max-width: 760px; }
+.cc-lista { display: grid; gap: 8px; margin: 6px 0 12px; }
+.cc-linha { display: grid; grid-template-columns: 1fr 130px 90px 44px; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 12px; }
+.cc-nome { display: grid; }
+.cc-kg { display: flex; align-items: center; gap: 6px; }
+.cc-kg input { width: 100%; min-height: 44px; text-align: right; }
+.cc-mj { text-align: right; font-variant-numeric: tabular-nums; color: var(--grafite-2); font-size: .9rem; }
+.modal-calc select { width: 100%; min-height: 48px; margin-top: 8px; }
+.cc-fixo { position: sticky; bottom: -20px; z-index: 2; margin-top: 12px; }
+.cc-res { background: var(--fundo); border-radius: 14px; padding: 12px 14px; box-shadow: 0 -6px 16px rgba(20,20,25,.10); }
+@media (max-width: 560px) { .cc-res p { display: none; } .cc-num b { font-size: 1.8rem; } }
+.cc-num { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cc-num b { font-size: 2.2rem; line-height: 1; }
+.cc-selo { margin-left: auto; color: #fff; font-weight: 700; padding: 6px 12px; border-radius: 10px; font-size: .9rem; }
+.cc-selo.verde, .cc-barra i.verde { background: var(--st-verde); }
+.cc-selo.amarelo, .cc-barra i.amarelo { background: var(--st-amarelo); }
+.cc-selo.vermelho, .cc-barra i.vermelho { background: var(--st-vermelho); }
+.cc-barra { position: relative; display: flex; height: 16px; border-radius: 8px; overflow: visible; margin: 14px 0 4px; }
+.cc-barra i:first-child { border-radius: 8px 0 0 8px; }
+.cc-barra i:nth-child(3) { border-radius: 0 8px 8px 0; }
+.cc-barra em { position: absolute; top: -6px; width: 4px; height: 28px; margin-left: -2px; background: var(--grafite); border-radius: 2px; transition: left .25s; }
+.cc-esc { position: relative; height: 1.2em; font-size: .75rem; color: var(--mudo); }
+.cc-esc span { position: absolute; transform: translateX(-50%); }
+.cc-esc span:first-child { transform: none; }
+.cc-esc span:last-child { transform: translateX(-100%); }
+.cc-avisos { margin: 12px 0 0; padding-left: 18px; font-size: .82rem; color: var(--grafite-2); }
+.cc-resumo { display: block; margin-top: 6px; }
+@media (max-width: 560px) { .cc-linha { grid-template-columns: 1fr 110px 40px; } .cc-mj { display: none; } }
