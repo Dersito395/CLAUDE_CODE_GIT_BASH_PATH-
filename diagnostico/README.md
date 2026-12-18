@@ -38,3 +38,7 @@ Na primeira vez, o técnico informa o nome e cria um PIN. Toque em **Carregar ex
 ## Calculadora de carga de incêndio
 
 Na etapa Estrutura, o botão "Calcular pela massa dos materiais" aplica a fórmula do Anexo C da IT 14/2026 (qfi = soma de Mi × Hi ÷ Af), com os 108 materiais da Tabela C.1 (em `data/regras.json`, chave `calculadoraCarga`). O resultado pode ser usado como carga informada e o levantamento sai no relatório. Pela IT 14 (itens 4.1 a 4.4), a carga oficial da maioria das ocupações continua sendo a do Anexo A (ou Anexo B em depósitos); o app avisa isso quando o levantamento está em uso.
+
+## Cálculo da lotação
+
+Na etapa Estrutura, o app mostra a lotação mínima pela IT 42/2025, Anexo A (tabela da IT 11), conforme a ocupação: pela área construída ou, se os cômodos já tiverem área, cômodo a cômodo (cozinha de restaurante e hotel a 1 pessoa por 7 m², nota G; banheiros, circulações, garagem e área externa ficam fora). Em residências, 2 pessoas por dormitório. O botão "Usar" aplica o valor, e o app avisa quando a lotação informada fica abaixo do mínimo. Os fatores ficam em `data/regras.json`, chave `lotacao`.

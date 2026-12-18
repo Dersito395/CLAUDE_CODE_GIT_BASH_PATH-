@@ -1,7 +1,7 @@
 // Tela 7: relatório final em PDF (gerado no aparelho), proposta comercial opcional e WhatsApp.
 import { icon } from './icons.js';
 import { STATUS, PRIORIDADES, EMPRESA, AVISO_LEGAL, comodoInfo, equipInfo, RISCOS, CLASSES_FOGO, CATEGORIAS, SIGLAS } from './catalogo.js';
-import { itensSugeridos, kgGLP, localDoRisco, nomeOcupacao, statusClassificacao } from './motor.js';
+import { itensSugeridos, kgGLP, localDoRisco, nomeOcupacao, statusClassificacao, estimarLotacao } from './motor.js';
 import { esc, toast, dataBR, num, reais, medidor, selo } from './ui.js';
 import { db } from './db.js';
 import { mapaParaImagem } from './mapa.js';
@@ -353,6 +353,7 @@ export async function gerarRelatorioPDF(S) {
     paragrafo(doc, y + 6, 'Residência unifamiliar: não há exigência de licenciamento no Corpo de Bombeiros. Todos os itens deste relatório são RECOMENDAÇÕES PREVENTIVAS.', { tam: 9.5, cor: [17, 64, 126], larg: W - 2 * M - 8, x: M + 4, estilo: 'bold' });
     y += 22;
   }
+  const lotIT = estimarLotacao(D, S.base);
   doc.autoTable({
     startY: y, margin: { left: M, right: M, top: 30, bottom: 28 }, rowPageBreak: 'avoid', theme: 'grid',
     head: [[{ content: 'Classificação da edificação', colSpan: 2 }]],
@@ -360,7 +361,7 @@ export async function gerarRelatorioPDF(S) {
       ['Ocupação', t(`Grupo ${cls.ocupacao?.grupo || ''} • ${nomeOcupacao(cls)}`)],
       ['Área construída', `${num(cls.area)} m²`],
       ['Pavimentos / altura considerada', t(`${D.edificacao.pavimentos || 1} pavimento(s) • ${cls.alturaConsiderada ? num(cls.alturaConsiderada, 1) + ' m' : 'térrea'} (Tipo ${cls.alturaClasse.tipo} – ${cls.alturaClasse.nome})`)],
-      ['Lotação estimada', D.edificacao.lotacao ? `${D.edificacao.lotacao} pessoas` : '—'],
+      ['Lotação estimada', t(`${D.edificacao.lotacao ? `${D.edificacao.lotacao} pessoas` : '—'}${lotIT?.total ? ` • mínimo pela IT 42/2025, Anexo A: ${lotIT.total} pessoas (${lotIT.texto})` : ''}`)],
       ['Carga de incêndio', t(`${num(cls.cargaEspecifica)} MJ/m²${cls.cargaInformada ? ' (informada pelo técnico)' : ' (valor de tabela)'} • total ${num(cls.cargaTotalMJ / 1000, 1)} GJ • ${cls.risco?.nome || 'risco não definido'}`)],
       ['Pontos a confirmar na classe de risco', t(cls.alertas.map((a) => '- ' + a).join('\n'))],
       ['Processo aplicável', t(`${cls.processo?.nome || '—'}${cls.vigencia ? ` • validade da licença: ${cls.vigencia.texto}` : ''}`)],

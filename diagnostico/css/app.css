@@ -398,3 +398,8 @@ body.apresentacao .so-apres { display: inherit; }
 .cc-avisos { margin: 12px 0 0; padding-left: 18px; font-size: .82rem; color: var(--grafite-2); }
 .cc-resumo { display: block; margin-top: 6px; }
 @media (max-width: 560px) { .cc-linha { grid-template-columns: 1fr 110px 40px; } .cc-mj { display: none; } }
+
+/* sugestão de lotação (IT 42, Anexo A) */
+.sug-lot { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: var(--fundo); }
+.sug-lot small { flex: 1 1 240px; }
+.sug-lot.baixo { background: #FFF3E8; border: 1px solid var(--laranja); }

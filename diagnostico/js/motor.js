@@ -42,12 +42,48 @@ export function calcularLevantamento(lev, base) {
   return { area, itens, totalMJ, qfi, risco };
 }
 
+// População mínima pelo Anexo A da IT 42 (tabela da IT 11)
+export function estimarLotacao(D, base) {
+  const cfg = base.lotacao;
+  const e = D.edificacao;
+  const oc = base.ocupacoes.find((o) => o.id === e.ocupacaoId);
+  if (!cfg || !oc) return null;
+  const at = oc.atividades?.find((a) => a.id === e.atividadeId);
+  const divisao = (at?.divisao || oc.divisao || '').split('/')[0].trim();
+  const regra = cfg.regras.find((r) => (!r.ocupacoes || r.ocupacoes.includes(oc.id)) && (!r.grupos || r.grupos.includes(oc.grupo)) && (!r.divisoes || r.divisoes.includes(divisao)));
+  if (!regra) return null;
+  const comodos = D.comodos || [];
+  if (regra.pessoasPorDormitorio) {
+    const nq = comodos.filter((m) => m.tipo === 'quarto').length;
+    if (!nq) return { total: null, regra, divisao, base: 'dormitorios', linhas: [], texto: regra.texto, referencia: cfg.referencia, nota: cfg.nota, aviso: 'Cadastre os quartos na etapa Cômodos para calcular.' };
+    const dorm = nq + (nq <= 2 && comodos.some((m) => m.tipo === 'sala') ? 1 : 0);
+    return { total: dorm * regra.pessoasPorDormitorio, regra, divisao, base: 'dormitorios', linhas: [{ nome: `${dorm} dormitório(s)`, pessoas: dorm * regra.pessoasPorDormitorio }], texto: regra.texto, referencia: cfg.referencia, nota: cfg.nota };
+  }
+  const apoio = cfg.comodosApoio;
+  const comArea = comodos.filter((m) => Number(m.area) > 0 && !cfg.comodosSemPopulacao.includes(m.tipo));
+  let linhas;
+  let baseCalc;
+  if (comArea.length) {
+    baseCalc = 'comodos';
+    linhas = comArea.map((m) => {
+      const k = apoio && apoio.tipos.includes(m.tipo) && apoio.grupos.includes(oc.grupo) ? apoio.m2PorPessoa : regra.m2PorPessoa;
+      return { nome: m.nome || m.tipo, area: Number(m.area), m2PorPessoa: k, pessoas: Math.ceil(Number(m.area) / k) };
+    });
+  } else {
+    const area = Number(e.area) || 0;
+    if (!area) return null;
+    baseCalc = 'area';
+    linhas = [{ nome: 'Área construída', area, m2PorPessoa: regra.m2PorPessoa, pessoas: Math.ceil(area / regra.m2PorPessoa) }];
+  }
+  return { total: linhas.reduce((s, l) => s + l.pessoas, 0), regra, divisao, base: baseCalc, linhas, texto: regra.texto, referencia: cfg.referencia, nota: cfg.nota, aviso: regra.aviso };
+}
+
 // Itens da base que ainda não foram conferidos pelo especialista (fora as regras)
 export function secoesValidacao(base) {
   const c = base.classificacao || {};
   return [
     { id: 'ocupacoes', nome: 'Ocupações e atividades (grupo, divisão e carga de incêndio)', itens: base.ocupacoes || [] },
-    { id: 'classificacao', nome: 'Classificação: altura, classe de risco e processos', itens: [c.altura, c.riscoPorCarga, ...(c.processos || []), c.vigencia].filter(Boolean) },
+    { id: 'classificacao', nome: 'Classificação: altura, classe de risco, processos e lotação', itens: [c.altura, c.riscoPorCarga, ...(c.processos || []), c.vigencia, base.lotacao].filter(Boolean) },
     { id: 'verificacoesItem', nome: 'Verificações de equipamento (validade, Inmetro, altura, placa…)', itens: Object.values(base.verificacoesItem || {}).filter((x) => x && typeof x === 'object' && 'status' in x) },
   ];
 }
@@ -87,6 +123,8 @@ export function classificar(D, base) {
   const alt = faixa(base.classificacao.altura.faixas, h);
   const parcial = { ocupacao: oc, area, alturaConsiderada: h, risco };
   const processo = base.classificacao.processos.find((p) => atende(p.condicao || {}, D, parcial));
+  const lot = estimarLotacao(D, base);
+  if (lot?.total && Number(e.lotacao) > 0 && Number(e.lotacao) < lot.total) alertas.push(`A lotação informada (${e.lotacao} pessoas) está abaixo do mínimo calculado pela IT 42/2025, Anexo A (${lot.total} pessoas: ${lot.texto}). A lotação define iluminação, brigada, barra antipânico e o tipo de processo.`);
   for (const al of processo?.alertas || []) if (atende(al.condicao || {}, D, parcial)) alertas.push(al.texto);
   const vg = base.classificacao.vigencia;
   const vigencia = vg && processo && processo.id !== 'isento'

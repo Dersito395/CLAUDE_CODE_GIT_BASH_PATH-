@@ -2,7 +2,7 @@
 // App principal: estado, navegação, salvamento automático e telas 1 a 5.
 import { icon, equipIcon } from './icons.js';
 import { COMODOS, EQUIPAMENTOS, RISCOS, BOTIJOES, CATEGORIAS, comodoInfo, equipInfo, grupoAltura, CLASSES_FOGO, EMPRESA, SIGLAS } from './catalogo.js';
-import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses, nomeOcupacao, tamanhoMinimoPlaca, statusClassificacao, secoesValidacao } from './motor.js';
+import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses, nomeOcupacao, tamanhoMinimoPlaca, statusClassificacao, secoesValidacao, estimarLotacao } from './motor.js';
 import { db, comprimirImagem, pdfParaImagem, fotosDe } from './db.js';
 import { esc, toast, abrirModal, fecharModal, confirmar, selo, seloValidacao, contador, simNao, lerArquivo, sha256, getPath, setPath, dataBR, num, $, $$ } from './ui.js';
 import { htmlMapa, ativarMapa, localizarPino } from './mapa.js';
@@ -396,6 +396,17 @@ function htmlClassif() {
     <div class="refs">Fontes: ${cls.referencias.map(esc).join(' • ')} ${seloValidacao(statusClassificacao(cls, S.base))}</div></div>`;
 }
 
+function htmlSugestaoLotacao() {
+  const l = estimarLotacao(S.D, S.base);
+  if (!l) return '';
+  if (!l.total) return `<small class="peq mudo">IT 42/2025, Anexo A: ${esc(l.texto)}. ${esc(l.aviso || '')}</small>`;
+  const atual = Number(S.D.edificacao.lotacao) || 0;
+  const base = l.base === 'comodos' ? 'pela área dos cômodos' : l.base === 'dormitorios' ? 'pelos quartos cadastrados' : 'pela área construída';
+  return `<div class="sug-lot ${atual && atual < l.total ? 'baixo' : ''}">
+    <small class="peq">Mínimo pela IT 42/2025 (Anexo A): <b>${num(l.total)} pessoas</b>, ${base} (${esc(l.texto)}${l.base === 'comodos' ? '; ' + l.linhas.map((x) => `${esc(x.nome)} ${num(x.area)} m² ÷ ${num(x.m2PorPessoa, x.m2PorPessoa % 1 ? 1 : 0)} = ${num(x.pessoas)}`).join(' + ') : ''}${l.base === 'comodos' && l.linhas.some((x) => x.m2PorPessoa !== l.regra.m2PorPessoa) ? '; ' + esc(S.base.lotacao.comodosApoio.texto) : ''}).${l.aviso ? ' ' + esc(l.aviso) : ''}${atual && atual < l.total ? ' <b>A lotação informada está abaixo do mínimo.</b>' : ''}</small>
+    ${atual !== l.total ? `<button class="btn peq" data-a="usar-lotacao" data-n="${l.total}">${icon('check')} Usar ${num(l.total)}</button>` : ''}</div>`;
+}
+
 function tela3() {
   const e = S.D.edificacao;
   const locais = COMODOS.filter((c) => !['banheiro'].includes(c.id));
@@ -417,7 +428,7 @@ function tela3() {
     <div class="campo"><span>Área construída</span>${contador('edificacao.area', e.area, { passo: 10, un: 'm²' })}</div>
     <div class="campo"><span>Número de pavimentos</span>${contador('edificacao.pavimentos', e.pavimentos || 1, { min: 1 })}</div>
     <div class="campo"><span>Altura aproximada (piso do térreo ao piso do último andar)</span>${contador('edificacao.altura', e.altura, { passo: 1, un: 'm', decimal: true })}<small class="peq mudo" data-parcial="altura">${alturaConsiderada(S.D) ? 'Considerada: ' + num(alturaConsiderada(S.D), 1) + ' m' : 'Edificação térrea'}</small></div>
-    <div class="campo"><span>Ocupantes / lotação estimada</span>${contador('edificacao.lotacao', e.lotacao, { passo: 5, un: 'pessoas' })}</div>
+    <div class="campo"><span>Ocupantes / lotação estimada</span>${contador('edificacao.lotacao', e.lotacao, { passo: 5, un: 'pessoas' })}<div data-parcial="lotacao">${htmlSugestaoLotacao()}</div></div>
     <div class="campo"><span>Carga de incêndio do projeto ou levantamento (opcional)</span>${contador('edificacao.cargaInformada', e.cargaInformada, { passo: 50, un: 'MJ/m²' })}<small class="peq mudo">Deixe vazio para usar o valor de tabela da IT 14. Preencha se houver projeto aprovado ou levantamento dos materiais.</small>
       <button class="btn peq" data-a="calc-carga" style="margin-top:8px">${icon('balanca')} Calcular pela massa dos materiais (IT 14, Anexo C)</button>
       ${e.levantamentoCarga?.itens?.length ? `<small class="peq mudo cc-resumo">Levantamento salvo: ${e.levantamentoCarga.itens.length} material(is), ${num(e.levantamentoCarga.totalMJ)} MJ em ${num(e.levantamentoCarga.area)} m² = <b>${num(e.levantamentoCarga.qfi)} MJ/m²</b>${Number(e.cargaInformada) === e.levantamentoCarga.aplicado ? ' (em uso)' : ' (não está em uso)'}.</small>` : ''}</div>
@@ -588,6 +599,11 @@ async function acao(a, el) {
       return irEtapa(Number(el.dataset.n));
     }
     case 'fechar-modal': return fecharModal();
+    case 'usar-lotacao':
+      D.edificacao.lotacao = Number(el.dataset.n);
+      agendarSalvar();
+      toast(`Lotação de ${num(D.edificacao.lotacao)} pessoas aplicada.`);
+      return render();
     case 'calc-carga':
       return abrirCalculadora(D, S.base, async (lev) => {
         D.edificacao.levantamentoCarga = lev;
@@ -770,6 +786,8 @@ function atualizarParciais(caminho = '') {
     const ref = L ? tamanhoMinimoPlaca(el.dataset.dicaPlaca, L, S.base.verificacoesItem) : '';
     el.textContent = `IT 20/2026, Anexo A: área da placa > L²/2000.${ref ? ` Para ${num(L, 1)} m: a partir de ${ref} cm.` : ''}`;
   }
+  const pl = $('[data-parcial="lotacao"]');
+  if (pl) { const novo = htmlSugestaoLotacao(); if (pl.innerHTML !== novo) pl.innerHTML = novo; }
   const h = $('[data-parcial="altura"]');
   if (h) h.textContent = alturaConsiderada(S.D) ? 'Considerada: ' + num(alturaConsiderada(S.D), 1) + ' m' : 'Edificação térrea';
   for (const el of $$('[data-parcial^="st-"]')) {

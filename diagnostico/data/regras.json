@@ -2789,5 +2789,144 @@
         "hi": 42.0
       }
     ]
+  },
+  "lotacao": {
+    "referencia": "IT 42/2025 – Anexo A (dados para o dimensionamento das saídas; fonte: IT 11 – Saídas de emergência), notas A, C, E, G e M",
+    "nota": "Os parâmetros são os mínimos aceitáveis para o cálculo da população (nota A). Se houver leiaute de assentos ou leitos em planta, ele pode ser usado (nota N).",
+    "status": "A VALIDAR",
+    "comodosSemPopulacao": [
+      "banheiro",
+      "corredor",
+      "escada",
+      "garagem",
+      "area_externa"
+    ],
+    "comodosApoio": {
+      "tipos": [
+        "cozinha",
+        "cozinha_industrial",
+        "area_servico"
+      ],
+      "grupos": [
+        "B",
+        "F"
+      ],
+      "m2PorPessoa": 7,
+      "texto": "cozinha e apoio em hotel e restaurante: 1 pessoa por 7 m² (nota G)"
+    },
+    "regras": [
+      {
+        "divisoes": [
+          "A-1",
+          "A-2"
+        ],
+        "pessoasPorDormitorio": 2,
+        "texto": "2 pessoas por dormitório; com até 2 dormitórios, a sala conta como dormitório (nota C)"
+      },
+      {
+        "grupos": [
+          "B"
+        ],
+        "m2PorPessoa": 15,
+        "texto": "1 pessoa por 15 m²"
+      },
+      {
+        "ocupacoes": [
+          "loja",
+          "farmacia"
+        ],
+        "m2PorPessoa": 7,
+        "texto": "lojas: 1 pessoa por 7 m² (nota M)"
+      },
+      {
+        "grupos": [
+          "C"
+        ],
+        "m2PorPessoa": 5,
+        "texto": "1 pessoa por 5 m²"
+      },
+      {
+        "grupos": [
+          "D"
+        ],
+        "m2PorPessoa": 7,
+        "texto": "1 pessoa por 7 m²"
+      },
+      {
+        "grupos": [
+          "E"
+        ],
+        "m2PorPessoa": 1.5,
+        "texto": "1 pessoa por 1,5 m² de sala de aula",
+        "aviso": "Na escola, conta só a área das salas de aula: informe os cômodos com a área de cada sala para o cálculo ficar correto."
+      },
+      {
+        "divisoes": [
+          "F-2",
+          "F-5",
+          "F-8"
+        ],
+        "m2PorPessoa": 1,
+        "texto": "1 pessoa por m²"
+      },
+      {
+        "divisoes": [
+          "F-1",
+          "F-4",
+          "F-10"
+        ],
+        "m2PorPessoa": 3,
+        "texto": "1 pessoa por 3 m²"
+      },
+      {
+        "divisoes": [
+          "F-3",
+          "F-6",
+          "F-7",
+          "F-9"
+        ],
+        "m2PorPessoa": 0.5,
+        "texto": "2 pessoas por m²"
+      },
+      {
+        "divisoes": [
+          "F-11"
+        ],
+        "m2PorPessoa": 0.3333,
+        "texto": "3 pessoas por m²"
+      },
+      {
+        "divisoes": [
+          "G-4",
+          "G-5"
+        ],
+        "m2PorPessoa": 20,
+        "texto": "1 pessoa por 20 m²"
+      },
+      {
+        "divisoes": [
+          "H-1",
+          "H-6",
+          "H-4",
+          "H-5"
+        ],
+        "m2PorPessoa": 7,
+        "texto": "1 pessoa por 7 m²"
+      },
+      {
+        "grupos": [
+          "I"
+        ],
+        "m2PorPessoa": 10,
+        "texto": "1 pessoa por 10 m²"
+      },
+      {
+        "grupos": [
+          "J"
+        ],
+        "m2PorPessoa": 30,
+        "texto": "1 pessoa por 30 m²"
+      }
+    ]
   }
 }

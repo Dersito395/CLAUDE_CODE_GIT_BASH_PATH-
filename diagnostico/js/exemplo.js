@@ -30,7 +30,7 @@ export function exemploRestaurante(tecnico = 'Técnico Fire Command') {
   const d = (dias) => new Date(Date.now() + dias * 86400000).toISOString().slice(0, 10);
   D.cliente = { nome: 'Lanchonete Sabor do Centro (exemplo)', telefone: '(14) 90000-0000', email: 'contato@exemplo.com.br', endereco: 'Rua Exemplo, 123 – Centro', municipio: 'Marília', consentimento: true, consentimentoEm: new Date().toISOString() };
   D.edificacao = {
-    categoria: 'comercial', ocupacaoId: 'restaurante', area: 180, pavimentos: 1, altura: '', lotacao: 60, planta: null,
+    categoria: 'comercial', ocupacaoId: 'restaurante', area: 180, pavimentos: 1, altura: '', lotacao: 115, planta: null,
     riscos: {
       oleo: { ativo: true, local: 'cozinha_industrial' },
       glp: { ativo: true, local: 'area_externa', botijoes: { P13: 1, P45: 1 } },
