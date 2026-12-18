@@ -108,7 +108,7 @@ export const SIGLAS = [
   ['GJ', 'Gigajoule: 1.000 MJ. Usado para a carga de incêndio total do prédio.'],
   ['MJ/m²', 'Carga de incêndio específica: energia que pode ser liberada por metro quadrado de piso. É ela que define a classe de risco.'],
   ['Carga total', 'Carga específica (MJ/m²) × área construída (m²). Mostrada em GJ.'],
-  ['Classe de risco', 'Baixo (até 300 MJ/m²), médio (acima de 300 até 1.200 MJ/m²) ou alto (acima de 1.200 MJ/m²). Define, por exemplo, a distância máxima até um extintor.'],
+  ['Classe de risco', 'Baixo (até 300 MJ/m²), médio (acima de 300 até 1.200 MJ/m²) ou alto (acima de 1.200 MJ/m²). Define, por exemplo, a distância máxima até um extintor (Decreto 69.118/2024, Tabela 3). Não é o mesmo "risco da atividade econômica" usado para a licença de funcionamento.'],
   ['Grupo / divisão', 'Código da ocupação no Regulamento (ex.: A-1 casa, C-1 comércio de baixa carga, F-8 restaurante, I-2 indústria de média carga).'],
   ['AVCB', 'Auto de Vistoria do Corpo de Bombeiros: licença emitida após vistoria (processo PT).'],
   ['CLCB', 'Certificado de Licença do Corpo de Bombeiros: licença do processo simplificado (PTS).'],

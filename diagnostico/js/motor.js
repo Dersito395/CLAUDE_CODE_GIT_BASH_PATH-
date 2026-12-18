@@ -56,8 +56,7 @@ export function classificar(D, base) {
   if (!informada && (oc?.grupo === 'J' || e.riscos?.material_combustivel?.ativo)) alertas.push('Há estoque ou depósito: a carga real depende do material e da altura de armazenamento (IT 14/2026, Anexo B). Para confirmar, informe a carga do projeto ou faça o levantamento.');
   if (informada && cargaTabela && informada !== cargaTabela) alertas.push(`A carga informada (${informada} MJ/m²) é diferente da carga de tabela (${cargaTabela} MJ/m²): a divisão da ocupação (${divisao}) pode mudar. Confira no Decreto 69.118/2024.`);
   if (e.riscos?.inflamaveis?.ativo) alertas.push('Há produtos inflamáveis: em quantidade relevante eles aumentam a carga de incêndio e podem exigir IT específica.');
-  if (!informada) alertas.push('Se o prédio tiver mais de uma atividade (ex.: loja com depósito ou fábrica com escritório), cada área pode ter carga diferente. Confira a mais severa.');
-  alertas.push('As faixas de risco (baixo até 300, médio até 1.200, alto acima de 1.200 MJ/m²) ainda precisam ser conferidas no Decreto 69.118/2024.');
+  if (!informada) alertas.push('Se o prédio tiver mais de uma atividade (ex.: loja com depósito ou fábrica com escritório): atividades secundárias de até 750 m² seguem a atividade principal; acima disso é ocupação mista e valem as exigências de maior rigor (Decreto 69.118/2024, art. 4º, §§ 3º a 5º).');
   const alt = faixa(base.classificacao.altura.faixas, h);
   const processo = base.classificacao.processos.find((p) => {
     const c = p.condicao || {};
@@ -168,8 +167,20 @@ export function statusItem(probs) {
 
 // ---------------- avaliação das regras ----------------
 function condicaoAtende(regra, D, cls) {
-  const c = regra.condicao || {};
+  return atende(regra.condicao || {}, D, cls);
+}
+
+// Decreto 69.118/2024: "pequeno porte" = área ≤ 750 m² e altura ≤ 12 m (Tabela 5); acima disso, Tabelas 6
+export const portePequeno = (cls) => cls.area <= 750 && cls.alturaConsiderada <= 12;
+
+function atende(c, D, cls) {
   const e = D.edificacao;
+  if (c.porte && (c.porte === 'pequeno') !== portePequeno(cls)) return false;
+  const grupo = cls.ocupacao?.grupo || '';
+  if (c.grupos && !c.grupos.includes(grupo)) return false;
+  if (c.gruposExceto && c.gruposExceto.includes(grupo)) return false;
+  if (c.algum && !c.algum.some((x) => atende(x, D, cls))) return false;
+  if (c.nenhum && c.nenhum.some((x) => atende(x, D, cls))) return false;
   if (c.categorias && !c.categorias.includes(e.categoria)) return false;
   if (c.ocupacoes && !c.ocupacoes.includes(e.ocupacaoId)) return false;
   if (c.areaMin != null && cls.area < c.areaMin) return false;

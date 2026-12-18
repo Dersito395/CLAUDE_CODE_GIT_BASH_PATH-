@@ -1,13 +1,14 @@
 {
-  "versao": "2026.12-rascunho-2",
+  "versao": "2026.12-rascunho-3",
   "atualizadoEm": "2026-12-17",
-  "aviso": "BASE DE EXEMPLO EM REVISÃO. Itens e valores das ITs 11, 14, 18, 19, 20 e 21 (edição 2026, em vigor desde 07/12/2026 – Portaria CCB-021/812/2026) foram conferidos com o texto reproduzido em guiasegci.com.br em 17/12/2026. Os enquadramentos do Decreto 69.118/2024 e as ITs 01, 28, 41 e 42 ainda não foram conferidos. Todas as regras continuam A VALIDAR até o especialista conferir com o texto oficial (Diário Oficial / site do CBPMESP).",
+  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 – e com as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Ainda não conferidas: ITs 01, 17, 22, 28, 41 e 42. Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
   "fontes": [
     {
       "id": "DEC-69118",
       "sigla": "Decreto 69.118/2024",
-      "titulo": "Decreto Estadual nº 69.118/2024 – Regulamento de Segurança Contra Incêndios das edificações e áreas de risco do Estado de São Paulo",
-      "status": "A VALIDAR"
+      "titulo": "Decreto Estadual nº 69.118, de 9 de dezembro de 2024 – Regulamento de Segurança Contra Incêndios das edificações e áreas de risco do Estado de São Paulo (revogou o Decreto 63.911/2018)",
+      "status": "A VALIDAR",
+      "conferido": "Texto lido em 18/12/2026 (al.sp.gov.br): art. 4º (aplicação, residência unifamiliar, ocupação mista) e Anexo A, Tabelas 1, 2, 3, 5 e 6"
     },
     {
       "id": "IT-01",
@@ -85,6 +86,13 @@
       "conferido": "Texto recebido em 17/12/2026; sem regra cadastrada nesta versão (aplica-se a edificações maiores ou a projeto técnico)"
     },
     {
+      "id": "IT-17",
+      "sigla": "IT 17",
+      "titulo": "Brigada de incêndio",
+      "status": "A VALIDAR",
+      "conferido": "Citada pelo Decreto; texto ainda não conferido"
+    },
+    {
       "id": "IT-18",
       "sigla": "IT 18/2026",
       "titulo": "Iluminação de emergência",
@@ -121,6 +129,13 @@
       "conferido": "Texto lido em 17/12/2026 (guiasegci.com.br)"
     },
     {
+      "id": "IT-22",
+      "sigla": "IT 22",
+      "titulo": "Sistemas de hidrantes e de mangotinhos para combate a incêndio",
+      "status": "A VALIDAR",
+      "conferido": "Citada pelo Decreto; texto ainda não conferido"
+    },
+    {
       "id": "IT-28",
       "sigla": "IT 28",
       "titulo": "Manipulação, armazenamento, comercialização e utilização de gás liquefeito de petróleo (GLP)",
@@ -149,7 +164,7 @@
       "descricao": "Habitação unifamiliar",
       "cargaIncendio": 300,
       "icone": "casa",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Casas térreas ou sobrados – A-1, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Casas térreas ou sobrados – A-1, 300 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -161,7 +176,7 @@
       "descricao": "Habitação multifamiliar",
       "cargaIncendio": 300,
       "icone": "predio",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Apartamentos – A-2, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Apartamentos – A-2, 300 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -271,7 +286,7 @@
       "descricao": "Comércio varejista de alimentos e utilidades",
       "cargaIncendio": 400,
       "icone": "mercado",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Supermercados – C-2, 400 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Supermercados – C-2, 400 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -283,7 +298,7 @@
       "descricao": "Comércio varejista",
       "cargaIncendio": 1000,
       "icone": "farmacia",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Farmácia sem manipulação – C-2, 1000 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Farmácia sem manipulação – C-2, 1000 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -295,7 +310,7 @@
       "descricao": "Local para prestação de serviço profissional ou condução de negócios",
       "cargaIncendio": 700,
       "icone": "escritorio",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Serviços de escritório e apoio administrativo – D-1, 700 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Serviços de escritório e apoio administrativo – D-1, 700 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -307,7 +322,7 @@
       "descricao": "Prestação de serviço pessoal (A VALIDAR: conferir divisão no Decreto)",
       "cargaIncendio": 700,
       "icone": "salao",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Cabeleireiros, manicure e pedicure – D-1, 700 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Cabeleireiros, manicure e pedicure – D-1, 700 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -319,7 +334,7 @@
       "descricao": "Clínica e consultório médico ou odontológico",
       "cargaIncendio": 250,
       "icone": "clinica",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Atividade médica ambulatorial restrita a consultas – H-6, 250 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Atividade médica ambulatorial restrita a consultas – H-6, 250 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -331,7 +346,7 @@
       "descricao": "Local para refeição",
       "cargaIncendio": 300,
       "icone": "restaurante",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Restaurantes e similares – F-8, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Restaurantes e similares – F-8, 300 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -343,7 +358,7 @@
       "descricao": "Serviço de conservação, manutenção e reparos",
       "cargaIncendio": 300,
       "icone": "oficina",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Manutenção e reparação mecânica de veículos – G-4, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Manutenção e reparação mecânica de veículos – G-4, 300 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -355,7 +370,7 @@
       "descricao": "Fabricação, montagem ou beneficiamento em pequena escala",
       "cargaIncendio": null,
       "icone": "industria",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (Grupo I); IT 14/2026 – Anexo A (a divisão e a carga dependem da atividade). \"Pequeno porte\" não é termo do Regulamento: a área e a altura informadas definem o processo",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1 (Grupo I: I-1 até 300, I-2 de 300 a 1.200, I-3 acima de 1.200 MJ/m²); IT 14/2026 – Anexo A (a divisão e a carga dependem da atividade). \"Pequeno porte\" não é termo do Regulamento: a área e a altura informadas definem o processo",
       "status": "A VALIDAR",
       "atividades": [
         {
@@ -421,11 +436,11 @@
       "categoria": "comercial",
       "nome": "Depósito / galpão",
       "grupo": "J",
-      "divisao": "J-3",
+      "divisao": "J-2 / J-3",
       "descricao": "Depósito com média carga de incêndio (A VALIDAR: J-1 a J-4 conforme o material)",
       "cargaIncendio": 800,
       "icone": "deposito",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – item 4.4 e Anexo B: depósitos usam a carga pela altura de armazenamento (valor do app é estimativa – A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1 (J-1 incombustível, J-2 até 300, J-3 de 300 a 1.200, J-4 acima de 1.200 MJ/m²); IT 14/2026 – item 4.4 e Anexo B: depósitos usam a carga pela altura de armazenamento (valor do app é estimativa – A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -437,7 +452,7 @@
       "descricao": "Espaço para cultura física",
       "cargaIncendio": 300,
       "icone": "academia",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Atividades de condicionamento físico – E-3, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Atividades de condicionamento físico – E-3, 300 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -449,7 +464,7 @@
       "descricao": "Escola em geral",
       "cargaIncendio": 300,
       "icone": "escola",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Ensino fundamental – E-1, 300 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Ensino fundamental – E-1, 300 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -461,7 +476,7 @@
       "descricao": "Hotel e assemelhado",
       "cargaIncendio": 500,
       "icone": "hotel",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Hotéis – B-1, 500 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Hotéis – B-1, 500 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     },
     {
@@ -473,7 +488,7 @@
       "descricao": "Local religioso",
       "cargaIncendio": 200,
       "icone": "igreja",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Organizações religiosas ou filosóficas – F-2, 200 MJ/m² (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 1; IT 14/2026 – Anexo A: Organizações religiosas ou filosóficas – F-2, 200 MJ/m² (A VALIDAR)",
       "status": "A VALIDAR"
     }
   ],
@@ -496,7 +511,7 @@
           "nome": "Risco alto"
         }
       ],
-      "referencia": "Decreto 69.118/2024 – classificação quanto à carga de incêndio: até 300 MJ/m² baixo, acima de 300 até 1.200 médio, acima de 1.200 alto (faixas a confirmar no Decreto; coerentes com as divisões C-1/C-2 e I-1/I-2 da IT 14/2026); valores de carga pela IT 14/2026, Anexos A e B",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 3: baixo até 300 MJ/m², médio de 300 a 1.200 MJ/m², alto acima de 1.200 MJ/m² (não se aplica à classificação de risco da atividade econômica, arts. 29 a 31); valores de carga pela IT 14/2026, Anexos A e B",
       "status": "A VALIDAR"
     },
     "altura": {
@@ -504,7 +519,7 @@
         {
           "ate": 0,
           "tipo": "I",
-          "nome": "Edificação térrea"
+          "nome": "Edificação térrea (um pavimento)"
         },
         {
           "ate": 6,
@@ -514,25 +529,25 @@
         {
           "ate": 12,
           "tipo": "III",
-          "nome": "Média altura (6 < H ≤ 12 m)"
+          "nome": "Edificação de baixa-média altura (6 < H ≤ 12 m)"
         },
         {
           "ate": 23,
           "tipo": "IV",
-          "nome": "Medianamente alta (12 < H ≤ 23 m)"
+          "nome": "Edificação de média altura (12 < H ≤ 23 m)"
         },
         {
           "ate": 30,
           "tipo": "V",
-          "nome": "Alta (23 < H ≤ 30 m)"
+          "nome": "Edificação medianamente alta (23 < H ≤ 30 m)"
         },
         {
           "ate": null,
           "tipo": "VI",
-          "nome": "Muito alta (H > 30 m)"
+          "nome": "Edificação alta (H > 30 m)"
         }
       ],
-      "referencia": "Decreto 69.118/2024 – classificação quanto à altura; IT 03 – definição de altura da edificação (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 2, e arts. 16 e 17 (medição da altura)",
       "status": "A VALIDAR"
     },
     "processos": [
@@ -545,7 +560,7 @@
         },
         "nome": "Não exige licenciamento no Corpo de Bombeiros",
         "descricao": "Residência unifamiliar não precisa de AVCB/CLCB. Todo o diagnóstico é recomendação preventiva.",
-        "referencia": "Decreto 69.118/2024 – edificações dispensadas (A VALIDAR)",
+        "referencia": "Decreto 69.118/2024 – art. 4º, § 1º, item 1 (residências exclusivamente unifamiliares estão excluídas das exigências); § 6º (medidas em residências como boa prática)",
         "status": "A VALIDAR"
       },
       {
@@ -556,7 +571,7 @@
         },
         "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
         "descricao": "Edificação de menor porte: regularização pelo processo simplificado, resultando no Certificado de Licença do Corpo de Bombeiros (CLCB).",
-        "referencia": "IT 42 / IT 01 – limites de área e altura (A VALIDAR)",
+        "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 5 (área ≤ 750 m² e altura ≤ 12 m); procedimento PTS/CLCB pela IT 42 e IT 01 (a confirmar)",
         "status": "A VALIDAR"
       },
       {
@@ -564,7 +579,7 @@
         "condicao": {},
         "nome": "Projeto Técnico (PT) → AVCB",
         "descricao": "Edificação acima dos limites do PTS: exige projeto técnico elaborado por profissional habilitado e vistoria para emissão do AVCB.",
-        "referencia": "IT 01 – procedimentos administrativos (A VALIDAR)",
+        "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6 (área > 750 m² ou altura > 12 m); procedimento PT/AVCB pela IT 01 (a confirmar)",
         "status": "A VALIDAR"
       }
     ]
@@ -1082,7 +1097,7 @@
         }
       },
       "tipo": "RECOMENDADA",
-      "referencia": "Recomendação preventiva – a IT 21/2026 não se aplica a residência unifamiliar (item 2.1)",
+      "referencia": "Recomendação preventiva – a IT 21/2026 não se aplica a residência unifamiliar (item 2.1); Decreto 69.118/2024, art. 4º, § 6º (medidas em residências como boa prática)",
       "prioridade": "imediato",
       "vidaEmRisco": true,
       "explicacao": "A maioria dos incêndios em casa começa na cozinha. Um extintor ABC perto dela permite apagar o fogo no início, antes que ele atinja o resto da casa.",
@@ -1164,7 +1179,7 @@
     {
       "id": "DET-001",
       "equipamento": "detector_fumaca",
-      "titulo": "Detecção de incêndio em hospedagem",
+      "titulo": "Detecção de incêndio nos quartos de hotel",
       "condicao": {
         "categorias": [
           "comercial"
@@ -1174,12 +1189,10 @@
         ],
         "escopo": "comodo",
         "comodos": [
-          "quarto",
-          "corredor",
-          "sala",
-          "escritorio",
-          "estoque"
-        ]
+          "quarto"
+        ],
+        "porte": "grande",
+        "pavimentosMin": 2
       },
       "exigencia": {
         "aceita": [
@@ -1187,14 +1200,14 @@
         ],
         "quantidadeMinima": 1,
         "areaPorUnidade": 81,
-        "texto": "Detector em cada ambiente; cada detector pontual cobre até 81 m² (teto plano até 8 m de altura)",
+        "texto": "Detector de fumaça em todos os quartos",
         "sugestao": {
           "equipamento": "detector_fumaca",
           "descricao": "Detector de fumaça (endereçável ou autônomo, conforme projeto)"
         }
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "Decreto 69.118/2024 – tabela de exigências do Grupo B (a confirmar); IT 19/2026 – item 4.49 (até 81 m² por detector pontual, teto até 8 m)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 6B, nota 5 (detectores em todos os quartos; exigida a partir de H ≤ 6 m, não na edificação térrea); IT 19/2026 – item 4.49",
       "prioridade": "imediato",
       "vidaEmRisco": true,
       "explicacao": "Hóspedes dormem em local que não conhecem. O detector avisa cedo, enquanto ainda há tempo de sair.",
@@ -1209,13 +1222,38 @@
         "categorias": [
           "comercial"
         ],
-        "areaMin": 750.01,
         "escopo": "comodo",
         "comodos": [
           "salao_vendas",
           "escritorio",
           "estoque",
           "corredor"
+        ],
+        "algum": [
+          {
+            "grupos": [
+              "C"
+            ],
+            "areaMin": 3000.01
+          },
+          {
+            "grupos": [
+              "C",
+              "D",
+              "E",
+              "F",
+              "H",
+              "I",
+              "J"
+            ],
+            "alturaMin": 12.01
+          },
+          {
+            "grupos": [
+              "G"
+            ],
+            "alturaMin": 30.01
+          }
         ]
       },
       "exigencia": {
@@ -1224,14 +1262,14 @@
         ],
         "quantidadeMinima": 1,
         "areaPorUnidade": 81,
-        "texto": "Sistema de detecção nas áreas (até 81 m² por detector) com acionadores manuais a no máximo 30 m de qualquer ponto, entre 0,90 m e 1,35 m do piso — conferir se a divisão exige",
+        "texto": "Sistema de detecção nas áreas (até 81 m² por detector), com acionadores manuais a no máximo 30 m de qualquer ponto",
         "sugestao": {
           "equipamento": "detector_fumaca",
           "descricao": "Detector de fumaça"
         }
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "Decreto 69.118/2024 – tabela de exigências conforme divisão, área e altura (a confirmar); IT 19/2026 – item 4.49 (área de cobertura) e itens 4.7 a 4.11 (acionadores manuais)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6C a 6J (comércio: acima de 3.000 m² ou depósitos acima de 750 m²; demais grupos: altura acima de 12 m; G-4: acima de 30 m); IT 19/2026 – itens 4.7 a 4.11 e 4.49",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Em edificações maiores, o fogo pode começar em um lugar sem ninguém por perto. A detecção automática dá o alarme logo no início.",
@@ -1264,7 +1302,48 @@
         }
       },
       "tipo": "RECOMENDADA",
-      "referencia": "Recomendação preventiva – não exigida para unidades residenciais",
+      "referencia": "Recomendação preventiva – não exigida para unidades residenciais; Decreto 69.118/2024, art. 4º, § 6º (medidas em residências como boa prática)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Quem está dormindo não sente o cheiro da fumaça. A maioria das mortes em incêndios residenciais acontece à noite, por inalação de fumaça. O detector acorda a família a tempo.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "DET-104",
+      "equipamento": "detector_fumaca",
+      "titulo": "Detector nos quartos (recomendação para hotel pequeno)",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "ocupacoes": [
+          "hotel"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "quarto"
+        ],
+        "nenhum": [
+          {
+            "porte": "grande",
+            "pavimentosMin": 2
+          }
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "detector_fumaca"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "1 detector de fumaça autônomo no teto de cada quarto",
+        "sugestao": {
+          "equipamento": "detector_fumaca",
+          "descricao": "Detector de fumaça autônomo com bateria de longa duração"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva – Decreto 69.118/2024, Tabela 5 não exige detecção para este porte",
       "prioridade": "imediato",
       "vidaEmRisco": true,
       "explicacao": "Quem está dormindo não sente o cheiro da fumaça. A maioria das mortes em incêndios residenciais acontece à noite, por inalação de fumaça. O detector acorda a família a tempo.",
@@ -1355,6 +1434,25 @@
         "comodos": [
           "corredor",
           "escada"
+        ],
+        "algum": [
+          {
+            "porte": "grande"
+          },
+          {
+            "pavimentosMin": 3
+          },
+          {
+            "grupos": [
+              "F"
+            ],
+            "lotacaoMin": 51
+          },
+          {
+            "grupos": [
+              "B"
+            ]
+          }
         ]
       },
       "exigencia": {
@@ -1370,7 +1468,7 @@
         }
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 18/2026 – itens 4.4.1.1 (espaçamento), 5.2 (3 lux / 5 lux) e 5.3 (até 30 V); ABNT NBR 10898, adotada no item 2.2 (tensão e autonomia mínima de 1 h)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 5 (até 750 m² e 12 m: exigida só com mais de 2 pavimentos; no Grupo F também com lotação acima de 50 pessoas; Grupo B exceto motéis sem corredor interno) e Tabelas 6 (acima de 750 m² ou 12 m: exigida); IT 18/2026 – itens 4.4.1.1 (espaçamento), 5.2 (3 lux / 5 lux) e 5.3 (até 30 V); ABNT NBR 10898, adotada no item 2.2 (tensão e autonomia mínima de 1 h)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Durante um incêndio a energia costuma cair e a fumaça escurece o ambiente. A iluminação de emergência acende sozinha e mostra o caminho até a saída.",
@@ -1391,6 +1489,25 @@
           "escritorio",
           "cozinha_industrial",
           "estoque"
+        ],
+        "algum": [
+          {
+            "porte": "grande"
+          },
+          {
+            "pavimentosMin": 3
+          },
+          {
+            "grupos": [
+              "F"
+            ],
+            "lotacaoMin": 51
+          },
+          {
+            "grupos": [
+              "B"
+            ]
+          }
         ]
       },
       "exigencia": {
@@ -1406,10 +1523,64 @@
         }
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 18/2026 – itens 4.4.1.1 e 4.4.1.2 (isenção de salas pequenas)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 5 (até 750 m² e 12 m: exigida só com mais de 2 pavimentos; no Grupo F também com lotação acima de 50 pessoas; Grupo B exceto motéis sem corredor interno) e Tabelas 6 (acima de 750 m² ou 12 m: exigida); IT 18/2026 – itens 4.4.1.1 e 4.4.1.2 (isenção de salas pequenas)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Clientes e funcionários precisam enxergar a saída mesmo sem energia elétrica.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ILU-102",
+      "equipamento": "iluminacao_emergencia",
+      "titulo": "Iluminação de emergência (recomendação para prédio pequeno)",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "comodo",
+        "comodos": [
+          "corredor",
+          "escada",
+          "salao_vendas"
+        ],
+        "nenhum": [
+          {
+            "porte": "grande"
+          },
+          {
+            "pavimentosMin": 3
+          },
+          {
+            "grupos": [
+              "F"
+            ],
+            "lotacaoMin": 51
+          },
+          {
+            "grupos": [
+              "B"
+            ]
+          }
+        ]
+      },
+      "exigencia": {
+        "aceita": [
+          "iluminacao_emergencia"
+        ],
+        "quantidadeMinima": 1,
+        "texto": "Não exigida pelo Decreto para este porte, mas recomendada: 1 luminária de emergência na rota até a saída",
+        "sugestao": {
+          "equipamento": "iluminacao_emergencia",
+          "descricao": "Luminária de emergência LED até 30 V (ABNT NBR 10898), autonomia mínima de 1 hora"
+        }
+      },
+      "tipo": "RECOMENDADA",
+      "referencia": "Recomendação preventiva – Decreto 69.118/2024, Anexo A, Tabela 5 não exige para este porte",
+      "prioridade": "melhoria",
+      "vidaEmRisco": false,
+      "explicacao": "Se faltar energia durante um incêndio, a luz de emergência mostra o caminho até a saída. Pela norma ela não é obrigatória aqui, mas é barata e reduz o risco.",
       "status": "A VALIDAR",
       "verificadoEm": null
     },
@@ -1439,7 +1610,7 @@
         }
       },
       "tipo": "RECOMENDADA",
-      "referencia": "Recomendação preventiva",
+      "referencia": "Recomendação preventiva; Decreto 69.118/2024, art. 4º, § 6º (medidas em residências como boa prática)",
       "prioridade": "melhoria",
       "vidaEmRisco": false,
       "explicacao": "Se faltar energia durante um incêndio à noite, a luminária ajuda a família a descer a escada e sair sem tropeçar.",
@@ -1551,6 +1722,88 @@
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "A placa de alerta avisa quem passa pelo local de que ali existe um risco específico e o que não deve ser feito.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ALA-001",
+      "equipamento": "verificacao",
+      "titulo": "Alarme de incêndio",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "porte": "grande"
+      },
+      "exigencia": {
+        "pergunta": "Existe alarme de incêndio com acionador manual em cada pavimento (a no máximo 30 m de qualquer ponto, entre 0,90 m e 1,35 m do piso) e central em local visível?",
+        "texto": "Sistema de alarme com acionadores manuais (1 por pavimento, no máximo 30 m de caminhamento, 0,90 a 1,35 m do piso) e central audível em toda a edificação"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6A a 6J (exigido acima de 750 m² ou 12 m; em condomínio pode ficar na portaria com vigilância 24 h); IT 19/2026 – itens 4.6 a 4.9",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Em um prédio maior, muita gente não vê o início do fogo. O alarme avisa todos ao mesmo tempo para que saiam rápido.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "HID-001",
+      "equipamento": "verificacao",
+      "titulo": "Hidrantes e mangotinhos",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "porte": "grande"
+      },
+      "exigencia": {
+        "pergunta": "Existe sistema de hidrantes ou mangotinhos com mangueiras, esguichos e reserva de água, em condição de uso?",
+        "texto": "Sistema de hidrantes e mangotinhos dimensionado conforme a IT 22"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6 (acima de 750 m² ou 12 m); IT 22 – itens a confirmar",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Em prédios maiores, o extintor sozinho não basta. Os hidrantes permitem combater o fogo com água até os bombeiros chegarem.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "BRI-001",
+      "equipamento": "verificacao",
+      "titulo": "Brigada de incêndio",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "algum": [
+          {
+            "porte": "grande"
+          },
+          {
+            "grupos": [
+              "F"
+            ],
+            "lotacaoMin": 251
+          }
+        ]
+      },
+      "exigencia": {
+        "pergunta": "Existe brigada de incêndio formada e treinada, com registro do último treinamento?",
+        "texto": "Brigada de incêndio dimensionada e treinada conforme a IT 17"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 5 (Grupo F com lotação acima de 250 pessoas) e Tabelas 6 (acima de 750 m² ou 12 m); IT 17 – itens a confirmar",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "Pessoas treinadas sabem usar o extintor, acionar o alarme e organizar a saída de todos nos primeiros minutos.",
       "status": "A VALIDAR",
       "verificadoEm": null
     },

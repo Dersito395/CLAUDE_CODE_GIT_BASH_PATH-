@@ -7,7 +7,7 @@ e gerar o relatório em PDF.
 Base normativa: Decreto Estadual nº 69.118/2024 e Instruções Técnicas do CBPMESP.
 **A base de regras inicial está marcada "A VALIDAR"**: confira cada regra em *Administração* antes de usar com clientes.
 
-Os números de item das ITs 11, 14, 18, 19, 20 e 21 (edição 2026, em vigor desde 07/12/2026) foram conferidos com o texto reproduzido em guiasegci.com.br. Ainda faltam conferir: o enquadramento e as tabelas de exigências do Decreto 69.118/2024 e as ITs 01, 28 (GLP), 41 (elétrica e SAVE) e 42.
+Os números de item das ITs 11, 14, 18, 19, 20 e 21 (edição 2026, em vigor desde 07/12/2026) foram conferidos com o texto reproduzido em guiasegci.com.br. O Decreto 69.118/2024 também foi conferido no site da Alesp: classificação (Tabela 1), altura (Tabela 2), carga de incêndio (Tabela 3), dispensa da casa unifamiliar (art. 4º, §1º), ocupação mista (art. 4º, §§3º–5º) e exigências das Tabelas 5 e 6. Ainda faltam conferir as ITs 01, 17 (brigada), 22 (hidrantes), 28 (GLP), 41 (elétrica e SAVE) e 42.
 
 ## Como abrir
 
