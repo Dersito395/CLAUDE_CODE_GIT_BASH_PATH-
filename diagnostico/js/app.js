@@ -390,7 +390,7 @@ function htmlClassif() {
       <div><dt>Carga total</dt><dd>${num(cls.cargaTotalMJ / 1000, 1)} GJ</dd></div>
       <div><dt>Classe de risco</dt><dd>${esc(cls.risco?.nome || '—')}</dd></div>
     </dl>
-    ${cls.processo ? `<div class="proc"><b>${esc(cls.processo.nome)}</b><br><span class="peq">${esc(cls.processo.descricao)}</span></div>` : ''}
+    ${cls.processo ? `<div class="proc"><b>${esc(cls.processo.nome)}</b><br><span class="peq">${esc(cls.processo.descricao)}</span>${cls.vigencia ? `<br><span class="peq">Validade da licença (AVCB/CLCB) para esta ocupação: <b>${esc(cls.vigencia.texto)}</b>.</span>` : ''}</div>` : ''}
     ${cls.alertas.length ? `<div class="aviso laranja" style="margin-top:12px">${icon('alerta')}<div><b>Pontos a confirmar antes de afirmar a classe de risco</b><ul style="margin:6px 0 0;padding-left:18px">${cls.alertas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div></div>` : ''}
     <details class="siglas" style="margin-top:10px"><summary><b>O que significam MJ, GJ e as outras siglas?</b></summary><dl class="peq">${SIGLAS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>
     <div class="refs">Fontes: ${cls.referencias.map(esc).join(' • ')} ${seloValidacao(statusClassificacao(cls, S.base))}</div></div>`;

@@ -45,14 +45,14 @@ p { margin: 0 0 .6em; }
 .ic { width: 24px; height: 24px; flex: none; }
 .eq { width: 44px; height: 44px; flex: none; }
 .carregando { min-height: 100vh; display: grid; place-content: center; text-align: center; gap: 12px; }
-.carregando img { width: 220px; }
+.carregando img { width: 150px; }
 
 /* ---------- topo ---------- */
 .topo {
   position: sticky; top: 0; z-index: 20; background: var(--grafite); color: #fff;
   display: flex; align-items: center; gap: 10px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top));
 }
-.topo .marca { height: 36px; }
+.topo .marca { height: 40px; width: 40px; }
 .topo .titulo { flex: 1; min-width: 0; }
 .topo .titulo b { display: block; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .topo .titulo span { font-size: .75rem; opacity: .75; }
@@ -304,7 +304,7 @@ input[type=file].oculto { display: none; }
 /* ---------- início ---------- */
 .hero { background: var(--grafite); color: #fff; border-radius: 22px; padding: 22px; margin-bottom: 16px; position: relative; overflow: hidden; }
 .hero::before { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(244,122,31,.45), transparent 70%); }
-.hero img { width: 230px; max-width: 70%; }
+.hero img { width: 140px; max-width: 50%; }
 .hero h1 { color: #fff; margin-top: 10px; }
 .hero p { opacity: .8; }
 .cliente-card { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }

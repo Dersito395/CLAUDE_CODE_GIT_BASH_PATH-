@@ -47,13 +47,13 @@ export function secoesValidacao(base) {
   const c = base.classificacao || {};
   return [
     { id: 'ocupacoes', nome: 'Ocupações e atividades (grupo, divisão e carga de incêndio)', itens: base.ocupacoes || [] },
-    { id: 'classificacao', nome: 'Classificação: altura, classe de risco e processos', itens: [c.altura, c.riscoPorCarga, ...(c.processos || [])].filter(Boolean) },
+    { id: 'classificacao', nome: 'Classificação: altura, classe de risco e processos', itens: [c.altura, c.riscoPorCarga, ...(c.processos || []), c.vigencia].filter(Boolean) },
     { id: 'verificacoesItem', nome: 'Verificações de equipamento (validade, Inmetro, altura, placa…)', itens: Object.values(base.verificacoesItem || {}).filter((x) => x && typeof x === 'object' && 'status' in x) },
   ];
 }
 export function statusClassificacao(cls, base) {
   const c = base.classificacao || {};
-  const itens = [cls.ocupacao, c.altura, c.riscoPorCarga, cls.processo].filter(Boolean);
+  const itens = [cls.ocupacao, c.altura, c.riscoPorCarga, cls.processo, cls.vigencia ? c.vigencia : null].filter(Boolean);
   return itens.length && itens.every((x) => x.status === 'VALIDADA') ? 'VALIDADA' : 'A VALIDAR';
 }
 
@@ -85,13 +85,11 @@ export function classificar(D, base) {
   if (e.riscos?.inflamaveis?.ativo) alertas.push('Há produtos inflamáveis: em quantidade relevante eles aumentam a carga de incêndio e podem exigir IT específica.');
   if (!informada) alertas.push('Se o prédio tiver mais de uma atividade (ex.: loja com depósito ou fábrica com escritório): atividades secundárias de até 750 m² seguem a atividade principal; acima disso é ocupação mista e valem as exigências de maior rigor (Decreto 69.118/2024, art. 4º, §§ 3º a 5º).');
   const alt = faixa(base.classificacao.altura.faixas, h);
-  const processo = base.classificacao.processos.find((p) => {
-    const c = p.condicao || {};
-    if (c.categorias && !c.categorias.includes(e.categoria)) return false;
-    if (c.areaMax != null && area > c.areaMax) return false;
-    if (c.alturaMax != null && h > c.alturaMax) return false;
-    return true;
-  });
+  const parcial = { ocupacao: oc, area, alturaConsiderada: h, risco };
+  const processo = base.classificacao.processos.find((p) => atende(p.condicao || {}, D, parcial));
+  const vg = base.classificacao.vigencia;
+  const vigencia = vg && processo && processo.id !== 'isento'
+    ? { texto: vg.porDivisao?.[divisao] || `${vg.anosPadrao} anos`, nota: vg.nota, referencia: vg.referencia } : null;
   return {
     ocupacao: oc,
     atividade,
@@ -107,6 +105,7 @@ export function classificar(D, base) {
     cargaTotalMJ: carga * area,
     risco,
     processo,
+    vigencia,
     referencias: [
       informada > 0 ? `Carga de incêndio informada pelo técnico (projeto ou levantamento): ${informada} MJ/m²` : null,
       atividade?.referencia,
@@ -114,6 +113,7 @@ export function classificar(D, base) {
       base.classificacao.riscoPorCarga.referencia,
       base.classificacao.altura.referencia,
       processo?.referencia,
+      vigencia?.referencia,
     ].filter(Boolean),
   };
 }

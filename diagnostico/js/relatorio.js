@@ -66,7 +66,7 @@ export async function telaRelatorio(S) {
   }
   return `<div class="cab-tela"><h1>Relatório final</h1><p>PDF gerado no próprio aparelho, pronto para enviar ao cliente.</p></div>
   <div class="cartao"><div class="linha" style="align-items:flex-start">
-    <div style="flex:1 1 260px"><img src="img/logo.png" alt="Fire Command" style="width:190px"><h2 style="margin-top:8px">${esc(D.cliente.nome)}</h2>
+    <div style="flex:1 1 260px"><img src="img/logo.png" alt="Fire Command" style="width:110px"><h2 style="margin-top:8px">${esc(D.cliente.nome)}</h2>
       <p class="mudo">${esc(D.cliente.endereco || '')} ${D.cliente.municipio ? '– ' + esc(D.cliente.municipio) : ''}<br>Visita em ${dataBR(D.visita.data)} • Técnico: ${esc(D.visita.tecnico || '—')}</p></div>
     <div style="flex:0 1 240px">${medidor(av.nota, av.nivel)}</div></div>
     <div class="prev-sec"><h3>Resumo executivo</h3><p>${esc(nomeOcupacao(av.classificacao))} • ${num(av.classificacao.area)} m² • ${esc(av.classificacao.processo?.nome || '')}</p>
@@ -198,7 +198,7 @@ function novoDoc() {
 const W = 210, H = 297, M = 16;
 
 function cabecalho(doc, logo, titulo) {
-  doc.addImage(logo, 'PNG', M, 9, 34, 13);
+  doc.addImage(logo, 'PNG', M, 6, 15, 15);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(...COR.mudo);
@@ -299,7 +299,7 @@ export async function gerarRelatorioPDF(S) {
   doc.rect(0, 118, W, 3, 'F');
   doc.setFillColor(...COR.laranja);
   doc.rect(0, 121, W, 1.2, 'F');
-  doc.addImage(logoEsc, 'PNG', M, 22, 92, 35);
+  doc.addImage(logoEsc, 'PNG', M, 14, 50, 50);
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(26);
@@ -363,7 +363,7 @@ export async function gerarRelatorioPDF(S) {
       ['Lotação estimada', D.edificacao.lotacao ? `${D.edificacao.lotacao} pessoas` : '—'],
       ['Carga de incêndio', t(`${num(cls.cargaEspecifica)} MJ/m²${cls.cargaInformada ? ' (informada pelo técnico)' : ' (valor de tabela)'} • total ${num(cls.cargaTotalMJ / 1000, 1)} GJ • ${cls.risco?.nome || 'risco não definido'}`)],
       ['Pontos a confirmar na classe de risco', t(cls.alertas.map((a) => '- ' + a).join('\n'))],
-      ['Processo aplicável', t(`${cls.processo?.nome || '—'}`)],
+      ['Processo aplicável', t(`${cls.processo?.nome || '—'}${cls.vigencia ? ` • validade da licença: ${cls.vigencia.texto}` : ''}`)],
       ['Fontes', t(cls.referencias.join('; ') + (statusClassificacao(cls, S.base) === 'VALIDADA' ? '' : ' (A VALIDAR)'))],
     ],
     styles: { fontSize: 8.5, cellPadding: 2, textColor: COR.grafite, lineColor: COR.linha },
@@ -582,10 +582,10 @@ export async function gerarRelatorioPDF(S) {
   });
   y = doc.lastAutoTable.finalY + 10;
   // ---------- encerramento
-  y = garantir(doc, y + 6, 60, S, logo);
+  y = garantir(doc, y + 6, 68, S, logo);
   doc.setFillColor(...COR.fundo);
-  doc.roundedRect(M, y, W - 2 * M, 48, 3, 3, 'F');
-  doc.addImage(logo, 'PNG', M + 6, y + 6, 46, 17.5);
+  doc.roundedRect(M, y, W - 2 * M, 58, 3, 3, 'F');
+  doc.addImage(logo, 'PNG', M + 14, y + 5, 32, 32);
   doc.setTextColor(...COR.grafite); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
   doc.text(t('Fale com a Fire Command'), 80, y + 10);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
@@ -598,9 +598,9 @@ export async function gerarRelatorioPDF(S) {
   doc.text('Falar no WhatsApp', 108, y + 39, { align: 'center' });
   doc.link(80, y + 33, 56, 9, { url: `https://wa.me/${EMPRESA.whatsapp}` });
   doc.setDrawColor(...COR.grafite); doc.setLineWidth(0.3);
-  doc.line(M + 6, y + 42, M + 60, y + 42);
+  doc.line(M + 6, y + 49, M + 54, y + 49);
   doc.setTextColor(...COR.mudo); doc.setFontSize(7.5); doc.setFont('helvetica', 'normal');
-  doc.text(t(`${D.visita.tecnico || 'Técnico'} – Fire Command`), M + 6, y + 45.5);
+  doc.text(t(`${D.visita.tecnico || 'Técnico'} – Fire Command`), M + 6, y + 53);
 
   await rodapes(doc, S);
   return doc;

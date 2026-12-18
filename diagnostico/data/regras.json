@@ -1,7 +1,7 @@
 {
-  "versao": "2026.12-rascunho-3",
+  "versao": "2026.12-rascunho-4",
   "atualizadoEm": "2026-12-17",
-  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 – e com as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Ainda não conferidas: ITs 01, 17, 22, 28, 41 e 42. Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
+  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 – e com a IT 01/2025 e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Ainda não conferidas: ITs 17, 22, 28, 41 e 42. Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
   "fontes": [
     {
       "id": "DEC-69118",
@@ -13,8 +13,10 @@
     {
       "id": "IT-01",
       "sigla": "IT 01",
-      "titulo": "Procedimentos administrativos",
-      "status": "A VALIDAR"
+      "titulo": "IT 01/2025 – Procedimentos administrativos",
+      "status": "A VALIDAR",
+      "situacao": "conferido",
+      "obs": "Texto da IT 01/2025 (atualizada pela Portaria CCB 004/800/25, D.O.E. 19/03/2025) enviado pelo cliente: itens 4.1, 5.2.1, 5.3.1, 6.5.1, 6.6.1 e Anexo K."
     },
     {
       "id": "IT-02",
@@ -564,25 +566,89 @@
         "status": "A VALIDAR"
       },
       {
-        "id": "pts",
+        "id": "pt",
         "condicao": {
-          "areaMax": 750,
-          "alturaMax": 12
+          "categorias": [
+            "residencial_multi",
+            "comercial"
+          ],
+          "algum": [
+            {
+              "areaMin": 750.01,
+              "pavimentosMin": 4
+            },
+            {
+              "areaMin": 1500.01,
+              "alturaMin": 6.01
+            },
+            {
+              "grupos": [
+                "C"
+              ],
+              "areaMin": 3000.01
+            },
+            {
+              "grupos": [
+                "C",
+                "D",
+                "E",
+                "F",
+                "H",
+                "I",
+                "J"
+              ],
+              "alturaMin": 12.01
+            },
+            {
+              "grupos": [
+                "G"
+              ],
+              "alturaMin": 30.01
+            }
+          ]
         },
-        "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
-        "descricao": "Edificação de menor porte: regularização pelo processo simplificado, resultando no Certificado de Licença do Corpo de Bombeiros (CLCB).",
-        "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 5 (área ≤ 750 m² e altura ≤ 12 m); procedimento PTS/CLCB pela IT 42 e IT 01 (a confirmar)",
+        "nome": "Projeto Técnico (PT) → AVCB",
+        "descricao": "Pelo porte ou pelos sistemas exigidos, a regularização é por Projeto Técnico elaborado por profissional habilitado, com vistoria para emissão do AVCB.",
+        "referencia": "IT 01/2025 – item 5.2.1 (5.2.1.1: área > 750 m² e mais de 3 pavimentos; 5.2.1.2: área > 1.500 m² e altura > 6 m; 5.2.1.5: sistema de detecção e alarme) e item 4.1 (AVCB); detecção exigida pelo Decreto 69.118/2024, Tabelas 6",
         "status": "A VALIDAR"
       },
       {
-        "id": "pt",
+        "id": "pts_ou_pt",
+        "condicao": {
+          "categorias": [
+            "residencial_multi",
+            "comercial"
+          ],
+          "areaMin": 750.01
+        },
+        "nome": "PTS (CLCB) ou PT (AVCB) – confirmar pela IT 42",
+        "descricao": "A área passa de 750 m², mas a edificação não se enquadra nos casos de Projeto Técnico da IT 01 (item 5.2.1). Se cabe o processo simplificado depende dos limites da IT 42, que ainda não foram conferidos.",
+        "referencia": "IT 01/2025 – itens 5.2.1 e 5.3.1 (o PTS é regulado pela IT 42); Decreto 69.118/2024 – Anexo A, Tabelas 6 (exigências acima de 750 m²)",
+        "status": "A VALIDAR"
+      },
+      {
+        "id": "pts",
         "condicao": {},
-        "nome": "Projeto Técnico (PT) → AVCB",
-        "descricao": "Edificação acima dos limites do PTS: exige projeto técnico elaborado por profissional habilitado e vistoria para emissão do AVCB.",
-        "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6 (área > 750 m² ou altura > 12 m); procedimento PT/AVCB pela IT 01 (a confirmar)",
+        "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
+        "descricao": "Edificação de menor porte: regularização pelo processo simplificado, resultando no Certificado de Licença do Corpo de Bombeiros (CLCB).",
+        "referencia": "IT 01/2025 – itens 5.3.1 e 6.5.1 (PTS e CLCB seguem a IT 42) e item 4.1 (CLCB); Decreto 69.118/2024 – Anexo A, Tabela 5 (área ≤ 750 m² e altura ≤ 12 m)",
         "status": "A VALIDAR"
       }
-    ]
+    ],
+    "vigencia": {
+      "anosPadrao": 3,
+      "porDivisao": {
+        "F-3": "1 ano para estádios de futebol; 2 anos para os demais usos",
+        "F-4": "2 anos",
+        "F-5": "2 anos",
+        "F-6": "2 anos",
+        "F-7": "pelo prazo do evento (IT 01, itens 5.4.3, 6.6.1.1 e 6.6.1.2)",
+        "F-11": "1 ano"
+      },
+      "nota": "Edificação desabitada que não possa apresentar o atestado de brigada: AVCB com vigência de 1 ano (IT 01/2025, item 6.6.1.3 e nota do Anexo K).",
+      "referencia": "IT 01/2025 – item 6.6.1 e Anexo K (prazos de vigência do AVCB e do CLCB)",
+      "status": "A VALIDAR"
+    }
   },
   "pesosNota": {
     "descricao": "Nota = fatorConformidade × (falhas ponderadas ÷ total ponderado) + riscos presentes (até maxRiscos), que pesam mais quando há falhas. Exigências ligadas à vida pesam pesoVida, obrigatórias pesoObrigatoria e recomendações pesoRecomendada; itens conformes aumentam o total e assim reduzem a nota.",
