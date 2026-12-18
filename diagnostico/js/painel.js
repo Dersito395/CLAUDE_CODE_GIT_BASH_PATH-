@@ -1,5 +1,6 @@
 // Tela 6: painel de conformidade (mostrado ao cliente) e o "Por quê?" de cada item.
 import { icon, equipIcon } from './icons.js';
+import { nomeOcupacao } from './motor.js';
 import { STATUS, comodoInfo, equipInfo, CLASSES_FOGO, PRIORIDADES } from './catalogo.js';
 import { esc, medidor, selo, seloValidacao, abrirModal, dataBR, num } from './ui.js';
 import { htmlMapa } from './mapa.js';
@@ -56,7 +57,7 @@ export function telaPainel(S) {
     <div class="cartao">${medidor(av.nota, av.nivel)}</div>
     <div class="cartao"><div class="contadores">${conts.map(([st, n, rot]) => `<button class="cont ${st} ${f !== 'todos' && f !== st ? 'off' : ''}" data-a="filtro" data-f="${f === st ? 'todos' : st}"><b>${n}</b><span>${rot}</span></button>`).join('')}</div>
       <p class="frase">${esc(frasePainel(av))}.</p>
-      <p class="peq mudo" style="margin:6px 0 0">${esc(cls.ocupacao?.divisao || '')} – ${esc(cls.ocupacao?.nome || '')} • ${num(cls.area)} m² • ${esc(cls.risco?.nome || '')} • ${esc(cls.processo?.nome || '')}</p>
+      <p class="peq mudo" style="margin:6px 0 0">${esc(nomeOcupacao(cls))} • ${num(cls.area)} m² • ${esc(cls.risco?.nome || '')} • ${esc(cls.processo?.nome || '')}</p>
       ${c.cinza ? `<p class="peq tec" style="margin:6px 0 0;color:var(--grafite-2)">${c.cinza} verificação(ões) ainda sem resposta na etapa Equipamentos.</p>` : ''}
     </div>
   </div>

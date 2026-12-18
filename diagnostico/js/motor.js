@@ -41,8 +41,23 @@ export function classificar(D, base) {
   const oc = base.ocupacoes.find((o) => o.id === e.ocupacaoId) || null;
   const area = Number(e.area) || 0;
   const h = alturaConsiderada(D);
-  const carga = oc ? Number(oc.cargaIncendio) || 0 : 0;
-  const risco = oc ? faixa(base.classificacao.riscoPorCarga.faixas, carga) : null;
+  const atividade = oc?.atividades?.find((a) => a.id === e.atividadeId) || null;
+  const informada = Number(e.cargaInformada) || 0;
+  const cargaTabela = Number(atividade?.cargaIncendio ?? oc?.cargaIncendio) || 0;
+  const carga = informada > 0 ? informada : cargaTabela;
+  const risco = oc && carga > 0 ? faixa(base.classificacao.riscoPorCarga.faixas, carga) : null;
+  const divisao = atividade?.divisao || oc?.divisao || '';
+  // o que ainda pode mudar a classe de risco indicada
+  const alertas = [];
+  if (oc?.atividades?.length && !atividade && !informada) {
+    const cs = oc.atividades.map((a) => a.cargaIncendio);
+    alertas.push(`Escolha a atividade específica: neste tipo de ocupação a carga varia de ${Math.min(...cs)} a ${Math.max(...cs)} MJ/m², e a classe de risco pode mudar.`);
+  }
+  if (!informada && (oc?.grupo === 'J' || e.riscos?.material_combustivel?.ativo)) alertas.push('Há estoque ou depósito: a carga real depende do material e da altura de armazenamento (IT 14/2026, Anexo B). Para confirmar, informe a carga do projeto ou faça o levantamento.');
+  if (informada && cargaTabela && informada !== cargaTabela) alertas.push(`A carga informada (${informada} MJ/m²) é diferente da carga de tabela (${cargaTabela} MJ/m²): a divisão da ocupação (${divisao}) pode mudar. Confira no Decreto 69.118/2024.`);
+  if (e.riscos?.inflamaveis?.ativo) alertas.push('Há produtos inflamáveis: em quantidade relevante eles aumentam a carga de incêndio e podem exigir IT específica.');
+  if (!informada) alertas.push('Se o prédio tiver mais de uma atividade (ex.: loja com depósito ou fábrica com escritório), cada área pode ter carga diferente. Confira a mais severa.');
+  alertas.push('As faixas de risco (baixo até 300, médio até 1.200, alto acima de 1.200 MJ/m²) ainda precisam ser conferidas no Decreto 69.118/2024.');
   const alt = faixa(base.classificacao.altura.faixas, h);
   const processo = base.classificacao.processos.find((p) => {
     const c = p.condicao || {};
@@ -53,6 +68,11 @@ export function classificar(D, base) {
   });
   return {
     ocupacao: oc,
+    atividade,
+    divisao,
+    cargaInformada: informada > 0,
+    cargaTabela,
+    alertas,
     categoria: e.categoria,
     area,
     alturaConsiderada: h,
@@ -62,6 +82,8 @@ export function classificar(D, base) {
     risco,
     processo,
     referencias: [
+      informada > 0 ? `Carga de incêndio informada pelo técnico (projeto ou levantamento): ${informada} MJ/m²` : null,
+      atividade?.referencia,
       oc?.referencia,
       base.classificacao.riscoPorCarga.referencia,
       base.classificacao.altura.referencia,
@@ -414,4 +436,10 @@ export function itensSugeridos(av) {
     }
   }
   return [...mapa.values()];
+}
+
+// "C-1 – Loja / comércio varejista (Roupas e acessórios)"
+export function nomeOcupacao(cls) {
+  if (!cls?.ocupacao) return '';
+  return `${cls.divisao} – ${cls.ocupacao.nome}${cls.atividade ? ` (${cls.atividade.nome})` : ''}`;
 }

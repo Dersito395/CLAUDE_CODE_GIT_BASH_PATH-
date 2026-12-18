@@ -1,7 +1,7 @@
 // Tela 7: relatório final em PDF (gerado no aparelho), proposta comercial opcional e WhatsApp.
 import { icon } from './icons.js';
-import { STATUS, PRIORIDADES, EMPRESA, AVISO_LEGAL, comodoInfo, equipInfo, RISCOS, CLASSES_FOGO, CATEGORIAS } from './catalogo.js';
-import { itensSugeridos, kgGLP, localDoRisco } from './motor.js';
+import { STATUS, PRIORIDADES, EMPRESA, AVISO_LEGAL, comodoInfo, equipInfo, RISCOS, CLASSES_FOGO, CATEGORIAS, SIGLAS } from './catalogo.js';
+import { itensSugeridos, kgGLP, localDoRisco, nomeOcupacao } from './motor.js';
 import { esc, toast, dataBR, num, reais, medidor, selo } from './ui.js';
 import { db } from './db.js';
 import { mapaParaImagem } from './mapa.js';
@@ -56,7 +56,7 @@ export async function telaRelatorio(S) {
     <div style="flex:1 1 260px"><img src="img/logo.png" alt="Fire Command" style="width:190px"><h2 style="margin-top:8px">${esc(D.cliente.nome)}</h2>
       <p class="mudo">${esc(D.cliente.endereco || '')} ${D.cliente.municipio ? '– ' + esc(D.cliente.municipio) : ''}<br>Visita em ${dataBR(D.visita.data)} • Técnico: ${esc(D.visita.tecnico || '—')}</p></div>
     <div style="flex:0 1 240px">${medidor(av.nota, av.nivel)}</div></div>
-    <div class="prev-sec"><h3>Resumo executivo</h3><p>${esc(av.classificacao.ocupacao?.divisao || '')} – ${esc(av.classificacao.ocupacao?.nome || '')} • ${num(av.classificacao.area)} m² • ${esc(av.classificacao.processo?.nome || '')}</p>
+    <div class="prev-sec"><h3>Resumo executivo</h3><p>${esc(nomeOcupacao(av.classificacao))} • ${num(av.classificacao.area)} m² • ${esc(av.classificacao.processo?.nome || '')}</p>
       <ul>${pp.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
     <div class="prev-sec"><h3>Conteúdo do PDF</h3><p class="peq">Capa • Resumo executivo • Dados coletados (estrutura, cômodos, fotos, planta marcada) • Tabela de conformidade colorida • Orientações normativas com citação da IT • Recomendações técnicas • Plano de ação (Imediato / Curto prazo / Melhoria preventiva) • Contatos e aviso legal em todas as páginas.</p></div>
     <div class="grade g2" style="margin-top:14px">
@@ -294,7 +294,7 @@ export async function gerarRelatorioPDF(S) {
   doc.text(t('de Incêndio'), M, 92);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(11);
-  doc.text(t(`${CATEGORIAS[D.edificacao.categoria]?.nome || ''} • ${cls.ocupacao?.divisao || ''} ${cls.ocupacao?.nome || ''}`), M, 104);
+  doc.text(t(`${CATEGORIAS[D.edificacao.categoria]?.nome || ''} • ${nomeOcupacao(cls)}`), M, 104);
   let y = 142;
   doc.setTextColor(...COR.mudo);
   doc.setFontSize(9);
@@ -344,11 +344,12 @@ export async function gerarRelatorioPDF(S) {
     startY: y, margin: { left: M, right: M, top: 30, bottom: 28 }, rowPageBreak: 'avoid', theme: 'grid',
     head: [[{ content: 'Classificação da edificação', colSpan: 2 }]],
     body: [
-      ['Ocupação', t(`${cls.ocupacao?.grupo || ''} / ${cls.ocupacao?.divisao || ''} – ${cls.ocupacao?.descricao || ''}`)],
+      ['Ocupação', t(`Grupo ${cls.ocupacao?.grupo || ''} • ${nomeOcupacao(cls)}`)],
       ['Área construída', `${num(cls.area)} m²`],
       ['Pavimentos / altura considerada', t(`${D.edificacao.pavimentos || 1} pavimento(s) • ${cls.alturaConsiderada ? num(cls.alturaConsiderada, 1) + ' m' : 'térrea'} (Tipo ${cls.alturaClasse.tipo} – ${cls.alturaClasse.nome})`)],
       ['Lotação estimada', D.edificacao.lotacao ? `${D.edificacao.lotacao} pessoas` : '—'],
-      ['Carga de incêndio', t(`${num(cls.cargaEspecifica)} MJ/m² (total ${num(cls.cargaTotalMJ / 1000, 1)} GJ) • ${cls.risco?.nome || ''}`)],
+      ['Carga de incêndio', t(`${num(cls.cargaEspecifica)} MJ/m²${cls.cargaInformada ? ' (informada pelo técnico)' : ' (valor de tabela)'} • total ${num(cls.cargaTotalMJ / 1000, 1)} GJ • ${cls.risco?.nome || 'risco não definido'}`)],
+      ['Pontos a confirmar na classe de risco', t(cls.alertas.map((a) => '- ' + a).join('\n'))],
       ['Processo aplicável', t(`${cls.processo?.nome || '—'}`)],
       ['Fontes', t(cls.referencias.join('; '))],
     ],
@@ -540,6 +541,17 @@ export async function gerarRelatorioPDF(S) {
     y += 4;
   }
 
+  // ---------- glossário
+  y = garantir(doc, y + 4, 40, S, logo);
+  doc.autoTable({
+    startY: y, margin: { left: M, right: M, top: 30, bottom: 28 }, rowPageBreak: 'avoid', theme: 'grid',
+    head: [[{ content: 'Siglas e unidades usadas neste relatório', colSpan: 2 }]],
+    body: SIGLAS.map(([s, d]) => [t(s), t(d)]),
+    styles: { fontSize: 7.8, cellPadding: 1.6, textColor: COR.grafite, lineColor: COR.linha },
+    headStyles: { fillColor: COR.grafite, textColor: 255 },
+    columnStyles: { 0: { cellWidth: 30, fontStyle: 'bold' } },
+  });
+  y = doc.lastAutoTable.finalY + 10;
   // ---------- encerramento
   y = garantir(doc, y + 6, 60, S, logo);
   doc.setFillColor(...COR.fundo);

@@ -1,8 +1,8 @@
 // Fire Command – Diagnóstico de Risco de Incêndio
 // App principal: estado, navegação, salvamento automático e telas 1 a 5.
 import { icon, equipIcon } from './icons.js';
-import { COMODOS, EQUIPAMENTOS, RISCOS, BOTIJOES, CATEGORIAS, comodoInfo, equipInfo, grupoAltura, CLASSES_FOGO, EMPRESA } from './catalogo.js';
-import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses } from './motor.js';
+import { COMODOS, EQUIPAMENTOS, RISCOS, BOTIJOES, CATEGORIAS, comodoInfo, equipInfo, grupoAltura, CLASSES_FOGO, EMPRESA, SIGLAS } from './catalogo.js';
+import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses, nomeOcupacao } from './motor.js';
 import { db, comprimirImagem, pdfParaImagem, fotosDe } from './db.js';
 import { esc, toast, abrirModal, fecharModal, confirmar, selo, seloValidacao, contador, simNao, lerArquivo, sha256, getPath, setPath, dataBR, num, $, $$ } from './ui.js';
 import { htmlMapa, ativarMapa, localizarPino } from './mapa.js';
@@ -11,6 +11,7 @@ import { telaPainel, modalPorque } from './painel.js';
 import { telaRelatorio, acaoRelatorio } from './relatorio.js';
 import { telaAdmin, acaoAdmin } from './admin.js';
 import * as nuvem from './sync.js';
+import { MUNICIPIOS_SP } from './municipios.js';
 
 export const S = {
   base: null, baseOriginal: null, D: null, av: null,
@@ -106,10 +107,14 @@ export const ir = (h) => { location.hash = h; };
 function etapaValida(n, D = S.D) {
   if (n >= 2 && !(D.cliente.nome?.trim() && D.cliente.consentimento)) return 1;
   if (n >= 3 && !(D.edificacao.categoria && D.edificacao.ocupacaoId)) return 2;
+  if (n >= 3) {
+    const oc = S.base?.ocupacoes.find((o) => o.id === D.edificacao.ocupacaoId);
+    if (oc?.atividades?.length && !oc.atividades.some((a) => a.id === D.edificacao.atividadeId)) return 2;
+  }
   if (n >= 4 && !(Number(D.edificacao.area) > 0)) return 3;
   return 0;
 }
-const MSG_ETAPA = { 1: 'Preencha o nome do cliente e marque o consentimento LGPD.', 2: 'Escolha o tipo de edificação.', 3: 'Informe a área construída.' };
+const MSG_ETAPA = { 1: 'Preencha o nome do cliente e marque o consentimento LGPD.', 2: 'Escolha o tipo de edificação e, quando pedido, a atividade específica.', 3: 'Informe a área construída.' };
 function irEtapa(n) {
   const falta = etapaValida(n);
   if (falta && falta < n) { toast(MSG_ETAPA[falta], true); n = falta; }
@@ -329,7 +334,7 @@ function tela1() {
     ${campo('Data da visita', 'visita.data', v.data, 'type="date"')}
     ${campo('Técnico responsável', 'visita.tecnico', v.tecnico)}
   </div>
-  <datalist id="municipios">${['Marília', 'Bauru', 'Assis', 'Ourinhos', 'Tupã', 'Garça', 'Pompeia', 'Lins', 'Jaú', 'Botucatu', 'Avaré', 'Lençóis Paulista', 'Pederneiras', 'Agudos', 'Presidente Prudente', 'Adamantina', 'Oswaldo Cruz', 'Vera Cruz', 'Paraguaçu Paulista', 'Cândido Mota'].map((m) => `<option value="${m}">`).join('')}</datalist></div>
+  <datalist id="municipios">${MUNICIPIOS_SP.map((m) => `<option value="${esc(m)}">`).join('')}</datalist></div>
   <div class="cartao"><h3>${icon('escudo')} Proteção de dados (LGPD)</h3>
     <label class="consent ${c.consentimento ? 'ok' : ''}"><input type="checkbox" data-b="cliente.consentimento" data-t="bool" ${c.consentimento ? 'checked' : ''}>
     <span>O cliente autoriza a Fire Command a registrar os dados acima, fotos e informações da edificação <b>apenas</b> para elaborar este diagnóstico e o relatório, e para contato sobre ele. Os dados podem ser excluídos a pedido do cliente.</span></label>
@@ -352,12 +357,18 @@ function tela2() {
     sub = `<h3 style="margin-top:18px">Qual é a atividade do local?</h3><div class="grade g3">
       ${ocs.filter((o) => o.categoria === 'comercial').map((o) => `<button class="escolha ${e.ocupacaoId === o.id ? 'on' : ''}" data-a="ocup" data-id="${o.id}"><span class="tag">${esc(o.divisao)}</span>${icon(o.icone)}${esc(o.nome)}</button>`).join('')}</div>
       <p class="peq mudo" style="margin-top:8px">Grupo/divisão conforme a tabela de classificação do Decreto 69.118/2024 ${seloValidacao('A VALIDAR')}</p>`;
+    const sel = ocs.find((o) => o.id === e.ocupacaoId);
+    if (sel?.atividades?.length) {
+      sub += `<h3 style="margin-top:18px">Qual a atividade específica? <span class="peq mudo">(${esc(sel.nome)})</span></h3>
+      <p class="peq mudo">A carga de incêndio e a classe de risco dependem do que é vendido ou fabricado (IT 14/2026, Anexo A).</p>
+      <div class="chips">${sel.atividades.map((a) => `<button class="chip ${e.atividadeId === a.id ? 'on' : ''}" data-a="set" data-b="edificacao.atividadeId" data-v='"${esc(a.id)}"'>${esc(a.nome)} <span class="mudo">• ${esc(a.divisao)} • ${num(a.cargaIncendio)} MJ/m²</span></button>`).join('')}</div>`;
+    }
   }
   const avisoCasa = e.categoria === 'residencial_uni' ? `<div class="aviso azul" style="margin-top:16px">${icon('info')}<div><b>Casa unifamiliar não precisa de licenciamento no Corpo de Bombeiros.</b><br>Por isso, todo este diagnóstico é apresentado como <b>recomendação preventiva</b>: nada aqui é "obrigatório", mas cada item reduz o risco para a família.</div></div>` : '';
   return `<div class="cab-tela"><h1>Tipo de edificação</h1><p>Toque na opção que descreve o local.</p></div>
     <div class="grade g2">
       <button class="escolha grande ${grupo === 'residencial' ? 'on' : ''}" data-a="grupo" data-g="residencial">${icon('residencial')}RESIDENCIAL<small>Casa ou condomínio / prédio</small></button>
-      <button class="escolha grande ${grupo === 'comercial' ? 'on' : ''}" data-a="grupo" data-g="comercial">${icon('comercial')}COMERCIAL<small>Loja, escritório, restaurante, oficina…</small></button>
+      <button class="escolha grande ${grupo === 'comercial' ? 'on' : ''}" data-a="grupo" data-g="comercial">${icon('comercial')}COMERCIAL<small>Loja, escritório, restaurante, oficina, pequena indústria…</small></button>
     </div>${sub}${avisoCasa}`;
 }
 
@@ -370,15 +381,16 @@ function htmlClassif() {
   const h = cls.alturaConsiderada;
   return `<div class="cartao classif"><h3>${icon('balanca')} Classificação da edificação</h3>
     <dl>
-      <div><dt>Ocupação</dt><dd>${esc(oc.divisao)} – ${esc(oc.descricao)}</dd></div>
+      <div><dt>Ocupação</dt><dd>${esc(nomeOcupacao(cls))}</dd></div>
       <div><dt>Área construída</dt><dd>${num(cls.area)} m²</dd></div>
       <div><dt>Altura considerada</dt><dd>${h ? num(h, 1) + ' m' : 'Térrea'} <span class="peq">(Tipo ${esc(cls.alturaClasse.tipo)})</span></dd></div>
-      <div><dt>Carga de incêndio estimada</dt><dd>${num(cls.cargaEspecifica)} MJ/m²</dd></div>
+      <div><dt>Carga de incêndio ${cls.cargaInformada ? 'informada' : 'de tabela'}</dt><dd>${cls.cargaEspecifica ? num(cls.cargaEspecifica) + ' MJ/m²' : '—'}</dd></div>
       <div><dt>Carga total</dt><dd>${num(cls.cargaTotalMJ / 1000, 1)} GJ</dd></div>
       <div><dt>Classe de risco</dt><dd>${esc(cls.risco?.nome || '—')}</dd></div>
     </dl>
     ${cls.processo ? `<div class="proc"><b>${esc(cls.processo.nome)}</b><br><span class="peq">${esc(cls.processo.descricao)}</span></div>` : ''}
-    ${casa ? '' : ''}
+    ${cls.alertas.length ? `<div class="aviso laranja" style="margin-top:12px">${icon('alerta')}<div><b>Pontos a confirmar antes de afirmar a classe de risco</b><ul style="margin:6px 0 0;padding-left:18px">${cls.alertas.map((a) => `<li>${esc(a)}</li>`).join('')}</ul></div></div>` : ''}
+    <details class="siglas" style="margin-top:10px"><summary><b>O que significam MJ, GJ e as outras siglas?</b></summary><dl class="peq">${SIGLAS.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></details>
     <div class="refs">Fontes: ${cls.referencias.map(esc).join(' • ')} ${seloValidacao('A VALIDAR')}</div></div>`;
 }
 
@@ -404,6 +416,7 @@ function tela3() {
     <div class="campo"><span>Número de pavimentos</span>${contador('edificacao.pavimentos', e.pavimentos || 1, { min: 1 })}</div>
     <div class="campo"><span>Altura aproximada (piso do térreo ao piso do último andar)</span>${contador('edificacao.altura', e.altura, { passo: 1, un: 'm', decimal: true })}<small class="peq mudo" data-parcial="altura">${alturaConsiderada(S.D) ? 'Considerada: ' + num(alturaConsiderada(S.D), 1) + ' m' : 'Edificação térrea'}</small></div>
     <div class="campo"><span>Ocupantes / lotação estimada</span>${contador('edificacao.lotacao', e.lotacao, { passo: 5, un: 'pessoas' })}</div>
+    <div class="campo"><span>Carga de incêndio do projeto ou levantamento (opcional)</span>${contador('edificacao.cargaInformada', e.cargaInformada, { passo: 50, un: 'MJ/m²' })}<small class="peq mudo">Deixe vazio para usar o valor de tabela da IT 14. Preencha se houver projeto aprovado ou cálculo pelo Anexo C.</small></div>
   </div></div>
   <h2>Itens de risco</h2><p class="mudo">Ligue o que existe no local.</p>
   <div class="grade g2" style="margin-bottom:16px">${riscos}</div>
@@ -623,6 +636,7 @@ async function acao(a, el) {
     }
     case 'ocup': {
       const o = S.base.ocupacoes.find((x) => x.id === el.dataset.id);
+      if (D.edificacao.ocupacaoId !== o.id) D.edificacao.atividadeId = '';
       D.edificacao.ocupacaoId = o.id;
       D.edificacao.categoria = o.categoria;
       break;

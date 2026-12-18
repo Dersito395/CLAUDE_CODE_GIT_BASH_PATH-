@@ -362,3 +362,8 @@ body.apresentacao .so-apres { display: inherit; }
 .seta-piora { color: var(--st-vermelho); font-weight: 800; }
 
 @media print { .topo, .etapas, .rodape-acao { display: none; } }
+.siglas summary { cursor: pointer; padding: 8px 0; }
+.classif .siglas dl { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 6px 0 0; }
+.classif .siglas dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; }
+.classif .siglas dt { font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 13px; opacity: 1; }
+.classif .siglas dd { margin: 0; font-size: 13px; font-weight: 400; }

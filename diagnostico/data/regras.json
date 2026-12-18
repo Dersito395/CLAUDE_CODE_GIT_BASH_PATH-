@@ -167,14 +167,100 @@
     {
       "id": "loja",
       "categoria": "comercial",
-      "nome": "Loja / varejo",
+      "nome": "Loja / comércio varejista",
       "grupo": "C",
-      "divisao": "C-2",
+      "divisao": "C-1 / C-2",
       "descricao": "Comércio com média e alta carga de incêndio",
       "cargaIncendio": 600,
       "icone": "loja",
-      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (divisão a confirmar); IT 14/2026 – Anexo A: Lojas de variedades – C-2 (vestuário e acessórios: C-1, 300 MJ/m²; o valor muda com o produto vendido), 600 MJ/m² (A VALIDAR)",
-      "status": "A VALIDAR"
+      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A; IT 14/2026 – Anexo A (a divisão C-1 ou C-2 e a carga dependem do produto vendido)",
+      "status": "A VALIDAR",
+      "atividades": [
+        {
+          "id": "vestuario",
+          "nome": "Roupas e acessórios",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de artigos do vestuário e acessórios – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "calcados",
+          "nome": "Calçados",
+          "divisao": "C-2",
+          "cargaIncendio": 500,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de calçados – C-2, 500 MJ/m²"
+        },
+        {
+          "id": "variedades",
+          "nome": "Variedades / utilidades",
+          "divisao": "C-2",
+          "cargaIncendio": 600,
+          "referencia": "IT 14/2026 – Anexo A: Lojas de variedades, exceto lojas de departamentos – C-2, 600 MJ/m²"
+        },
+        {
+          "id": "construcao",
+          "nome": "Materiais de construção",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de materiais de construção em geral – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "ferragens",
+          "nome": "Ferragens e ferramentas",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de ferragens e ferramentas – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "moveis",
+          "nome": "Móveis",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de móveis – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "eletro",
+          "nome": "Eletrodomésticos / eletrônicos",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista especializado de eletrodomésticos e equipamentos de áudio e vídeo – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "papelaria",
+          "nome": "Papelaria",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de artigos de papelaria – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "cosmeticos",
+          "nome": "Cosméticos e perfumaria",
+          "divisao": "C-2",
+          "cargaIncendio": 400,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de cosméticos, produtos de perfumaria e de higiene pessoal – C-2, 400 MJ/m²"
+        },
+        {
+          "id": "brinquedos",
+          "nome": "Brinquedos",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de brinquedos e artigos recreativos – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "esportes",
+          "nome": "Artigos esportivos",
+          "divisao": "C-1",
+          "cargaIncendio": 300,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de artigos esportivos – C-1, 300 MJ/m²"
+        },
+        {
+          "id": "tintas",
+          "nome": "Tintas e materiais de pintura",
+          "divisao": "C-2",
+          "cargaIncendio": 1000,
+          "referencia": "IT 14/2026 – Anexo A: Comércio varejista de tintas e materiais para pintura – C-2, 1000 MJ/m²"
+        }
+      ]
     },
     {
       "id": "mercado",
@@ -261,6 +347,76 @@
       "status": "A VALIDAR"
     },
     {
+      "id": "industria",
+      "categoria": "comercial",
+      "nome": "Indústria (pequeno porte)",
+      "grupo": "I",
+      "divisao": "I-1 / I-2",
+      "descricao": "Fabricação, montagem ou beneficiamento em pequena escala",
+      "cargaIncendio": null,
+      "icone": "industria",
+      "referencia": "Decreto 69.118/2024 – Tabela 1 do Anexo A (Grupo I); IT 14/2026 – Anexo A (a divisão e a carga dependem da atividade). \"Pequeno porte\" não é termo do Regulamento: a área e a altura informadas definem o processo",
+      "status": "A VALIDAR",
+      "atividades": [
+        {
+          "id": "moveis",
+          "nome": "Marcenaria / móveis de madeira",
+          "divisao": "I-2",
+          "cargaIncendio": 600,
+          "referencia": "IT 14/2026 – Anexo A: Fabricação de móveis com predominância de madeira – I-2, 600 MJ/m²"
+        },
+        {
+          "id": "estruturas",
+          "nome": "Serralheria / estruturas metálicas",
+          "divisao": "I-1",
+          "cargaIncendio": 200,
+          "referencia": "IT 14/2026 – Anexo A: Fabricação de estruturas metálicas – I-1, 200 MJ/m²"
+        },
+        {
+          "id": "esquadrias",
+          "nome": "Esquadrias de metal",
+          "divisao": "I-1",
+          "cargaIncendio": 200,
+          "referencia": "IT 14/2026 – Anexo A: Fabricação de esquadrias de metal – I-1, 200 MJ/m²"
+        },
+        {
+          "id": "confeccao",
+          "nome": "Confecção de roupas",
+          "divisao": "I-2",
+          "cargaIncendio": 500,
+          "referencia": "IT 14/2026 – Anexo A: Confecção de peças do vestuário, exceto roupas íntimas e as confeccionadas sob medida – I-2, 500 MJ/m²"
+        },
+        {
+          "id": "calcados",
+          "nome": "Calçados de couro",
+          "divisao": "I-2",
+          "cargaIncendio": 600,
+          "referencia": "IT 14/2026 – Anexo A: Fabricação de calçados de couro – I-2, 600 MJ/m²"
+        },
+        {
+          "id": "panificacao",
+          "nome": "Panificação industrial",
+          "divisao": "I-2",
+          "cargaIncendio": 1000,
+          "referencia": "IT 14/2026 – Anexo A: Fabricação de produtos de panificação industrial – I-2, 1000 MJ/m²"
+        },
+        {
+          "id": "sorvetes",
+          "nome": "Sorvetes e gelados",
+          "divisao": "I-1",
+          "cargaIncendio": 80,
+          "referencia": "IT 14/2026 – Anexo A: Fabricação de sorvetes e outros gelados comestíveis – I-1, 80 MJ/m²"
+        },
+        {
+          "id": "grafica",
+          "nome": "Gráfica / impressão",
+          "divisao": "I-2",
+          "cargaIncendio": 400,
+          "referencia": "IT 14/2026 – Anexo A: Impressão de material para uso publicitário – I-2, 400 MJ/m²"
+        }
+      ]
+    },
+    {
       "id": "deposito",
       "categoria": "comercial",
       "nome": "Depósito / galpão",
@@ -340,7 +496,7 @@
           "nome": "Risco alto"
         }
       ],
-      "referencia": "Decreto 69.118/2024 – classificação quanto à carga de incêndio (faixas a confirmar); valores de carga pela IT 14/2026, Anexos A e B (A VALIDAR)",
+      "referencia": "Decreto 69.118/2024 – classificação quanto à carga de incêndio: até 300 MJ/m² baixo, acima de 300 até 1.200 médio, acima de 1.200 alto (faixas a confirmar no Decreto; coerentes com as divisões C-1/C-2 e I-1/I-2 da IT 14/2026); valores de carga pela IT 14/2026, Anexos A e B",
       "status": "A VALIDAR"
     },
     "altura": {

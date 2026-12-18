@@ -11,7 +11,7 @@ export function novoDiagnostico(tecnico = '') {
     etapa: 1, concluido: false,
     cliente: { nome: '', telefone: '', email: '', endereco: '', municipio: '', consentimento: false, consentimentoEm: null },
     visita: { data: hoje, tecnico },
-    edificacao: { categoria: '', ocupacaoId: '', area: '', pavimentos: 1, altura: '', lotacao: '', riscos: {}, planta: null },
+    edificacao: { categoria: '', ocupacaoId: '', atividadeId: '', cargaInformada: '', area: '', pavimentos: 1, altura: '', lotacao: '', riscos: {}, planta: null },
     comodos: [],
     verificacoes: {},
     proposta: { ativa: false, itens: [] },

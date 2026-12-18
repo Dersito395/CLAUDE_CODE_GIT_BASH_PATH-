@@ -101,3 +101,23 @@ export const EMPRESA = {
 };
 
 export const AVISO_LEGAL = 'Este relatório é um diagnóstico orientativo de prevenção. Não substitui o AVCB/CLCB, a vistoria do Corpo de Bombeiros nem projeto técnico elaborado por profissional legalmente habilitado.';
+
+// Glossário mostrado no app e no relatório
+export const SIGLAS = [
+  ['MJ', 'Megajoule: unidade de energia (1 milhão de joules). Mede quanto calor um material libera ao queimar. Ex.: 1 kg de madeira libera cerca de 19 MJ (IT 14/2026, item 4.6).'],
+  ['GJ', 'Gigajoule: 1.000 MJ. Usado para a carga de incêndio total do prédio.'],
+  ['MJ/m²', 'Carga de incêndio específica: energia que pode ser liberada por metro quadrado de piso. É ela que define a classe de risco.'],
+  ['Carga total', 'Carga específica (MJ/m²) × área construída (m²). Mostrada em GJ.'],
+  ['Classe de risco', 'Baixo (até 300 MJ/m²), médio (acima de 300 até 1.200 MJ/m²) ou alto (acima de 1.200 MJ/m²). Define, por exemplo, a distância máxima até um extintor.'],
+  ['Grupo / divisão', 'Código da ocupação no Regulamento (ex.: A-1 casa, C-1 comércio de baixa carga, F-8 restaurante, I-2 indústria de média carga).'],
+  ['AVCB', 'Auto de Vistoria do Corpo de Bombeiros: licença emitida após vistoria (processo PT).'],
+  ['CLCB', 'Certificado de Licença do Corpo de Bombeiros: licença do processo simplificado (PTS).'],
+  ['PT / PTS', 'Projeto Técnico / Projeto Técnico Simplificado: tipos de processo de licenciamento no Corpo de Bombeiros.'],
+  ['IT', 'Instrução Técnica do Corpo de Bombeiros da Polícia Militar do Estado de São Paulo (CBPMESP).'],
+  ['GLP', 'Gás liquefeito de petróleo (gás de cozinha). P13 = botijão de 13 kg.'],
+  ['SAVE', 'Sistema de alimentação de veículo elétrico (carregador de carro elétrico).'],
+  ['UP', 'Unidade de passagem: 0,55 m de largura de saída, usada para calcular corredores, portas e escadas (IT 11).'],
+  ['lux', 'Unidade de iluminação. A iluminação de emergência deve garantir 3 lux em corredores e 5 lux em escadas (IT 18).'],
+  ['2-A, 20-B:C', 'Capacidade extintora: o número indica a força do extintor e a letra a classe de fogo (A sólidos, B líquidos, C equipamentos energizados, K óleo de cozinha).'],
+  ['DR / DPS', 'Dispositivo diferencial-residual (protege contra choque) / dispositivo de proteção contra surtos.'],
+];
