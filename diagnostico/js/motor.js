@@ -123,12 +123,30 @@ export function problemasItem(item, base, casa, hoje = new Date()) {
   else if (item.estado === 'regular') add('estadoRegular');
   if (campos.includes('sinalizado') && item.sinalizado === false) add('semSinalizacao');
   if ((item.tipo === 'placa_saida' || item.tipo === 'placa_equipamento') && /não brilha/i.test(item.capacidade || '')) add('naoFotoluminescente');
+  if (campos.includes('tamanho') && item.tamanho && Number(item.distancia) > 0 && V.placaPequena) {
+    const [w, h] = String(item.tamanho).split(/[x×]/i).map(Number);
+    const L = Number(String(item.distancia).replace(',', '.'));
+    const min = (L * L) / (V.placaPequena.divisor || 2000);
+    if (w > 0 && h > 0 && (w * h) / 10000 < min) {
+      const ref = tamanhoMinimoPlaca(item.tipo, L, V);
+      add('placaPequena', { detalhe: `A ${num2(L)} m de distância a placa precisa ter mais de ${num2(min, 3)} m²; ${w}×${h} cm tem ${num2((w * h) / 10000, 3)} m².${ref ? ` Sugestão: ${ref} cm ou maior.` : ''}`, sugerido: ref });
+    }
+  }
   if (campos.includes('altura') && item.altura !== '' && item.altura != null) {
     const lim = V.alturas?.[grupoAltura(item.tipo)];
     const a = Number(String(item.altura).replace(',', '.'));
     if (lim && Number.isFinite(a) && ((lim.max != null && a > lim.max) || (lim.min != null && a < lim.min))) add('alturaFora', { detalhe: lim.texto });
   }
   return out;
+}
+
+const num2 = (n, d = 1) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: d });
+// menor tamanho da Tabela A-1 (IT 20) que atende à distância
+export function tamanhoMinimoPlaca(tipo, L, V) {
+  const lista = V?.placaPequena?.tamanhosReferencia?.[tipo] || [];
+  const min = (L * L) / (V?.placaPequena?.divisor || 2000);
+  const t = lista.find(([w, h]) => (w * h) / 10000 > min);
+  return t ? `${t[0]}×${t[1]}` : '';
 }
 
 const ACAO_PROBLEMA = {
@@ -141,6 +159,7 @@ const ACAO_PROBLEMA = {
   semSinalizacao: 'Instalar placa de sinalização do equipamento',
   alturaFora: 'Reposicionar na altura correta',
   naoFotoluminescente: 'Trocar por placa fotoluminescente',
+  placaPequena: 'Trocar por placa maior (tamanho conforme a distância de visualização)',
 };
 
 export function statusItem(probs) {
@@ -389,7 +408,7 @@ export function avaliar(D, base, hoje = new Date()) {
     };
   }
 
-  return { classificacao: cls, casa, resultados, itens, contagem, nota, nivel: nivelNota, plano, porComodo, riscosAtivos };
+  return { classificacao: cls, casa, resultados, itens, contagem, nota, nivel: nivelNota, plano, porComodo, riscosAtivos, comodosTipos: comodos.map((m) => m.tipo), propostaComercial: base.propostaComercial };
 }
 
 // Sugestão de extintor a partir das classes de fogo do ambiente
@@ -432,7 +451,22 @@ export function itensSugeridos(av) {
       else if (p.chave === 'semInmetro' || p.chave === 'estadoRuim') add('troca:' + it.tipo, `${equipInfo(it.tipo).nome}${it.capacidade ? ' ' + it.capacidade : ''} (substituição)`, q, it.tipo);
       else if (p.chave === 'semSinalizacao') add('novo:placa', 'Placa fotoluminescente de extintor', q, 'placa_equipamento');
       else if (p.chave === 'naoFotoluminescente') add('troca:' + it.tipo, `${equipInfo(it.tipo).nome} fotoluminescente (substituição)`, q, it.tipo);
+      else if (p.chave === 'placaPequena') add('troca:tam:' + it.tipo + ':' + (p.sugerido || ''), `${equipInfo(it.tipo).nome} fotoluminescente${p.sugerido ? ' ' + p.sugerido + ' cm' : ' maior'} (substituição por tamanho)`, q, it.tipo);
       else if (p.chave === 'estadoRegular') add('srv:manut:' + it.tipo, `Manutenção – ${equipInfo(it.tipo).nome}`, q, it.tipo);
+    }
+  }
+  // detector de fumaça: sempre na proposta quando o local não tem nenhum
+  const pc = av.propostaComercial;
+  if (pc?.detectorSempre) {
+    const temDetector = Object.values(av.itens).some(({ item }) => item.tipo === 'detector_fumaca');
+    const jaSugerido = [...mapa.values()].filter((x) => x.equipamento === 'detector_fumaca').reduce((s, x) => s + x.quantidade, 0);
+    if (!temDetector) {
+      const n = Math.max(1, (av.comodosTipos || []).filter((t) => (pc.detectorComodos || []).includes(t)).length);
+      const existente = [...mapa.values()].find((x) => x.equipamento === 'detector_fumaca');
+      if (n > jaSugerido) {
+        if (existente) existente.quantidade += n - jaSugerido;
+        else add('novo:detector-proposta', pc.detectorDescricao || 'Detector de fumaça autônomo', n, 'detector_fumaca');
+      }
     }
   }
   return [...mapa.values()];

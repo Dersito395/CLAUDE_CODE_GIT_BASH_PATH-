@@ -2,7 +2,7 @@
 // App principal: estado, navegação, salvamento automático e telas 1 a 5.
 import { icon, equipIcon } from './icons.js';
 import { COMODOS, EQUIPAMENTOS, RISCOS, BOTIJOES, CATEGORIAS, comodoInfo, equipInfo, grupoAltura, CLASSES_FOGO, EMPRESA, SIGLAS } from './catalogo.js';
-import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses, nomeOcupacao } from './motor.js';
+import { avaliar, classificar, kgGLP, alturaConsiderada, sugestaoPorClasses, nomeOcupacao, tamanhoMinimoPlaca } from './motor.js';
 import { db, comprimirImagem, pdfParaImagem, fotosDe } from './db.js';
 import { esc, toast, abrirModal, fecharModal, confirmar, selo, seloValidacao, contador, simNao, lerArquivo, sha256, getPath, setPath, dataBR, num, $, $$ } from './ui.js';
 import { htmlMapa, ativarMapa, localizarPino } from './mapa.js';
@@ -489,9 +489,20 @@ function editorItem(m, mi, e, ei) {
   const alt = S.base.verificacoesItem.alturas?.[grupoAltura(e.tipo)];
   const f = [];
   f.push(`<div class="campo"><span>Quantidade</span>${contador(b('quantidade'), e.quantidade ?? 1, { min: 1 })}</div>`);
-  if (campos.includes('capacidade')) f.push(`<div class="campo"><span>${e.tipo.startsWith('placa') || e.tipo === 'detector_fumaca' || e.tipo === 'iluminacao_emergencia' ? 'Tipo' : 'Capacidade / carga'}</span><div class="chips">${info.capacidades.map((c) => `<button class="chip ${e.capacidade === c ? 'on' : ''}" data-a="set" data-b="${b('capacidade')}" data-v='${JSON.stringify(c).replace(/'/g, '&#39;')}'>${esc(c)}</button>`).join('')}</div></div>`);
+  if (campos.includes('capacidade')) f.push(`<div class="campo"><span>${e.tipo.startsWith('placa') || e.tipo === 'detector_fumaca' || e.tipo === 'iluminacao_emergencia' ? 'Tipo' : 'Capacidade / carga'}</span><div class="chips">${info.capacidades.map((c) => `<button class="chip ${e.capacidade === c ? 'on' : ''}" data-a="set" data-b="${b('capacidade')}" data-v='${JSON.stringify(c).replace(/'/g, '&#39;')}'>${esc(c)}</button>`).join('')}</div>${info.ajuda ? `<small class="peq mudo">${esc(info.ajuda)}</small>` : ''}</div>`);
   if (campos.includes('validade')) f.push(`<label class="campo"><span>${esc(info.rotuloValidade || 'Validade / próxima recarga')}</span><input type="date" data-b="${b('validade')}" value="${esc(e.validade)}"></label>`);
   if (campos.includes('inmetro')) f.push(`<div class="campo"><span>Selo Inmetro?</span>${simNao(b('inmetro'), e.inmetro)}</div>`);
+  if (campos.includes('tamanho')) {
+    const tams = [...(S.base.verificacoesItem?.placaPequena?.tamanhosReferencia?.[e.tipo] || []).map(([w, h]) => `${w}x${h}`), ...(e.tipo === 'placa_saida' ? ['30x15', '40x20', '50x25'] : ['15x20'])];
+    const area = (t) => t.split('x').reduce((x, y) => x * y, 1);
+    const unicos = [...new Set(tams)].sort((x, y) => area(x) - area(y));
+    f.push(`<div class="campo"><span>Tamanho da placa (cm)</span><div class="chips">${unicos.map((t) => `<button class="chip ${e.tamanho === t ? 'on' : ''}" data-a="set" data-b="${b('tamanho')}" data-v='"${t}"'>${t.replace('x', '×')}</button>`).join('')}</div></div>`);
+  }
+  if (campos.includes('distancia')) {
+    const L = Number(e.distancia) || 0;
+    const ref = L ? tamanhoMinimoPlaca(e.tipo, L, S.base.verificacoesItem) : '';
+    f.push(`<label class="campo"><span>Maior distância de onde a placa precisa ser vista (m)</span><input type="number" inputmode="decimal" step="0.5" data-b="${b('distancia')}" value="${esc(e.distancia ?? '')}" placeholder="ex.: 12"><small class="peq mudo" data-dica-placa="${esc(e.tipo)}">IT 20/2026, Anexo A: área da placa &gt; L²/2000.${ref ? ` Para ${num(L, 1)} m: a partir de ${ref} cm.` : ''}</small></label>`);
+  }
   if (campos.includes('altura')) f.push(`<label class="campo"><span>${esc(alt?.rotulo ? alt.rotulo[0].toUpperCase() + alt.rotulo.slice(1) : 'Altura de instalação (m)')}</span><input type="number" inputmode="decimal" step="0.05" data-b="${b('altura')}" value="${esc(e.altura)}" placeholder="ex.: 1,50">${alt ? `<small class="peq mudo">Referência: ${esc(alt.texto)}</small>` : ''}</label>`);
   if (campos.includes('desobstruido')) f.push(`<div class="campo"><span>Desobstruído e visível?</span>${simNao(b('desobstruido'), e.desobstruido)}</div>`);
   if (campos.includes('sinalizado')) f.push(`<div class="campo"><span>Tem placa de sinalização?</span>${simNao(b('sinalizado'), e.sinalizado)}</div>`);
@@ -742,6 +753,11 @@ function atualizarParciais(caminho = '') {
   S.av = avaliar(S.D, S.base);
   const p = $('[data-parcial="classif"]');
   if (p) p.innerHTML = htmlClassif();
+  for (const el of $$('[data-dica-placa]')) {
+    const L = Number(String(el.previousElementSibling?.value || '').replace(',', '.')) || 0;
+    const ref = L ? tamanhoMinimoPlaca(el.dataset.dicaPlaca, L, S.base.verificacoesItem) : '';
+    el.textContent = `IT 20/2026, Anexo A: área da placa > L²/2000.${ref ? ` Para ${num(L, 1)} m: a partir de ${ref} cm.` : ''}`;
+  }
   const h = $('[data-parcial="altura"]');
   if (h) h.textContent = alturaConsiderada(S.D) ? 'Considerada: ' + num(alturaConsiderada(S.D), 1) + ' m' : 'Edificação térrea';
   for (const el of $$('[data-parcial^="st-"]')) {

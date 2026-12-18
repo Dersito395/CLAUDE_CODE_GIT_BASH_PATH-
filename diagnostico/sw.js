@@ -1,7 +1,7 @@
 /* Service worker do Fire Command – Diagnóstico.
    Guarda o app inteiro (código, bibliotecas, ícones e base de regras) para funcionar offline.
    Os dados dos diagnósticos ficam no IndexedDB, não no cache. */
-const VERSAO = 'fc-diag-v4';
+const VERSAO = 'fc-diag-v5';
 const ARQUIVOS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/admin.js', './js/catalogo.js', './js/db.js', './js/exemplo.js', './js/icons.js',

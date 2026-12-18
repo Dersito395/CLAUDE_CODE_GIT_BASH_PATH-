@@ -33,10 +33,10 @@ export const EQUIPAMENTOS = [
   { id: 'extintor_k', nome: 'Extintor Classe K', curto: 'K', grupo: 'extintor', classes: ['K'], capacidades: ['2 L', '6 L'], campos: CAMPOS_EXT },
   { id: 'extintor_litio', nome: 'Extintor p/ baterias de lítio', curto: 'Lítio', grupo: 'extintor', classes: ['Li'], capacidades: ['2 L', '6 L', '9 L'], campos: CAMPOS_EXT },
   { id: 'detector_fumaca', nome: 'Detector de fumaça', curto: 'Detector', grupo: 'detector', classes: [], capacidades: ['Autônomo (bateria)', 'Endereçável', 'Convencional'], campos: ['capacidade', 'validade', 'estado'], rotuloValidade: 'Troca de bateria / teste' },
-  { id: 'placa_saida', nome: 'Placa de saída / rota de fuga', curto: 'Saída', grupo: 'placa', classes: [], capacidades: ['Fotoluminescente', 'Comum (não brilha)'], campos: ['capacidade', 'altura', 'desobstruido', 'estado'] },
-  { id: 'placa_equipamento', nome: 'Placa de equipamento', curto: 'Placa equip.', grupo: 'placa', classes: [], capacidades: ['Fotoluminescente', 'Comum (não brilha)'], campos: ['capacidade', 'altura', 'desobstruido', 'estado'] },
+  { id: 'placa_saida', nome: 'Placa de saída / rota de fuga', curto: 'Saída', grupo: 'placa', classes: [], capacidades: ['Fotoluminescente', 'Comum (não brilha)'], campos: ['capacidade', 'tamanho', 'distancia', 'altura', 'desobstruido', 'estado'] },
+  { id: 'placa_equipamento', nome: 'Placa de equipamento', curto: 'Placa equip.', grupo: 'placa', classes: [], capacidades: ['Fotoluminescente', 'Comum (não brilha)'], campos: ['capacidade', 'tamanho', 'distancia', 'altura', 'desobstruido', 'estado'] },
   { id: 'placa_alerta', nome: 'Placa de alerta', curto: 'Alerta', grupo: 'placa', classes: [], capacidades: ['Choque elétrico', 'Inflamável', 'Proibido fumar', 'Outro'], campos: ['capacidade', 'desobstruido', 'estado'] },
-  { id: 'iluminacao_emergencia', nome: 'Iluminação de emergência', curto: 'Iluminação', grupo: 'iluminacao', classes: [], capacidades: ['Bloco autônomo LED', 'Luminária de tomada', 'Central de baterias'], campos: ['capacidade', 'validade', 'desobstruido', 'estado'], rotuloValidade: 'Último teste / bateria' },
+  { id: 'iluminacao_emergencia', nome: 'Iluminação de emergência', curto: 'Iluminação', grupo: 'iluminacao', classes: [], capacidades: ['Bloco autônomo LED (até 30 V)', 'Luminária de tomada', 'Central de baterias'], ajuda: 'Referência: LED até 30 V e autonomia mínima de 1 hora (IT 18/2026 item 5.3; ABNT NBR 10898)', campos: ['capacidade', 'validade', 'desobstruido', 'estado'], rotuloValidade: 'Último teste / bateria' },
 ];
 export const equipInfo = (id) => EQUIPAMENTOS.find((e) => e.id === id) || { id, nome: id, curto: id, campos: [], capacidades: [] };
 export const grupoAltura = (tipo) => (tipo.startsWith('extintor') ? 'extintor' : tipo);

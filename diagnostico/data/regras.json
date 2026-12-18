@@ -704,6 +704,77 @@
       "explicacao": "Placas de saída e de equipamentos devem brilhar no escuro (fotoluminescentes) para serem vistas quando falta energia ou há fumaça.",
       "referencia": "IT 20/2026 – item 5.3.1, alínea e, e item 5.5.3 (A VALIDAR)",
       "status": "A VALIDAR"
+    },
+    "placaPequena": {
+      "cor": "amarelo",
+      "prioridade": "curto",
+      "titulo": "Placa pequena para a distância de visualização",
+      "explicacao": "Quanto mais longe a pessoa está, maior a placa precisa ser para ser lida. A área da placa deve ser maior que L²/2000 (L = distância em metros).",
+      "referencia": "IT 20/2026 – Anexo A, Tabela A-1 e nota 1 (A > L²/2000, válido para L < 50 m, distância mínima de 4 m) (A VALIDAR)",
+      "status": "A VALIDAR",
+      "divisor": 2000,
+      "tamanhosReferencia": {
+        "placa_saida": [
+          [
+            20,
+            10
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            30,
+            15
+          ],
+          [
+            40,
+            20
+          ],
+          [
+            60,
+            30
+          ],
+          [
+            70,
+            35
+          ],
+          [
+            100,
+            50
+          ]
+        ],
+        "placa_equipamento": [
+          [
+            10,
+            10
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            30,
+            30
+          ],
+          [
+            40,
+            40
+          ],
+          [
+            60,
+            60
+          ]
+        ]
+      }
     }
   },
   "regras": [
@@ -1292,14 +1363,14 @@
         ],
         "quantidadeMinima": 1,
         "areaPorUnidade": 60,
-        "texto": "Pontos de luz de emergência a no máximo 15 m entre si e 7,5 m da parede; mínimo de 3 lux em corredores e 5 lux em escadas; autonomia conforme ABNT NBR 10898",
+        "texto": "Pontos de luz de emergência a no máximo 15 m entre si e 7,5 m da parede; mínimo de 3 lux em corredores e 5 lux em escadas; tensão até 30 V; autonomia mínima de 1 hora (ABNT NBR 10898)",
         "sugestao": {
           "equipamento": "iluminacao_emergencia",
-          "descricao": "Luminária de emergência LED (até 30 V; autonomia conforme ABNT NBR 10898)"
+          "descricao": "Luminária de emergência LED até 30 V (ABNT NBR 10898), autonomia mínima de 1 hora"
         }
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 18/2026 – itens 4.4.1.1 (espaçamento), 5.2 (3 lux / 5 lux) e 5.3 (tensão máxima de 30 V); autonomia pela ABNT NBR 10898, adotada no item 2.2",
+      "referencia": "IT 18/2026 – itens 4.4.1.1 (espaçamento), 5.2 (3 lux / 5 lux) e 5.3 (até 30 V); ABNT NBR 10898, adotada no item 2.2 (tensão e autonomia mínima de 1 h)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Durante um incêndio a energia costuma cair e a fumaça escurece o ambiente. A iluminação de emergência acende sozinha e mostra o caminho até a saída.",
@@ -1331,7 +1402,7 @@
         "texto": "Iluminação de emergência que permita sair do ambiente com segurança (salas de até 50 m² com menos de 50 pessoas e saída direta para o corredor são isentas)",
         "sugestao": {
           "equipamento": "iluminacao_emergencia",
-          "descricao": "Luminária de emergência LED (autonomia ≥ 1 h)"
+          "descricao": "Luminária de emergência LED até 30 V (ABNT NBR 10898), autonomia mínima de 1 hora"
         }
       },
       "tipo": "OBRIGATORIA",
@@ -1364,7 +1435,7 @@
         "texto": "1 luminária de emergência de tomada",
         "sugestao": {
           "equipamento": "iluminacao_emergencia",
-          "descricao": "Luminária de emergência LED de tomada"
+          "descricao": "Luminária de emergência LED até 30 V, autonomia mínima de 1 hora (ABNT NBR 10898)"
         }
       },
       "tipo": "RECOMENDADA",
@@ -1397,14 +1468,14 @@
         ],
         "quantidadeMinima": 1,
         "areaPorUnidade": 60,
-        "texto": "Placas fotoluminescentes de saída acima das portas e de orientação a cada 15 m de percurso (base a 1,80 m do piso), em todas as mudanças de direção",
+        "texto": "Placas fotoluminescentes de saída acima das portas e de orientação a cada 15 m de percurso (base a 1,80 m do piso), em todas as mudanças de direção; tamanho conforme a distância de visualização (área > L²/2000)",
         "sugestao": {
           "equipamento": "placa_saida",
           "descricao": "Placa fotoluminescente de saída / rota de fuga"
         }
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 20/2026 – item 5.1.4.1, alíneas a e b; item 5.3.1, alínea e (fotoluminescência)",
+      "referencia": "IT 20/2026 – item 5.1.4.1, alíneas a e b; item 5.3.1, alínea e (fotoluminescência); Anexo A, Tabela A-1 (dimensões)",
       "prioridade": "imediato",
       "vidaEmRisco": true,
       "explicacao": "Com fumaça e pânico, as pessoas se perdem. As placas que brilham no escuro mostram o caminho mais curto até a saída.",
@@ -1433,14 +1504,14 @@
           "extintor_k",
           "extintor_litio"
         ],
-        "texto": "1 placa fotoluminescente imediatamente acima de cada extintor, com base a no mínimo 1,80 m do piso",
+        "texto": "1 placa fotoluminescente imediatamente acima de cada extintor, com base a no mínimo 1,80 m do piso; tamanho conforme a distância de visualização (área > L²/2000)",
         "sugestao": {
           "equipamento": "placa_equipamento",
           "descricao": "Placa fotoluminescente de extintor"
         }
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 20/2026 – item 5.1.5.1; IT 21/2026 – item 4.2.1.4",
+      "referencia": "IT 20/2026 – item 5.1.5.1; IT 21/2026 – item 4.2.1.4; IT 20/2026 – Anexo A, Tabela A-1",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "A placa mostra de longe onde está o extintor, mesmo que haja algo na frente dele.",
@@ -1830,5 +1901,21 @@
     "site": "guiasegci.com.br (reprodução de terceiros do texto das ITs)",
     "consultadoEm": "2026-12-17",
     "observacao": "Conferir com a publicação oficial antes de marcar como VALIDADA."
+  },
+  "propostaComercial": {
+    "detectorSempre": true,
+    "detectorDescricao": "Detector de fumaça autônomo (recomendação preventiva)",
+    "detectorComodos": [
+      "sala",
+      "quarto",
+      "cozinha",
+      "escritorio",
+      "salao_vendas",
+      "estoque",
+      "corredor",
+      "garagem",
+      "area_servico"
+    ],
+    "observacao": "Se o local não tiver nenhum detector de fumaça, a proposta comercial inclui 1 detector por ambiente listado (mínimo 1)."
   }
 }
