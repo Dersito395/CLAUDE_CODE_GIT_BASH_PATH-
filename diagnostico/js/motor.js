@@ -87,6 +87,7 @@ export function classificar(D, base) {
   const alt = faixa(base.classificacao.altura.faixas, h);
   const parcial = { ocupacao: oc, area, alturaConsiderada: h, risco };
   const processo = base.classificacao.processos.find((p) => atende(p.condicao || {}, D, parcial));
+  for (const al of processo?.alertas || []) if (atende(al.condicao || {}, D, parcial)) alertas.push(al.texto);
   const vg = base.classificacao.vigencia;
   const vigencia = vg && processo && processo.id !== 'isento'
     ? { texto: vg.porDivisao?.[divisao] || `${vg.anosPadrao} anos`, nota: vg.nota, referencia: vg.referencia } : null;
@@ -215,6 +216,7 @@ function atende(c, D, cls) {
   if (c.alturaMin != null && cls.alturaConsiderada < c.alturaMin) return false;
   if (c.alturaMax != null && cls.alturaConsiderada > c.alturaMax) return false;
   if (c.pavimentosMin != null && (Number(e.pavimentos) || 1) < c.pavimentosMin) return false;
+  if (c.pavimentosMax != null && (Number(e.pavimentos) || 1) > c.pavimentosMax) return false;
   if (c.lotacaoMin != null && (Number(e.lotacao) || 0) < c.lotacaoMin) return false;
   if (c.riscoNivel && cls.risco && !c.riscoNivel.includes(cls.risco.nivel)) return false;
   if (c.riscos && c.riscos.length && !c.riscos.some((r) => riscoAtivo(D, r))) return false;

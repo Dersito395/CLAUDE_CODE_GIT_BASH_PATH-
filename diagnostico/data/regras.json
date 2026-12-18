@@ -1,7 +1,7 @@
 {
-  "versao": "2026.12-rascunho-4",
+  "versao": "2026.12-rascunho-5",
   "atualizadoEm": "2026-12-17",
-  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 – e com a IT 01/2025 e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Ainda não conferidas: ITs 17, 22, 28, 41 e 42. Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
+  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 – e com as ITs 01, 17, 22 e 42 (edição 2025) e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Ainda não conferidas: ITs 28 (GLP) e 41 (instalações elétricas). Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
   "fontes": [
     {
       "id": "DEC-69118",
@@ -15,8 +15,7 @@
       "sigla": "IT 01",
       "titulo": "IT 01/2025 – Procedimentos administrativos",
       "status": "A VALIDAR",
-      "situacao": "conferido",
-      "obs": "Texto da IT 01/2025 (atualizada pela Portaria CCB 004/800/25, D.O.E. 19/03/2025) enviado pelo cliente: itens 4.1, 5.2.1, 5.3.1, 6.5.1, 6.6.1 e Anexo K."
+      "conferido": "Texto da IT 01/2025 (atualizada pela Portaria CCB 004/800/25, D.O.E. 19/03/2025) enviado pelo cliente: itens 4.1, 5.2.1, 5.3.1, 6.5.1, 6.6.1 e Anexo K."
     },
     {
       "id": "IT-02",
@@ -89,10 +88,10 @@
     },
     {
       "id": "IT-17",
-      "sigla": "IT 17",
+      "sigla": "IT 17/2025",
       "titulo": "Brigada de incêndio",
       "status": "A VALIDAR",
-      "conferido": "Citada pelo Decreto; texto ainda não conferido"
+      "conferido": "Texto da IT 17/2025 enviado pelo cliente: itens 4.4.1.3 a 4.4.1.4.2 e Tabela A.1"
     },
     {
       "id": "IT-18",
@@ -128,14 +127,14 @@
       "status": "A VALIDAR",
       "edicao": "2026",
       "vigencia": "em vigor desde 07/12/2026 (Portaria CCB-021/812/2026)",
-      "conferido": "Texto lido em 17/12/2026 (guiasegci.com.br)"
+      "conferido": "Texto lido em 17/12/2026 (guiasegci.com.br); comparada com a IT 21/2025 enviada pelo cliente (mesmos valores: 2 extintores por pavimento, 1 ABC abaixo de 50 m²)"
     },
     {
       "id": "IT-22",
-      "sigla": "IT 22",
+      "sigla": "IT 22/2025",
       "titulo": "Sistemas de hidrantes e de mangotinhos para combate a incêndio",
       "status": "A VALIDAR",
-      "conferido": "Citada pelo Decreto; texto ainda não conferido"
+      "conferido": "Texto da IT 22/2025 enviado pelo cliente: itens 4.2.3.1, 4.3.1, 4.4.2 e 4.4.4"
     },
     {
       "id": "IT-28",
@@ -151,9 +150,10 @@
     },
     {
       "id": "IT-42",
-      "sigla": "IT 42",
+      "sigla": "IT 42/2025",
       "titulo": "Projeto Técnico Simplificado (PTS)",
-      "status": "A VALIDAR"
+      "status": "A VALIDAR",
+      "conferido": "Texto da IT 42/2025 (Portaria CCB 002/800/25) enviado pelo cliente: itens 4.1, 4.2, 5.2 a 5.4 e 7"
     }
   ],
   "ocupacoes": [
@@ -574,12 +574,22 @@
           ],
           "algum": [
             {
-              "areaMin": 750.01,
-              "pavimentosMin": 4
+              "nenhum": [
+                {
+                  "areaMax": 750,
+                  "pavimentosMax": 3
+                },
+                {
+                  "areaMax": 1500,
+                  "alturaMax": 6
+                }
+              ]
             },
             {
-              "areaMin": 1500.01,
-              "alturaMin": 6.01
+              "grupos": [
+                "F"
+              ],
+              "lotacaoMin": 251
             },
             {
               "grupos": [
@@ -608,31 +618,91 @@
           ]
         },
         "nome": "Projeto Técnico (PT) → AVCB",
-        "descricao": "Pelo porte ou pelos sistemas exigidos, a regularização é por Projeto Técnico elaborado por profissional habilitado, com vistoria para emissão do AVCB.",
-        "referencia": "IT 01/2025 – item 5.2.1 (5.2.1.1: área > 750 m² e mais de 3 pavimentos; 5.2.1.2: área > 1.500 m² e altura > 6 m; 5.2.1.5: sistema de detecção e alarme) e item 4.1 (AVCB); detecção exigida pelo Decreto 69.118/2024, Tabelas 6",
+        "descricao": "A edificação não se enquadra no PTS (por área, pavimentos, altura, lotação ou porque o Decreto exige detecção). A regularização é por Projeto Técnico elaborado por profissional habilitado, com aprovação prévia e vistoria para emissão do AVCB.",
+        "referencia": "IT 42/2025 – item 4.1 (PTS: até 750 m² com no máximo 3 pavimentos, ou até 1.500 m² com no máximo 6 m de altura; Grupo F com lotação até 250 pessoas) e item 5.2.1 (5.2.1.3: exigência de detecção); IT 01/2025 – item 5.2.1",
         "status": "A VALIDAR"
       },
       {
-        "id": "pts_ou_pt",
+        "id": "pts_avcb",
         "condicao": {
           "categorias": [
             "residencial_multi",
             "comercial"
           ],
-          "areaMin": 750.01
+          "algum": [
+            {
+              "areaMin": 750.01
+            },
+            {
+              "pavimentosMin": 4
+            },
+            {
+              "glpKgMin": 190.01
+            }
+          ]
         },
-        "nome": "PTS (CLCB) ou PT (AVCB) – confirmar pela IT 42",
-        "descricao": "A área passa de 750 m², mas a edificação não se enquadra nos casos de Projeto Técnico da IT 01 (item 5.2.1). Se cabe o processo simplificado depende dos limites da IT 42, que ainda não foram conferidos.",
-        "referencia": "IT 01/2025 – itens 5.2.1 e 5.3.1 (o PTS é regulado pela IT 42); Decreto 69.118/2024 – Anexo A, Tabelas 6 (exigências acima de 750 m²)",
+        "nome": "Projeto Técnico Simplificado (PTS) → AVCB",
+        "descricao": "Enquadra-se no PTS, mas não no CLCB (área acima de 750 m², mais de 3 pavimentos ou mais de 190 kg de GLP). Não há análise de projeto: o processo é de vistoria para emissão do AVCB, com as medidas das Tabelas 6 do Decreto.",
+        "referencia": "IT 42/2025 – itens 4.2 (requisitos do CLCB: até 750 m², até 3 pavimentos e sem as ocupações das letras a a t, como GLP acima de 190 kg), 5.3 (PTS com AVCB) e 7.2 (exigências acima de 750 m²)",
         "status": "A VALIDAR"
       },
       {
-        "id": "pts",
+        "id": "pts_clcb",
         "condicao": {},
         "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
-        "descricao": "Edificação de menor porte: regularização pelo processo simplificado, resultando no Certificado de Licença do Corpo de Bombeiros (CLCB).",
-        "referencia": "IT 01/2025 – itens 5.3.1 e 6.5.1 (PTS e CLCB seguem a IT 42) e item 4.1 (CLCB); Decreto 69.118/2024 – Anexo A, Tabela 5 (área ≤ 750 m² e altura ≤ 12 m)",
-        "status": "A VALIDAR"
+        "descricao": "Edificação de menor porte: licença pelo Certificado de Licença do Corpo de Bombeiros (CLCB), emitido pelo portal Via Fácil Bombeiros após o envio dos documentos e o pagamento da taxa.",
+        "referencia": "IT 42/2025 – itens 4.2 e 5.4 (CLCB); IT 01/2025 – item 6.5.1; Decreto 69.118/2024 – Anexo A, Tabela 5",
+        "status": "A VALIDAR",
+        "alertas": [
+          {
+            "condicao": {
+              "ocupacoes": [
+                "hotel"
+              ]
+            },
+            "texto": "Hotel, pousada ou similar só pode ter CLCB com até 40 leitos (IT 42/2025, item 4.2.3, letra b). Acima disso, o processo é PTS com AVCB."
+          },
+          {
+            "condicao": {
+              "ocupacoes": [
+                "escola"
+              ]
+            },
+            "texto": "Creche, pré-escola (E-5) e escola para pessoas com deficiência (E-6) não podem ter CLCB (IT 42/2025, item 4.2.3, letra d)."
+          },
+          {
+            "condicao": {
+              "ocupacoes": [
+                "escritorio"
+              ]
+            },
+            "texto": "Escritório com central de atendimento (call center) com mais de 250 funcionários não pode ter CLCB (IT 42/2025, item 4.2.3, letra c)."
+          },
+          {
+            "condicao": {
+              "grupos": [
+                "F"
+              ]
+            },
+            "texto": "Salão de festas, restaurante dançante, clube, boate, teatro, auditório e arena com arquibancada (F-3, F-5, F-6, F-11) não podem ter CLCB (IT 42/2025, item 4.2.3, letras e, f, g e i)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "inflamaveis"
+              ]
+            },
+            "texto": "Com mais de 1.000 L de líquidos inflamáveis ou combustíveis armazenados (fora de tanque enterrado), ou instalação de processo acima de 250 L, não cabe CLCB (IT 42/2025, item 4.2.3, letras q e r)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "glp"
+              ]
+            },
+            "texto": "Revenda de GLP ou outros gases combustíveis armazenados (exceto um cilindro de acetileno em oficina) impedem o CLCB (IT 42/2025, item 4.2.3, letras n e p)."
+          }
+        ]
       }
     ],
     "vigencia": {
@@ -758,7 +828,7 @@
       "prioridade": "curto",
       "titulo": "Altura de instalação fora do padrão",
       "explicacao": "O equipamento está instalado em altura diferente da indicada. Precisa ser reposicionado.",
-      "referencia": "IT 21/2026 – item 4.2.1.1 (suporte a no máximo 1,60 m; fundo a no mínimo 0,10 m); IT 20/2026 – itens 5.1.4.1 e 5.1.5.1 (base das placas a 1,80 m)",
+      "referencia": "IT 21/2026 – item 4.2.1.1 (suporte a no máximo 1,60 m; fundo a no mínimo 0,10 m); IT 20/2026 – itens 5.1.4.1 e 5.1.5.1 (base das placas a 1,80 m); IT 42/2025 – item 7.1.1.7",
       "status": "A VALIDAR"
     },
     "alturas": {
@@ -886,7 +956,7 @@
         "excecaoAreaPavimentoMenorQue": 50
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 21/2026 – itens 4.2.1.5, 4.2.1.6 e 4.2.1.7",
+      "referencia": "IT 21/2026 – itens 4.2.1.5, 4.2.1.6 e 4.2.1.7; IT 42/2025 – itens 7.1.1.5 e 7.1.1.6 (PTS)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Cada andar precisa ter extintores suficientes para que qualquer pessoa alcance um rapidamente no início do fogo.",
@@ -932,7 +1002,7 @@
         "observacaoAreaPorUnidade": "A IT 21/2026 não define área máxima por extintor; o app usa areaPorUnidade apenas para estimar a quantidade"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 21/2026 – item 4.1.1 (capacidade mínima), item 4.1.4 e Tabela 1 (distância máxima de caminhamento); 4.1.3 permite exigir capacidade maior",
+      "referencia": "IT 21/2026 – item 4.1.1 (capacidade mínima), item 4.1.4 e Tabela 1 (distância máxima de caminhamento); 4.1.3 permite exigir capacidade maior; IT 42/2025 – item 7.1.1.4 (PTS: até 25 m)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Papel, madeira, tecido e móveis queimam como fogo classe A. A norma limita a distância até o extintor mais próximo: quanto maior a carga de incêndio, menor a distância.",
@@ -1129,7 +1199,7 @@
         "texto": "Pelo menos 1 extintor a no máximo 5 m da entrada principal / do acesso à escada / da entrada de cada pavimento"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 21/2026 – item 4.2.1.12.2",
+      "referencia": "IT 21/2026 – item 4.2.1.12.2; IT 42/2025 – item 7.1.1.3 (PTS)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Quem chega para combater o fogo ou quem está saindo encontra o extintor logo na entrada, sem precisar entrar no ambiente em chamas.",
@@ -1792,6 +1862,31 @@
       "verificadoEm": null
     },
     {
+      "id": "SIN-005",
+      "equipamento": "verificacao",
+      "titulo": "Placa de lotação máxima na entrada",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "escopo": "verificacao",
+        "grupos": [
+          "F"
+        ]
+      },
+      "exigencia": {
+        "pergunta": "Há placa no acesso principal indicando a lotação máxima do local?",
+        "texto": "Placa de lotação máxima no acesso principal dos recintos de reunião de público, conforme a IT 20"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 42/2025 – item 7.1.2.4 (placa de lotação máxima nos recintos de reunião de público); IT 20/2026",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "A placa mostra quantas pessoas o local comporta com segurança e ajuda a evitar superlotação.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
       "id": "ALA-001",
       "equipamento": "verificacao",
       "titulo": "Alarme de incêndio",
@@ -1828,11 +1923,11 @@
         "porte": "grande"
       },
       "exigencia": {
-        "pergunta": "Existe sistema de hidrantes ou mangotinhos com mangueiras, esguichos e reserva de água, em condição de uso?",
-        "texto": "Sistema de hidrantes e mangotinhos dimensionado conforme a IT 22"
+        "pergunta": "Existe sistema de hidrantes ou mangotinhos com mangueiras acondicionadas no abrigo (em ziguezague ou aduchadas), abrigo usado só para isso e registro de recalque para o Corpo de Bombeiros?",
+        "texto": "Sistema de hidrantes e mangotinhos dimensionado conforme a IT 22 (tipo definido pela Tabela 3 da IT 22, em função da área e da ocupação), com abrigos exclusivos e dispositivo de recalque"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6 (acima de 750 m² ou 12 m); IT 22 – itens a confirmar",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6 (acima de 750 m² ou 12 m); IT 22/2025 – itens 4.2.3.1 (tipo de sistema pela Tabela 3), 4.3.1 (dispositivo de recalque), 4.4.2 (acondicionamento das mangueiras) e 4.4.4 (abrigo exclusivo); IT 42/2025 – item 7.2.1.3 (PTS de 750 a 1.500 m²)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Em prédios maiores, o extintor sozinho não basta. Os hidrantes permitem combater o fogo com água até os bombeiros chegarem.",
@@ -1862,11 +1957,11 @@
         ]
       },
       "exigencia": {
-        "pergunta": "Existe brigada de incêndio formada e treinada, com registro do último treinamento?",
-        "texto": "Brigada de incêndio dimensionada e treinada conforme a IT 17"
+        "pergunta": "Existe brigada de incêndio formada, com atestado de brigada emitido ou renovado há no máximo 12 meses e guardado no local?",
+        "texto": "Brigada dimensionada pela Tabela A.1 da IT 17, com atualização a cada 12 meses e atestado mantido na edificação (renovar também se 50% dos membros mudarem)"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 5 (Grupo F com lotação acima de 250 pessoas) e Tabelas 6 (acima de 750 m² ou 12 m); IT 17 – itens a confirmar",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabela 5 (Grupo F com lotação acima de 250 pessoas) e Tabelas 6 (acima de 750 m² ou 12 m); IT 17/2025 – itens 4.4.1.3 (atestado com no máximo 12 meses na vistoria), 4.4.1.4 e 4.4.1.4.1 (atestado guardado no local; renovar com troca de 50% dos membros) e 4.4.1.4.2 (atualização anual); Tabela A.1 (composição mínima)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Pessoas treinadas sabem usar o extintor, acionar o alarme e organizar a saída de todos nos primeiros minutos.",
@@ -1936,7 +2031,7 @@
         "texto": "Portas que dividem corredores de rota de fuga abrem no sentido da saída; abertura por dentro sem chave; barra antipânico nos Grupos F e D com mais de 100 pessoas no pavimento"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 11/2026 – itens 4.5.4.2, 4.5.4.6, 4.5.4.8 e 4.5.4.10",
+      "referencia": "IT 11/2026 – itens 4.5.4.2, 4.5.4.6, 4.5.4.8 e 4.5.4.10; IT 42/2025 – itens 7.1.3.5 (salas acima de 100 pessoas) e 7.1.3.6 (barra antipânico no Grupo F acima de 100 pessoas)",
       "prioridade": "imediato",
       "vidaEmRisco": true,
       "explicacao": "Com muita gente empurrando, uma porta que abre para dentro trava. A porta precisa abrir para fora e sem chave.",
