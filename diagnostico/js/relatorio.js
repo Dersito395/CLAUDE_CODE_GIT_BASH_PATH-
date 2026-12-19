@@ -183,8 +183,17 @@ async function imagemDataUrl(src) {
   const r = await fetch(src);
   const b = await r.blob();
   const u = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(b); });
+  DIMS.set(u, await dims(u));
   logoCache[src] = u;
   return u;
+}
+// Desenha a logo dentro da caixa sem distorcer: usa a proporção real do arquivo,
+// medida quando a imagem é carregada (imagemDataUrl).
+const DIMS = new Map();
+function imagemNaCaixa(doc, url, x, y, w, h) {
+  const d = DIMS.get(url) || { w: 1, h: 1 };
+  const k = Math.min(w / d.w, h / d.h);
+  doc.addImage(url, 'PNG', x + (w - d.w * k) / 2, y + (h - d.h * k) / 2, d.w * k, d.h * k);
 }
 function dims(url) {
   return new Promise((res) => { const i = new Image(); i.onload = () => res({ w: i.width, h: i.height }); i.onerror = () => res({ w: 4, h: 3 }); i.src = url; });
@@ -198,7 +207,7 @@ function novoDoc() {
 const W = 210, H = 297, M = 16;
 
 function cabecalho(doc, logo, titulo) {
-  doc.addImage(logo, 'PNG', M, 6, 15, 15);
+  imagemNaCaixa(doc, logo, M, 6, 15, 15);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(...COR.mudo);
@@ -299,7 +308,7 @@ export async function gerarRelatorioPDF(S) {
   doc.rect(0, 118, W, 3, 'F');
   doc.setFillColor(...COR.laranja);
   doc.rect(0, 121, W, 1.2, 'F');
-  doc.addImage(logoEsc, 'PNG', M, 14, 50, 50);
+  imagemNaCaixa(doc, logoEsc, M, 14, 50, 50);
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(26);
@@ -586,7 +595,7 @@ export async function gerarRelatorioPDF(S) {
   y = garantir(doc, y + 6, 68, S, logo);
   doc.setFillColor(...COR.fundo);
   doc.roundedRect(M, y, W - 2 * M, 58, 3, 3, 'F');
-  doc.addImage(logo, 'PNG', M + 14, y + 5, 32, 32);
+  imagemNaCaixa(doc, logo, M + 14, y + 5, 32, 32);
   doc.setTextColor(...COR.grafite); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
   doc.text(t('Fale com a Fire Command'), 80, y + 10);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);

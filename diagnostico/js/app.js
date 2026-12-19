@@ -870,7 +870,11 @@ async function iniciar() {
     S.desbloqueado = true;
   }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Quando uma versão nova do app assume o controle, avisa para recarregar
+    // (sem isso o aparelho continua com o código antigo até fechar todas as abas).
+    const tinhaVersao = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinhaVersao) avisoAtualizacao(); });
+    navigator.serviceWorker.register('sw.js').then((reg) => reg.update()).catch(() => {});
   }
   if (navigator.storage?.persist) navigator.storage.persist().catch(() => {});
   await render();
@@ -880,3 +884,13 @@ iniciar();
 
 // usados por outros módulos
 export { avaliar, fotosDe, EMPRESA, CATEGORIAS, getPath };
+
+function avisoAtualizacao() {
+  if (document.getElementById('aviso-versao')) return;
+  const el = document.createElement('div');
+  el.id = 'aviso-versao';
+  el.className = 'aviso-versao';
+  el.innerHTML = '<span>Nova versão do app disponível.</span><button type="button" class="btn prim">Atualizar agora</button>';
+  el.querySelector('button').addEventListener('click', () => location.reload());
+  document.body.appendChild(el);
+}
