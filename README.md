@@ -83,3 +83,14 @@ O biosite da Zag Modas mudou para **https://zagmodas.github.io** (repositório
 - `index.html` leva quem abrir o endereço antigo (ou a placa NFC antiga) para o novo;
 - `sw.js` substitui o service worker antigo nos celulares que instalaram o app:
   apaga o cache, se remove e abre o endereço novo.
+
+---
+
+# Fire Command — Diagnóstico de Risco de Incêndio (`diagnostico/`)
+
+App de campo (PWA offline) para diagnóstico de risco de incêndio em edificações residenciais e comerciais,
+com motor de regras normativas editável (Decreto SP 69.118/2024 e ITs do CBPMESP — base inicial **A VALIDAR**),
+painel de conformidade colorido, relatório em PDF e envio pelo WhatsApp.
+
+Endereço com GitHub Pages: `https://<usuario>.github.io/<repo>/diagnostico/`. Detalhes em
+`diagnostico/README.md` e `diagnostico/docs/ARQUITETURA.md`.

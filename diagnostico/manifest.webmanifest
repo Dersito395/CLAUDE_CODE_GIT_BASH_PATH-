@@ -1,0 +1,17 @@
+{
+  "name": "Fire Command – Diagnóstico de Risco de Incêndio",
+  "short_name": "FC Diagnóstico",
+  "description": "Diagnóstico de risco de incêndio em edificações residenciais e comerciais.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5F4F1",
+  "theme_color": "#2B2D31",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

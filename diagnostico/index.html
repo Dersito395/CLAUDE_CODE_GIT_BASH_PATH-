@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Fire Command – Diagnóstico de Risco de Incêndio</title>
+<meta name="description" content="Diagnóstico de risco de incêndio em edificações residenciais e comerciais – Fire Command." />
+<meta name="theme-color" content="#2B2D31" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="FC Diagnóstico" />
+<meta name="robots" content="noindex" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="img/icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="img/icon-192.png" />
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+<div id="app" aria-live="polite"><div class="carregando"><img src="img/logo.png" alt="Fire Command" /><p>Carregando…</p></div></div>
+<div id="modal-raiz"></div>
+<div id="toast" role="status"></div>
+<script src="lib/pdf.min.js" defer></script>
+<script src="lib/jspdf.umd.min.js" defer></script>
+<script src="lib/jspdf.plugin.autotable.min.js" defer></script>
+<script src="lib/supabase.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
