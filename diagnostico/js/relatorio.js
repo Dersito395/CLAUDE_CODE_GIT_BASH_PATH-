@@ -324,9 +324,9 @@ export async function gerarRelatorioPDF(S) {
   doc.setTextColor(...COR.grafite);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(18);
-  y = paragrafo(doc, y + 8, D.cliente.nome, { tam: 18, estilo: 'bold', larg: 110 });
+  y = paragrafo(doc, y + 8, D.cliente.nome, { tam: 18, estilo: 'bold', larg: W - 2 * M });
   doc.setFont('helvetica', 'normal');
-  y = paragrafo(doc, y + 1, `${D.cliente.endereco || ''}${D.cliente.municipio ? ' – ' + D.cliente.municipio : ''} – SP`, { tam: 11, larg: 110 });
+  y = paragrafo(doc, y + 1, `${D.cliente.endereco || ''}${D.cliente.municipio ? ' – ' + D.cliente.municipio : ''} – SP`, { tam: 11, larg: W - 2 * M });
   y += 6;
   const info = [['Data da visita', dataBR(D.visita.data)], ['Técnico responsável', D.visita.tecnico || '—'], ['Contato do cliente', [D.cliente.telefone, D.cliente.email].filter(Boolean).join(' • ') || '—']];
   for (const [k, v] of info) {
@@ -334,7 +334,6 @@ export async function gerarRelatorioPDF(S) {
     doc.setFontSize(11); doc.setTextColor(...COR.grafite); doc.setFont('helvetica', 'bold'); doc.text(t(v), M, y + 5.5);
     y += 14;
   }
-  desenharMedidor(doc, 160, 182, 26, av.nota, av.nivel);
   doc.setFillColor(...COR.fundo);
   doc.roundedRect(M, 236, W - 2 * M, 22, 3, 3, 'F');
   paragrafo(doc, 244, 'Base normativa: Decreto Estadual nº 69.118/2024 (Regulamento de Segurança Contra Incêndios) e Instruções Técnicas do Corpo de Bombeiros da Polícia Militar do Estado de São Paulo (CBPMESP).', { tam: 9, cor: COR.grafite, larg: W - 2 * M - 10, x: M + 5 });
