@@ -1,7 +1,7 @@
 {
-  "versao": "2026.12-rascunho-5",
+  "versao": "2026.12-rascunho-6",
   "atualizadoEm": "2026-12-17",
-  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 – e com as ITs 01, 17, 22 e 42 (edição 2025) e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Ainda não conferidas: ITs 28 (GLP) e 41 (instalações elétricas). Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
+  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 –, com as ITs 01, 17, 22, 28, 41 e 42 (edição 2025) e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
   "fontes": [
     {
       "id": "DEC-69118",
@@ -139,14 +139,16 @@
     {
       "id": "IT-28",
       "sigla": "IT 28",
-      "titulo": "Manipulação, armazenamento, comercialização e utilização de gás liquefeito de petróleo (GLP)",
-      "status": "A VALIDAR"
+      "titulo": "IT 28/2025 – Manipulação, armazenamento, comercialização e utilização de gás liquefeito de petróleo (GLP)",
+      "status": "A VALIDAR",
+      "conferido": "IT 28/2025 (Portaria CCB-003/800/25), PDF enviado pelo cliente"
     },
     {
       "id": "IT-41",
       "sigla": "IT 41",
-      "titulo": "Inspeção visual em instalações elétricas de baixa tensão (inclui SAVE – sistemas de alimentação de veículos elétricos)",
-      "status": "A VALIDAR"
+      "titulo": "IT 41/2025 – Inspeção visual em instalações elétricas de baixa tensão (inclui SAVE – recarga de veículos elétricos)",
+      "status": "A VALIDAR",
+      "conferido": "IT 41/2025 atualizada pela Portaria CCB-003/970/2026, PDF enviado pelo cliente"
     },
     {
       "id": "IT-42",
@@ -2054,26 +2056,25 @@
         ]
       },
       "exigencia": {
-        "pergunta": "Os botijões ficam em área ventilada, fora de armário fechado, longe de ralos, tomadas e fontes de calor?",
-        "texto": "Recipientes em local ventilado, sobre piso firme, afastados de ralos, fontes de ignição e aberturas para níveis inferiores"
+        "pergunta": "Os botijões ficam em local com ventilação natural, protegidos de sol e chuva, longe de produtos combustíveis e fontes de calor, e a pelo menos 1,5 m de ralos, caixas de gordura e esgoto?",
+        "texto": "Até 5 botijões de 13 kg para consumo próprio: ventilação natural, proteção contra sol, chuva e umidade, afastamento de combustíveis, calor e ignição, e no mínimo 1,5 m de ralos, caixas de gordura, esgotos e galerias"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 28 – instalação de recipientes (item a confirmar)",
+      "referencia": "IT 28/2025 – item 4.4.1 (a a d)",
       "prioridade": "imediato",
       "vidaEmRisco": true,
-      "explicacao": "O gás de cozinha é mais pesado que o ar e se acumula em lugares fechados ou baixos. Basta uma faísca para uma explosão.",
+      "explicacao": "O gás de cozinha é mais pesado que o ar e se acumula em ralos, caixas de gordura e lugares fechados. Basta uma faísca para uma explosão.",
       "status": "A VALIDAR",
       "verificadoEm": null
     },
     {
       "id": "GLP-002",
       "equipamento": "verificacao",
-      "titulo": "Mangueira e regulador de gás dentro da validade",
+      "titulo": "Mangueira e regulador de gás em bom estado (residência)",
       "condicao": {
         "categorias": [
           "residencial_uni",
-          "residencial_multi",
-          "comercial"
+          "residencial_multi"
         ],
         "escopo": "verificacao",
         "riscos": [
@@ -2081,11 +2082,11 @@
         ]
       },
       "exigencia": {
-        "pergunta": "A mangueira e o regulador têm selo do Inmetro, estão dentro da validade e sem ressecamento?",
-        "texto": "Mangueira e regulador certificados, dentro do prazo de validade impresso"
+        "pergunta": "A mangueira e o regulador têm selo do Inmetro, estão dentro da validade impressa e sem ressecamento ou rachaduras?",
+        "texto": "Mangueira de GLP conforme NBR 8613 (citada pela IT 28) e regulador certificados, dentro do prazo de validade"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 28 – componentes da instalação (item a confirmar)",
+      "referencia": "IT 28/2025 – item 5 (referências: NBR 8613); validade conforme fabricante",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "A mangueira resseca com o tempo e começa a vazar. A validade vem impressa nela e precisa ser respeitada.",
@@ -2095,7 +2096,7 @@
     {
       "id": "GLP-003",
       "equipamento": "verificacao",
-      "titulo": "Abrigo / central de GLP para quantidades maiores",
+      "titulo": "Central de GLP do lado de fora da edificação",
       "condicao": {
         "categorias": [
           "residencial_multi",
@@ -2105,17 +2106,42 @@
         "riscos": [
           "glp"
         ],
-        "glpKgMin": 26.01
+        "glpKgMin": 13.01
       },
       "exigencia": {
-        "pergunta": "Existe abrigo ou central de GLP construído conforme a IT 28 (ventilado, sinalizado e com afastamentos)?",
-        "texto": "Acima de 2 botijões P13 (26 kg), os recipientes devem ficar em abrigo ou central de GLP"
+        "pergunta": "Os recipientes ficam numa central de GLP do lado de fora da edificação, ventilada, sem material guardado dentro, com avisos “Perigo – Inflamável – Não Fume” visíveis de qualquer acesso e recipientes sem vazamento, corrosão ou amassados?",
+        "texto": "Recipientes no exterior da edificação, em local ventilado e com os afastamentos do Anexo B; proibido porão, garagem subterrânea ou forro; avisos com letras de no mínimo 50 mm; nenhum material armazenado na central; recipientes e válvulas em bom estado; extintores conforme Tabela 5"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 28 – limites de armazenamento e abrigos (item e limite a confirmar)",
+      "referencia": "IT 28/2025 – itens 4.3.3, 4.3.4, 4.3.6, 4.3.10, 4.3.11, 4.3.12 e Anexo B; IT 28 – item 4.4.4.3 (fora da residência, 1 botijão de 13 kg no máximo)",
       "prioridade": "curto",
       "vidaEmRisco": false,
-      "explicacao": "Quanto mais gás armazenado, maior o estrago em caso de vazamento. Acima de certa quantidade, a norma exige um abrigo próprio do lado de fora.",
+      "explicacao": "Fora de casas e apartamentos, a IT 28 só aceita um botijão de 13 kg. Acima disso, os recipientes precisam ficar numa central do lado de fora, ventilada e sinalizada, para que um vazamento não se acumule dentro do prédio.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "GLP-004",
+      "equipamento": "verificacao",
+      "titulo": "Botijão em comércio: área externa e mangueira metálica",
+      "condicao": {
+        "categorias": [
+          "comercial"
+        ],
+        "riscos": [
+          "glp"
+        ],
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "O botijão fica em área externa com ventilação natural e a ligação até o fogão é feita com mangueira metálica flexível (não de plástico ou borracha)?",
+        "texto": "Fora do grupo A (residencial), o botijão de 13 kg só é permitido em área externa com ventilação natural permanente e com mangueira metálica flexível; é vedada mangueira plástica ou de borracha"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 28/2025 – item 4.4.4 (a e b)",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Em cozinha comercial o fogo fica aceso por horas. Mangueira de plástico ou borracha resseca e derrete com o calor; a metálica flexível não.",
       "status": "A VALIDAR",
       "verificadoEm": null
     },
@@ -2135,21 +2161,21 @@
         ]
       },
       "exigencia": {
-        "pergunta": "O quadro tem tampa, circuitos identificados, disjuntores adequados, DR e nenhum fio exposto ou emenda aparente?",
-        "texto": "Quadro fechado, identificado, sem partes energizadas expostas, com dispositivo DR"
+        "pergunta": "O quadro fica em local de fácil acesso, com tampa, identificação externa, placa de alerta de risco elétrico, todos os circuitos identificados e com disjuntor, DR e nenhuma parte energizada exposta?",
+        "texto": "Quadro de fácil acesso, identificado por fora e com sinalização de alerta (IT 20); componentes identificados por circuito; proteção contra sobrecorrente em todos os circuitos; partes vivas isoladas por barreiras ou invólucros; dispositivo DR"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 41 – inspeção visual em instalações elétricas de baixa tensão (item a confirmar)",
+      "referencia": "IT 41/2025 – itens 5.1.2, 5.1.3, 5.1.6 e 5.1.8 (Figura 1)",
       "prioridade": "curto",
       "vidaEmRisco": false,
-      "explicacao": "Fios expostos, disjuntores errados e emendas aquecem e podem iniciar um incêndio. O DR também protege as pessoas contra choque.",
+      "explicacao": "Fio exposto e circuito sem disjuntor são causa comum de incêndio. A placa e a identificação ajudam qualquer pessoa a desligar o circuito certo numa emergência. Em edificação existente, na renovação do AVCB, a IT cobra os itens 5.1.1, 5.1.2, 5.1.3, 5.1.7 e 5.1.8 (o DR do item 5.1.6 é exigido em obra nova, ampliação ou mudança de uso).",
       "status": "A VALIDAR",
       "verificadoEm": null
     },
     {
       "id": "ELE-002",
       "equipamento": "verificacao",
-      "titulo": "Ponto de recarga de veículo elétrico (SAVE)",
+      "titulo": "Carregador de veículo elétrico (SAVE): circuito e proteções",
       "condicao": {
         "categorias": [
           "residencial_uni",
@@ -2162,14 +2188,121 @@
         ]
       },
       "exigencia": {
-        "pergunta": "O carregador tem circuito exclusivo, DR, DPS, botão de desligamento de emergência e está em local ventilado e sinalizado?",
-        "texto": "SAVE com circuito dedicado, proteções DR e DPS, desligamento de emergência e sinalização"
+        "pergunta": "Cada carregador tem circuito exclusivo com disjuntor e DR de 30 mA próprio, o quadro tem DPS, não está ligado direto no padrão de entrada, tem defensa contra batida de carro e nenhum carro é carregado em tomada comum, adaptador ou extensão?",
+        "texto": "Circuito exclusivo por SAVE com disjuntor e DR 30 mA (tipo A, F ou B) não compartilhado; DPS no quadro; proibido ligar no disjuntor do padrão de entrada; defensas contra impacto; proibida recarga em tomada de uso geral, adaptador ou extensão; em área interna, só modos 3 e 4"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 41 – sistemas de alimentação de veículos elétricos (SAVE) (item a confirmar)",
+      "referencia": "IT 41/2025 (Portaria CCB-003/970/2026) – itens 5.3, 5.6.1 a 5.6.5",
       "prioridade": "curto",
       "vidaEmRisco": false,
-      "explicacao": "O carregador puxa muita energia por horas seguidas. Sem circuito próprio e proteções, os fios superaquecem.",
+      "explicacao": "O carregador puxa muita corrente por horas seguidas. Em tomada comum ou extensão, os fios superaquecem; o DR e o DPS desligam o circuito antes que um defeito vire incêndio. Em casa unifamiliar, a IT recomenda as mesmas medidas (item 5.12).",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ELE-003",
+      "equipamento": "verificacao",
+      "titulo": "Tomadas com fio terra",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "riscos": [
+          "painel_eletrico"
+        ],
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "As tomadas fixas são do padrão com pino terra (2P+T) e os circuitos têm condutor de proteção (fio terra)?",
+        "texto": "Todo circuito com condutor de proteção em toda a extensão; tomadas fixas com polo de aterramento (2P+T ou 3P+T)"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 41/2025 – itens 5.1.4 e 5.1.5 (Lei Federal 11.337/2006)",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "O fio terra desvia a corrente de um aparelho com defeito e evita choque e aquecimento. Em edificação existente, na renovação do AVCB, este item não é cobrado (IT 41, item 3.1.1), mas continua sendo boa prática.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ELE-004",
+      "equipamento": "verificacao",
+      "titulo": "SAVE: botões de desligamento de emergência",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "riscos": [
+          "carregador_ve"
+        ],
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "Existe chave de desligamento de emergência a até 5 m do carregador e outra a até 5 m da entrada principal ou da garagem, ambas entre 0,90 m e 1,80 m do piso?",
+        "texto": "Chave de emergência local a no máximo 5 m dos SAVE e chave de emergência de pavimento a no máximo 5 m da entrada principal, da garagem ou da escada; altura entre 0,90 m e 1,80 m; se houver alarme ou detecção, ligados ao desligamento automático dos SAVE"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 41/2025 (Portaria CCB-003/970/2026) – itens 5.4, 5.4.1, 5.4.2 e 5.5",
+      "prioridade": "imediato",
+      "vidaEmRisco": true,
+      "explicacao": "Num incêndio de carro elétrico, o bombeiro precisa cortar a energia antes de chegar perto. A chave na entrada permite isso sem entrar na garagem.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ELE-005",
+      "equipamento": "verificacao",
+      "titulo": "SAVE: sinalização e afastamento",
+      "condicao": {
+        "categorias": [
+          "residencial_uni",
+          "residencial_multi",
+          "comercial"
+        ],
+        "riscos": [
+          "carregador_ve"
+        ],
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "A vaga, o carregador, as chaves de emergência e o quadro dos SAVE têm placas fotoluminescentes (entre 1,20 m e 1,90 m), há instruções de uso e de emergência, e — se só existe uma saída — o carregador fica a pelo menos 5 m dela?",
+        "texto": "Placas fotoluminescentes: quadro dos SAVE (mín. 20×40 cm), estação de recarga com o modo (mín. 40×20 cm), chave de desligamento (mín. 40×20 cm), base entre 1,20 m e 1,90 m; instruções em português de 1,50 m a 1,80 m; com uma única rota de saída, afastamento mínimo de 5 m da vaga"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 41/2025 (Portaria CCB-003/970/2026) – itens 5.7 a 5.7.5.1, 5.8 e 5.8.1",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "As placas mostram onde fica cada carregador e como desligá-lo. O afastamento evita que um carro em chamas bloqueie a única saída.",
+      "status": "A VALIDAR",
+      "verificadoEm": null
+    },
+    {
+      "id": "ELE-006",
+      "equipamento": "verificacao",
+      "titulo": "SAVE: documento de responsabilidade técnica",
+      "condicao": {
+        "categorias": [
+          "residencial_multi",
+          "comercial"
+        ],
+        "riscos": [
+          "carregador_ve"
+        ],
+        "escopo": "verificacao"
+      },
+      "exigencia": {
+        "pergunta": "Há ART ou RRT do profissional que instalou o carregador, mencionando a conformidade do SAVE?",
+        "texto": "Documento de responsabilidade técnica de profissional habilitado pela instalação ou manutenção do SAVE, com a conformidade do SAVE escrita no campo de observações"
+      },
+      "tipo": "OBRIGATORIA",
+      "referencia": "IT 41/2025 (Portaria CCB-003/970/2026) – itens 5.9 a 5.9.4",
+      "prioridade": "curto",
+      "vidaEmRisco": false,
+      "explicacao": "O documento comprova que um profissional calculou a carga e as proteções. A IT pede esse documento em todo processo no Corpo de Bombeiros, independentemente da área.",
       "status": "A VALIDAR",
       "verificadoEm": null
     },
@@ -2221,7 +2354,7 @@
         "texto": "Banco de baterias ventilado, sinalizado e afastado de combustíveis"
       },
       "tipo": "RECOMENDADA",
-      "referencia": "Recomendação preventiva; IT 41 quando aplicável",
+      "referencia": "Recomendação preventiva (a IT 41/2025 não trata de baterias estacionárias; seguir o fabricante e a NBR 5410)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Bancos de baterias guardam muita energia. Em local abafado ou perto de materiais que queimam, uma falha pode virar um incêndio grande.",
