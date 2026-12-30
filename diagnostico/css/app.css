@@ -407,3 +407,24 @@ body.apresentacao .so-apres { display: inherit; }
 /* aviso de nova versão do app */
 .aviso-versao { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 9999; display: flex; gap: 12px; align-items: center; background: #2B2F33; color: #fff; padding: 10px 12px 10px 18px; border-radius: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.25); max-width: calc(100% - 24px); }
 .aviso-versao .btn { min-height: 44px; white-space: nowrap; }
+
+/* ---------- licenciamento */
+.lic-sit, .lic-proc { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; border-left: 6px solid var(--grafite-2); background: var(--fundo); }
+.lic-proc b { font-size: 1.25rem; }
+.lic-proc small { text-transform: uppercase; letter-spacing: .04em; font-size: .72rem; color: var(--grafite-2); }
+.c-verde { border-left-color: var(--st-verde); background: #E9F6EE; }
+.c-vermelho { border-left-color: var(--st-vermelho); background: #FCEBEA; }
+.c-amarelo { border-left-color: var(--st-amarelo); background: #FFF6DE; }
+.c-azul { border-left-color: var(--st-azul); background: #E8F1FC; }
+.c-cinza { border-left-color: #9AA0A6; background: var(--fundo); }
+.lic-motivos { margin: 10px 0 0; padding-left: 20px; font-size: .9rem; }
+.lic-motivos li { margin-bottom: 4px; }
+.lic-tag { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; font-weight: 600; border-left: 0; }
+.ficha { border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
+.ficha-l { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) 44px; gap: 8px; align-items: center; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--linha); }
+.ficha-l:last-child { border-bottom: 0; }
+.ficha-l .rot { font-size: .85rem; color: var(--grafite-2); }
+.ficha-l b { overflow-wrap: anywhere; }
+.ficha-l.falta { background: #FFF6DE; }
+.ficha-l.falta b { color: var(--st-vermelho); font-weight: 600; }
+@media (max-width: 560px) { .ficha-l { grid-template-columns: minmax(0, 1fr) 44px; } .ficha-l .rot { grid-column: 1 / -1; } }

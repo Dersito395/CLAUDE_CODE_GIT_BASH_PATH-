@@ -1,7 +1,7 @@
 {
-  "versao": "2026.12-rascunho-6",
+  "versao": "2026.12-rascunho-8",
   "atualizadoEm": "2026-12-17",
-  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 –, com as ITs 01, 17, 22, 28, 41 e 42 (edição 2025) e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
+  "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 –, com as ITs 01, 17, 22, 28 e 41 (edição 2025), a IT 42 (dez/2026) e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
   "fontes": [
     {
       "id": "DEC-69118",
@@ -152,10 +152,10 @@
     },
     {
       "id": "IT-42",
-      "sigla": "IT 42/2025",
-      "titulo": "Projeto Técnico Simplificado (PTS)",
+      "sigla": "IT 42/2026",
+      "titulo": "IT 42/2026 – Projeto Técnico Simplificado (PTS)",
       "status": "A VALIDAR",
-      "conferido": "Texto da IT 42/2025 (Portaria CCB 002/800/25) enviado pelo cliente: itens 4.1, 4.2, 5.2 a 5.4 e 7"
+      "conferido": "Texto da IT 42 atualizada pela Portaria CCB-021/812/2026 (D.O.E. 07/12/2026), PDF enviado pelo cliente: itens 4.1, 4.2, 5.2 a 5.4, 6.2 a 6.6, 7 e Anexo A. Comparada também com a página oficial “Instruções para Licenciamento” do CBPMESP e com o formulário de PTS do Via Fácil."
     }
   ],
   "ocupacoes": [
@@ -621,7 +621,7 @@
         },
         "nome": "Projeto Técnico (PT) → AVCB",
         "descricao": "A edificação não se enquadra no PTS (por área, pavimentos, altura, lotação ou porque o Decreto exige detecção). A regularização é por Projeto Técnico elaborado por profissional habilitado, com aprovação prévia e vistoria para emissão do AVCB.",
-        "referencia": "IT 42/2025 – item 4.1 (PTS: até 750 m² com no máximo 3 pavimentos, ou até 1.500 m² com no máximo 6 m de altura; Grupo F com lotação até 250 pessoas) e item 5.2.1 (5.2.1.3: exigência de detecção); IT 01/2025 – item 5.2.1",
+        "referencia": "IT 42/2026 – item 4.1 (PTS: até 750 m² com no máximo 3 pavimentos, ou até 1.500 m² com no máximo 6 m de altura; Grupo F com lotação até 250 pessoas) e item 5.2.1 (5.2.1.3: exigência de detecção); IT 01/2025 – item 5.2.1",
         "status": "A VALIDAR"
       },
       {
@@ -645,48 +645,29 @@
         },
         "nome": "Projeto Técnico Simplificado (PTS) → AVCB",
         "descricao": "Enquadra-se no PTS, mas não no CLCB (área acima de 750 m², mais de 3 pavimentos ou mais de 190 kg de GLP). Não há análise de projeto: o processo é de vistoria para emissão do AVCB, com as medidas das Tabelas 6 do Decreto.",
-        "referencia": "IT 42/2025 – itens 4.2 (requisitos do CLCB: até 750 m², até 3 pavimentos e sem as ocupações das letras a a t, como GLP acima de 190 kg), 5.3 (PTS com AVCB) e 7.2 (exigências acima de 750 m²)",
-        "status": "A VALIDAR"
-      },
-      {
-        "id": "pts_clcb",
-        "condicao": {},
-        "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
-        "descricao": "Edificação de menor porte: licença pelo Certificado de Licença do Corpo de Bombeiros (CLCB), emitido pelo portal Via Fácil Bombeiros após o envio dos documentos e o pagamento da taxa.",
-        "referencia": "IT 42/2025 – itens 4.2 e 5.4 (CLCB); IT 01/2025 – item 6.5.1; Decreto 69.118/2024 – Anexo A, Tabela 5",
+        "referencia": "IT 42/2026 – itens 4.2 (requisitos do CLCB: até 750 m², até 3 pavimentos e sem as ocupações das letras a a t, como GLP acima de 190 kg), 5.3 (PTS com AVCB) e 7.2 (exigências acima de 750 m²); IT 42/2026 – item 4.1 (limites do PTS: subsolo, GLP, líquidos e gases inflamáveis, área descoberta e produtos perigosos)",
         "status": "A VALIDAR",
         "alertas": [
           {
-            "condicao": {
-              "ocupacoes": [
-                "hotel"
-              ]
-            },
-            "texto": "Hotel, pousada ou similar só pode ter CLCB com até 40 leitos (IT 42/2025, item 4.2.3, letra b). Acima disso, o processo é PTS com AVCB."
+            "condicao": {},
+            "texto": "Atenção (IT 42/2026): o item 5.2.1.3 passou a incluir o alarme de incêndio entre os sistemas cuja exigência leva a Projeto Técnico, mas o item 7.2.1.2 continua prevendo alarme no PTS acima de 750 m². Confirme com o Corpo de Bombeiros (FAT-C) antes de solicitar por PTS."
           },
           {
             "condicao": {
-              "ocupacoes": [
-                "escola"
+              "categorias": [
+                "residencial_multi",
+                "comercial"
               ]
             },
-            "texto": "Creche, pré-escola (E-5) e escola para pessoas com deficiência (E-6) não podem ter CLCB (IT 42/2025, item 4.2.3, letra d)."
+            "texto": "Subsolo: se houver subsolo usado como local de reunião de público (Grupo F), ou subsolo com outro uso que não seja estacionamento acima de 50 m², a edificação sai do PTS e o processo é Projeto Técnico (IT 42/2026, item 4.1.3)."
           },
           {
             "condicao": {
-              "ocupacoes": [
-                "escritorio"
+              "categorias": [
+                "comercial"
               ]
             },
-            "texto": "Escritório com central de atendimento (call center) com mais de 250 funcionários não pode ter CLCB (IT 42/2025, item 4.2.3, letra c)."
-          },
-          {
-            "condicao": {
-              "grupos": [
-                "F"
-              ]
-            },
-            "texto": "Salão de festas, restaurante dançante, clube, boate, teatro, auditório e arena com arquibancada (F-3, F-5, F-6, F-11) não podem ter CLCB (IT 42/2025, item 4.2.3, letras e, f, g e i)."
+            "texto": "Produtos perigosos: se o local manipula ou armazena explosivos, fogos de artifício, peróxidos orgânicos ou substâncias oxidantes, tóxicas, radioativas ou corrosivas, o processo é Projeto Técnico. Exceção: comércio de agrotóxicos e produtos estáveis e não explosivos, com estoque limitado ao necessário para a atividade (IT 42/2026, itens 4.1.10 e 4.1.10.1)."
           },
           {
             "condicao": {
@@ -694,7 +675,7 @@
                 "inflamaveis"
               ]
             },
-            "texto": "Com mais de 1.000 L de líquidos inflamáveis ou combustíveis armazenados (fora de tanque enterrado), ou instalação de processo acima de 250 L, não cabe CLCB (IT 42/2025, item 4.2.3, letras q e r)."
+            "texto": "Líquidos inflamáveis ou combustíveis: acima de 20 m³ armazenados (em tanques aéreos ou fracionados) ou com instalação de processo acima de 250 L, o processo é Projeto Técnico (IT 42/2026, itens 4.1.6 e 4.1.7)."
           },
           {
             "condicao": {
@@ -702,7 +683,114 @@
                 "glp"
               ]
             },
-            "texto": "Revenda de GLP ou outros gases combustíveis armazenados (exceto um cilindro de acetileno em oficina) impedem o CLCB (IT 42/2025, item 4.2.3, letras n e p)."
+            "texto": "Gases inflamáveis: acima de 10 m³ em recipientes transportáveis ou estacionários, ou revenda de GLP acima de 12.480 kg (960 botijões de 13 kg), o processo é Projeto Técnico (IT 42/2026, itens 4.1.5 e 4.1.8)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "material_combustivel"
+              ]
+            },
+            "texto": "Armazenamento a céu aberto: com mais de 2.500 m² de área descoberta usada para guardar materiais sólidos combustíveis, o processo é Projeto Técnico (IT 42/2026, item 4.1.9)."
+          }
+        ]
+      },
+      {
+        "id": "pts_clcb",
+        "condicao": {},
+        "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
+        "descricao": "Edificação de menor porte: licença pelo Certificado de Licença do Corpo de Bombeiros (CLCB), emitido pelo portal Via Fácil Bombeiros após o envio dos documentos e o pagamento da taxa.",
+        "referencia": "IT 42/2026 – itens 4.2 e 5.4 (CLCB); IT 01/2025 – item 6.5.1; Decreto 69.118/2024 – Anexo A, Tabela 5; IT 42/2026 – item 4.1 (limites do PTS: subsolo, GLP, líquidos e gases inflamáveis, área descoberta e produtos perigosos)",
+        "status": "A VALIDAR",
+        "alertas": [
+          {
+            "condicao": {
+              "categorias": [
+                "residencial_multi",
+                "comercial"
+              ]
+            },
+            "texto": "Subsolo: se houver subsolo usado como local de reunião de público (Grupo F), ou subsolo com outro uso que não seja estacionamento acima de 50 m², a edificação sai do PTS e o processo é Projeto Técnico (IT 42/2026, item 4.1.3)."
+          },
+          {
+            "condicao": {
+              "categorias": [
+                "comercial"
+              ]
+            },
+            "texto": "Produtos perigosos: se o local manipula ou armazena explosivos, fogos de artifício, peróxidos orgânicos ou substâncias oxidantes, tóxicas, radioativas ou corrosivas, o processo é Projeto Técnico. Exceção: comércio de agrotóxicos e produtos estáveis e não explosivos, com estoque limitado ao necessário para a atividade (IT 42/2026, itens 4.1.10 e 4.1.10.1)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "inflamaveis"
+              ]
+            },
+            "texto": "Líquidos inflamáveis ou combustíveis: acima de 20 m³ armazenados (em tanques aéreos ou fracionados) ou com instalação de processo acima de 250 L, o processo é Projeto Técnico (IT 42/2026, itens 4.1.6 e 4.1.7)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "glp"
+              ]
+            },
+            "texto": "Gases inflamáveis: acima de 10 m³ em recipientes transportáveis ou estacionários, ou revenda de GLP acima de 12.480 kg (960 botijões de 13 kg), o processo é Projeto Técnico (IT 42/2026, itens 4.1.5 e 4.1.8)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "material_combustivel"
+              ]
+            },
+            "texto": "Armazenamento a céu aberto: com mais de 2.500 m² de área descoberta usada para guardar materiais sólidos combustíveis, o processo é Projeto Técnico (IT 42/2026, item 4.1.9)."
+          },
+          {
+            "condicao": {
+              "ocupacoes": [
+                "hotel"
+              ]
+            },
+            "texto": "Hotel, pousada ou similar só pode ter CLCB com até 40 leitos (IT 42/2026, item 4.2.3, letra b). Acima disso, o processo é PTS com AVCB."
+          },
+          {
+            "condicao": {
+              "ocupacoes": [
+                "escola"
+              ]
+            },
+            "texto": "Creche, pré-escola (E-5) e escola para pessoas com deficiência (E-6) não podem ter CLCB (IT 42/2026, item 4.2.3, letra d)."
+          },
+          {
+            "condicao": {
+              "ocupacoes": [
+                "escritorio"
+              ]
+            },
+            "texto": "Escritório com central de atendimento (call center) com mais de 250 funcionários não pode ter CLCB (IT 42/2026, item 4.2.3, letra c)."
+          },
+          {
+            "condicao": {
+              "grupos": [
+                "F"
+              ]
+            },
+            "texto": "Salão de festas, restaurante dançante, clube, boate, teatro, auditório e arena com arquibancada (F-3, F-5, F-6, F-11) não podem ter CLCB (IT 42/2026, item 4.2.3, letras e, f, g e i)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "inflamaveis"
+              ]
+            },
+            "texto": "Com mais de 1.000 L de líquidos inflamáveis ou combustíveis armazenados (fora de tanque enterrado), ou instalação de processo acima de 250 L, não cabe CLCB (IT 42/2026, item 4.2.3, letras q e r)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "glp"
+              ]
+            },
+            "texto": "Revenda de GLP ou outros gases combustíveis armazenados (exceto um cilindro de acetileno em oficina) impedem o CLCB (IT 42/2026, item 4.2.3, letras n e p)."
           }
         ]
       }
@@ -830,7 +918,7 @@
       "prioridade": "curto",
       "titulo": "Altura de instalação fora do padrão",
       "explicacao": "O equipamento está instalado em altura diferente da indicada. Precisa ser reposicionado.",
-      "referencia": "IT 21/2026 – item 4.2.1.1 (suporte a no máximo 1,60 m; fundo a no mínimo 0,10 m); IT 20/2026 – itens 5.1.4.1 e 5.1.5.1 (base das placas a 1,80 m); IT 42/2025 – item 7.1.1.7",
+      "referencia": "IT 21/2026 – item 4.2.1.1 (suporte a no máximo 1,60 m; fundo a no mínimo 0,10 m); IT 20/2026 – itens 5.1.4.1 e 5.1.5.1 (base das placas a 1,80 m); IT 42/2026 – item 7.1.1.7",
       "status": "A VALIDAR"
     },
     "alturas": {
@@ -958,7 +1046,7 @@
         "excecaoAreaPavimentoMenorQue": 50
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 21/2026 – itens 4.2.1.5, 4.2.1.6 e 4.2.1.7; IT 42/2025 – itens 7.1.1.5 e 7.1.1.6 (PTS)",
+      "referencia": "IT 21/2026 – itens 4.2.1.5, 4.2.1.6 e 4.2.1.7; IT 42/2026 – itens 7.1.1.5 e 7.1.1.6 (PTS)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Cada andar precisa ter extintores suficientes para que qualquer pessoa alcance um rapidamente no início do fogo.",
@@ -1004,7 +1092,7 @@
         "observacaoAreaPorUnidade": "A IT 21/2026 não define área máxima por extintor; o app usa areaPorUnidade apenas para estimar a quantidade"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 21/2026 – item 4.1.1 (capacidade mínima), item 4.1.4 e Tabela 1 (distância máxima de caminhamento); 4.1.3 permite exigir capacidade maior; IT 42/2025 – item 7.1.1.4 (PTS: até 25 m)",
+      "referencia": "IT 21/2026 – item 4.1.1 (capacidade mínima), item 4.1.4 e Tabela 1 (distância máxima de caminhamento); 4.1.3 permite exigir capacidade maior; IT 42/2026 – item 7.1.1.4 (PTS: até 25 m)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Papel, madeira, tecido e móveis queimam como fogo classe A. A norma limita a distância até o extintor mais próximo: quanto maior a carga de incêndio, menor a distância.",
@@ -1201,7 +1289,7 @@
         "texto": "Pelo menos 1 extintor a no máximo 5 m da entrada principal / do acesso à escada / da entrada de cada pavimento"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 21/2026 – item 4.2.1.12.2; IT 42/2025 – item 7.1.1.3 (PTS)",
+      "referencia": "IT 21/2026 – item 4.2.1.12.2; IT 42/2026 – item 7.1.1.3 (PTS)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Quem chega para combater o fogo ou quem está saindo encontra o extintor logo na entrada, sem precisar entrar no ambiente em chamas.",
@@ -1881,7 +1969,7 @@
         "texto": "Placa de lotação máxima no acesso principal dos recintos de reunião de público, conforme a IT 20"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 42/2025 – item 7.1.2.4 (placa de lotação máxima nos recintos de reunião de público); IT 20/2026",
+      "referencia": "IT 42/2026 – item 7.1.2.4 (placa de lotação máxima nos recintos de reunião de público); IT 20/2026",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "A placa mostra quantas pessoas o local comporta com segurança e ajuda a evitar superlotação.",
@@ -1929,7 +2017,7 @@
         "texto": "Sistema de hidrantes e mangotinhos dimensionado conforme a IT 22 (tipo definido pela Tabela 3 da IT 22, em função da área e da ocupação), com abrigos exclusivos e dispositivo de recalque"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6 (acima de 750 m² ou 12 m); IT 22/2025 – itens 4.2.3.1 (tipo de sistema pela Tabela 3), 4.3.1 (dispositivo de recalque), 4.4.2 (acondicionamento das mangueiras) e 4.4.4 (abrigo exclusivo); IT 42/2025 – item 7.2.1.3 (PTS de 750 a 1.500 m²)",
+      "referencia": "Decreto 69.118/2024 – Anexo A, Tabelas 6 (acima de 750 m² ou 12 m); IT 22/2025 – itens 4.2.3.1 (tipo de sistema pela Tabela 3), 4.3.1 (dispositivo de recalque), 4.4.2 (acondicionamento das mangueiras) e 4.4.4 (abrigo exclusivo); IT 42/2026 – item 7.2.1.3 (PTS de 750 a 1.500 m²)",
       "prioridade": "curto",
       "vidaEmRisco": false,
       "explicacao": "Em prédios maiores, o extintor sozinho não basta. Os hidrantes permitem combater o fogo com água até os bombeiros chegarem.",
@@ -2033,7 +2121,7 @@
         "texto": "Portas que dividem corredores de rota de fuga abrem no sentido da saída; abertura por dentro sem chave; barra antipânico nos Grupos F e D com mais de 100 pessoas no pavimento"
       },
       "tipo": "OBRIGATORIA",
-      "referencia": "IT 11/2026 – itens 4.5.4.2, 4.5.4.6, 4.5.4.8 e 4.5.4.10; IT 42/2025 – itens 7.1.3.5 (salas acima de 100 pessoas) e 7.1.3.6 (barra antipânico no Grupo F acima de 100 pessoas)",
+      "referencia": "IT 11/2026 – itens 4.5.4.2, 4.5.4.6, 4.5.4.8 e 4.5.4.10; IT 42/2026 – itens 7.1.3.5 (salas acima de 100 pessoas) e 7.1.3.6 (barra antipânico no Grupo F acima de 100 pessoas)",
       "prioridade": "imediato",
       "vidaEmRisco": true,
       "explicacao": "Com muita gente empurrando, uma porta que abre para dentro trava. A porta precisa abrir para fora e sem chave.",
@@ -2924,7 +3012,7 @@
     ]
   },
   "lotacao": {
-    "referencia": "IT 42/2025 – Anexo A (dados para o dimensionamento das saídas; fonte: IT 11 – Saídas de emergência), notas A, C, E, G e M",
+    "referencia": "IT 42/2026 – Anexo A (dados para o dimensionamento das saídas; fonte: IT 11 – Saídas de emergência), notas A, C, E, G e M",
     "nota": "Os parâmetros são os mínimos aceitáveis para o cálculo da população (nota A). Se houver leiaute de assentos ou leitos em planta, ele pode ser usado (nota N).",
     "status": "A VALIDAR",
     "comodosSemPopulacao": [

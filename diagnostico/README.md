@@ -41,4 +41,17 @@ Na etapa Estrutura, o botão "Calcular pela massa dos materiais" aplica a fórmu
 
 ## Cálculo da lotação
 
-Na etapa Estrutura, o app mostra a lotação mínima pela IT 42/2025, Anexo A (tabela da IT 11), conforme a ocupação: pela área construída ou, se os cômodos já tiverem área, cômodo a cômodo (cozinha de restaurante e hotel a 1 pessoa por 7 m², nota G; banheiros, circulações, garagem e área externa ficam fora). Em residências, 2 pessoas por dormitório. O botão "Usar" aplica o valor, e o app avisa quando a lotação informada fica abaixo do mínimo. Os fatores ficam em `data/regras.json`, chave `lotacao`.
+Na etapa Estrutura, o app mostra a lotação mínima pela IT 42/2026, Anexo A (tabela da IT 11), conforme a ocupação: pela área construída ou, se os cômodos já tiverem área, cômodo a cômodo (cozinha de restaurante e hotel a 1 pessoa por 7 m², nota G; banheiros, circulações, garagem e área externa ficam fora). Em residências, 2 pessoas por dormitório. O botão "Usar" aplica o valor, e o app avisa quando a lotação informada fica abaixo do mínimo. Os fatores ficam em `data/regras.json`, chave `lotacao`.
+
+## Licenciamento no Corpo de Bombeiros (aba à parte)
+
+Em cada diagnóstico (botão de escudo no topo, cartão no Relatório ou botão "Licença" no início) há a aba **Licenciamento**:
+
+1. **Situação da licença atual:** não possui / possui (AVCB ou CLCB, número, emissão e validade). Sem validade informada, o app estima pela emissão + prazo do Anexo K da IT 01. Mostra vigente, vence em até 90 dias ou vencida.
+2. **Enquadramento:** CLCB por PTS, AVCB por PTS, AVCB por Projeto Técnico, nível de risco I (dispensa, IT 42 itens 6.2 a 6.4) ou residência unifamiliar. Usa a classificação do diagnóstico e as perguntas do Via Fácil (área a descontar, subsolo, líquidos acima de 1.000 L, GLP acima de 190 kg, revenda de GLP).
+3. **Cadastro:** edificação, proprietário, responsável pelo uso e responsável técnico (o RT pode ser salvo como padrão no aparelho).
+4. **Documentos** exigidos pela IT 42 (itens 5.3.3, 5.4.4 e 7.2.1.4) e pela IT 41 (SAVE), com lista de conferência.
+5. **Ficha para o Via Fácil:** os dados na mesma ordem do formulário de PTS (https://viafacil2.policiamilitar.sp.gov.br/sgsci/SolicitacaoPTS/FiltroCLCB.aspx), com botão de copiar em cada campo, ficha em PDF e envio pelo WhatsApp.
+6. **Acompanhamento:** em preparação, solicitação feita (data, protocolo e prazo de 30 dias para vistoria) e licença emitida.
+
+O app **não envia** nada ao Via Fácil: o sistema exige login e não aceita preenchimento por outros sistemas. O técnico transcreve a ficha.

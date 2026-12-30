@@ -369,7 +369,7 @@ export async function gerarRelatorioPDF(S) {
       ['Ocupação', t(`Grupo ${cls.ocupacao?.grupo || ''} • ${nomeOcupacao(cls)}`)],
       ['Área construída', `${num(cls.area)} m²`],
       ['Pavimentos / altura considerada', t(`${D.edificacao.pavimentos || 1} pavimento(s) • ${cls.alturaConsiderada ? num(cls.alturaConsiderada, 1) + ' m' : 'térrea'} (Tipo ${cls.alturaClasse.tipo} – ${cls.alturaClasse.nome})`)],
-      ['Lotação estimada', t(`${D.edificacao.lotacao ? `${D.edificacao.lotacao} pessoas` : '—'}${lotIT?.total ? ` • mínimo pela IT 42/2025, Anexo A: ${lotIT.total} pessoas (${lotIT.texto})` : ''}`)],
+      ['Lotação estimada', t(`${D.edificacao.lotacao ? `${D.edificacao.lotacao} pessoas` : '—'}${lotIT?.total ? ` • mínimo pela IT 42/2026, Anexo A: ${lotIT.total} pessoas (${lotIT.texto})` : ''}`)],
       ['Carga de incêndio', t(`${num(cls.cargaEspecifica)} MJ/m²${cls.cargaInformada ? ' (informada pelo técnico)' : ' (valor de tabela)'} • total ${num(cls.cargaTotalMJ / 1000, 1)} GJ • ${cls.risco?.nome || 'risco não definido'}`)],
       ['Pontos a confirmar na classe de risco', t(cls.alertas.map((a) => '- ' + a).join('\n'))],
       ['Processo aplicável', t(`${cls.processo?.nome || '—'}${cls.vigencia ? ` • validade da licença: ${cls.vigencia.texto}` : ''}`)],
@@ -663,4 +663,17 @@ export async function gerarPropostaPDF(S) {
   doc.textWithLink('Falar no WhatsApp', M, y + 2, { url: `https://wa.me/${EMPRESA.whatsapp}` });
   await rodapes(doc, S, 'Proposta comercial', false);
   return doc;
+}
+
+// Utilidades de PDF usadas por outros módulos (ficha de licenciamento).
+export const pdfUtil = { novoDoc, rodapes, tituloSecao, paragrafo, COR, t, W, H, M };
+export async function compartilharArquivoPDF(doc, nome, texto, telefone = '') {
+  const blob = doc.output('blob');
+  const arquivo = new File([blob], nome, { type: 'application/pdf' });
+  if (navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+    try { await navigator.share({ files: [arquivo], title: nome, text: texto }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  doc.save(nome);
+  toast('PDF baixado. Anexe o arquivo na conversa do WhatsApp.');
+  window.open(`https://wa.me/${telefoneZap(telefone)}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
 }

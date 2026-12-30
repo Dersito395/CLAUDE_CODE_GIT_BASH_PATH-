@@ -11,6 +11,7 @@ import { telaPainel, modalPorque } from './painel.js';
 import { telaRelatorio, acaoRelatorio } from './relatorio.js';
 import { telaAdmin, acaoAdmin } from './admin.js';
 import { abrirCalculadora } from './calccarga.js';
+import { telaLicenciamento, acaoLicenciamento, atualizarParciaisLic, aoDefinirLic, analisarLicenca } from './licenciamento.js';
 import * as nuvem from './sync.js';
 import { MUNICIPIOS_SP } from './municipios.js';
 
@@ -139,9 +140,16 @@ export async function render() {
       if (!d) { toast('Diagnóstico não encontrado', true); return ir(''); }
       S.D = d; S.comodoSel = null; S.mapaSel = null; S.mapaModo = false;
     }
+    if (r2 === 'lic') {
+      S.av = avaliar(S.D, S.base);
+      montar(await telaLicenciamento(S), { titulo: S.D.cliente.nome || 'Licenciamento', sub: 'Licenciamento no Corpo de Bombeiros', lic: true });
+      if (S.pendente) agendarSalvar();
+      if (mesmaTela) window.scrollTo(0, y); else window.scrollTo(0, 0);
+      return;
+    }
     const n = Math.min(7, Math.max(1, Number(r2) || S.D.etapa || 1));
     S.av = avaliar(S.D, S.base);
-    const html = await [null, tela1, tela2, tela3, tela4, tela5, () => telaPainel(S), () => telaRelatorio(S)][n]();
+    const html = await [null, tela1, tela2, tela3, tela4, tela5, () => telaPainel(S), async () => (await telaRelatorio(S)) + cartaoLicenca(S.D)][n]();
     montar(html, { titulo: S.D.cliente.nome || 'Novo diagnóstico', sub: `${dataBR(S.D.visita.data)} • ${S.D.cliente.municipio || 'Município não informado'}`, etapa: n });
     if (mesmaTela) window.scrollTo(0, y); else window.scrollTo(0, 0);
     posRender(n);
@@ -152,13 +160,14 @@ export async function render() {
   if (mesmaTela) window.scrollTo(0, y);
 }
 
-function montar(conteudo, { titulo, sub, etapa = 0 }) {
+function montar(conteudo, { titulo, sub, etapa = 0, lic = false }) {
   document.body.classList.toggle('apresentacao', S.apresentacao && etapa === 6);
   const topo = `<header class="topo">
     <button class="btn-ic" data-a="nav" data-h="" aria-label="Início">${icon('historico')}</button>
     <img class="marca" src="img/logo-escuro.png" alt="Fire Command">
     <div class="titulo"><b>${esc(titulo)}</b><span>${esc(sub || '')}</span></div>
-    ${etapa ? `<span id="indicador" class="salvo tec"></span>` : ''}
+    ${etapa || lic ? `<span id="indicador" class="salvo tec"></span>` : ''}
+    ${etapa && S.D?.edificacao?.categoria && S.D.edificacao.categoria !== 'residencial_uni' ? `<button class="btn-ic tec" data-a="nav" data-h="d/${S.D.id}/lic" aria-label="Licenciamento no Corpo de Bombeiros" title="Licenciamento (AVCB/CLCB)">${icon('escudo')}</button>` : ''}
     ${etapa === 6 ? `<button class="btn-ic" data-a="apresentacao" aria-label="Modo apresentação" title="Modo apresentação">${icon(S.apresentacao ? 'editar' : 'apresentar')}</button>` : ''}
   </header>`;
   let etapas = '';
@@ -295,11 +304,13 @@ async function telaInicio() {
     return `<div class="cartao cliente-card">
       <div><h3 style="margin:0">${esc(d.cliente?.nome || 'Sem nome')}</h3>
         <div class="peq mudo">${esc(d.cliente?.endereco || '')}${d.cliente?.municipio ? ' – ' + esc(d.cliente.municipio) : ''}</div>
+        ${(() => { const A = d.licenca ? resumoLicenca(d) : null; return A && A.sit.cod !== 'nao_informada' ? `<div class="peq"><span class="lic-tag c-${A.sit.cor}">${esc(d.licenca.tipoAtual || A.PROC.licenca || 'Licença')}: ${esc(A.sit.texto.split(' – ')[0])}</span></div>` : ''; })()}
         <div class="peq mudo">${g.length} diagnóstico(s) • último em ${dataBR(d.visita?.data)} ${d.pendenteSync && nuvem.nuvemConfigurada() ? '• <b style="color:var(--laranja)">não sincronizado</b>' : ''}</div></div>
       <div class="nota-badge n-${nv || 'sem'}">${d.resumo?.nota ?? '–'}<small>${esc(nv || 'em andamento')}</small></div>
       <div class="linha" style="grid-column:1/-1">
         <button class="btn peq prim" data-a="abrir" data-id="${d.id}">${icon('editar')} Abrir</button>
         <button class="btn peq" data-a="reavaliar" data-id="${d.id}">${icon('sync')} Reavaliar</button>
+        ${resumoLicenca(d) ? `<button class="btn peq" data-a="nav" data-h="d/${d.id}/lic">${icon('escudo')} Licença</button>` : ''}
         ${g.length > 1 ? `<button class="btn peq" data-a="nav" data-h="comparar/${ord[ord.length - 2].id}/${ord[ord.length - 1].id}">${icon('comparar')} Antes × depois</button>` : ''}
       </div>
       ${g.length > 1 ? `<div class="hist">${g.map((x) => `<div class="linha"><span class="peq"><b>${dataBR(x.visita?.data)}</b> • nota ${x.resumo?.nota ?? '–'} ${esc(x.resumo?.nivel || '')}${x.anteriorId ? ' • reavaliação' : ''}</span><span class="espaco"></span>
@@ -320,6 +331,19 @@ async function telaInicio() {
     <label class="busca">${icon('lista')}<input data-a-input="busca-inicio" placeholder="Buscar cliente, endereço ou município" value="${esc(S.buscaInicio || '')}"></label>
     ${cards || `<div class="vazio">${icon('predio')}<p>Nenhum diagnóstico ainda.<br>Toque em <b>Novo diagnóstico</b> para começar.</p></div>`}
     <p class="peq mudo" style="margin-top:20px">Técnico: <b>${esc(S.perfil?.nome || S.tecnicoLocal?.nome || '')}</b> ${S.perfil ? '(conta na nuvem)' : '(modo local)'} • <button class="btn peq" data-a="sair">${icon('sair')} Sair</button></p>`;
+}
+
+// cartão-resumo do licenciamento (relatório e início)
+function resumoLicenca(D) {
+  if (!S.base || !D?.edificacao?.categoria || D.edificacao.categoria === 'residencial_uni') return null;
+  try { return analisarLicenca(D, S.base); } catch { return null; }
+}
+function cartaoLicenca(D) {
+  const A = resumoLicenca(D);
+  if (!A) return '';
+  return `<div class="cartao tec"><h3>${icon('escudo')} Licenciamento no Corpo de Bombeiros</h3>
+    <div class="lic-sit c-${A.sit.cor}"><b>${esc(A.PROC.titulo)} • ${esc(A.sit.texto)}</b><span>${esc(A.acao)}</span></div>
+    <div class="linha" style="margin-top:12px"><button class="btn prim" data-a="nav" data-h="d/${D.id}/lic">${icon('avancar')} Abrir licenciamento</button></div></div>`;
 }
 
 // ---------------------------------------------------------------- tela 1: cliente
@@ -399,11 +423,11 @@ function htmlClassif() {
 function htmlSugestaoLotacao() {
   const l = estimarLotacao(S.D, S.base);
   if (!l) return '';
-  if (!l.total) return `<small class="peq mudo">IT 42/2025, Anexo A: ${esc(l.texto)}. ${esc(l.aviso || '')}</small>`;
+  if (!l.total) return `<small class="peq mudo">IT 42/2026, Anexo A: ${esc(l.texto)}. ${esc(l.aviso || '')}</small>`;
   const atual = Number(S.D.edificacao.lotacao) || 0;
   const base = l.base === 'comodos' ? 'pela área dos cômodos' : l.base === 'dormitorios' ? 'pelos quartos cadastrados' : 'pela área construída';
   return `<div class="sug-lot ${atual && atual < l.total ? 'baixo' : ''}">
-    <small class="peq">Mínimo pela IT 42/2025 (Anexo A): <b>${num(l.total)} pessoas</b>, ${base} (${esc(l.texto)}${l.base === 'comodos' ? '; ' + l.linhas.map((x) => `${esc(x.nome)} ${num(x.area)} m² ÷ ${num(x.m2PorPessoa, x.m2PorPessoa % 1 ? 1 : 0)} = ${num(x.pessoas)}`).join(' + ') : ''}${l.base === 'comodos' && l.linhas.some((x) => x.m2PorPessoa !== l.regra.m2PorPessoa) ? '; ' + esc(S.base.lotacao.comodosApoio.texto) : ''}).${l.aviso ? ' ' + esc(l.aviso) : ''}${atual && atual < l.total ? ' <b>A lotação informada está abaixo do mínimo.</b>' : ''}</small>
+    <small class="peq">Mínimo pela IT 42/2026 (Anexo A): <b>${num(l.total)} pessoas</b>, ${base} (${esc(l.texto)}${l.base === 'comodos' ? '; ' + l.linhas.map((x) => `${esc(x.nome)} ${num(x.area)} m² ÷ ${num(x.m2PorPessoa, x.m2PorPessoa % 1 ? 1 : 0)} = ${num(x.pessoas)}`).join(' + ') : ''}${l.base === 'comodos' && l.linhas.some((x) => x.m2PorPessoa !== l.regra.m2PorPessoa) ? '; ' + esc(S.base.lotacao.comodosApoio.texto) : ''}).${l.aviso ? ' ' + esc(l.aviso) : ''}${atual && atual < l.total ? ' <b>A lotação informada está abaixo do mínimo.</b>' : ''}</small>
     ${atual !== l.total ? `<button class="btn peq" data-a="usar-lotacao" data-n="${l.total}">${icon('check')} Usar ${num(l.total)}</button>` : ''}</div>`;
 }
 
@@ -655,6 +679,7 @@ async function acao(a, el) {
     case 'desbloquear': case 'trocar-tecnico': case 'login': case 'local': return acaoEntrar(a);
     case 'set': {
       setPath(D, el.dataset.b, JSON.parse(el.dataset.v));
+      if (el.dataset.b.startsWith('licenca.')) aoDefinirLic(D, el.dataset.b);
       break;
     }
     case 'cont': {
@@ -762,10 +787,14 @@ async function acao(a, el) {
     case 'apresentacao': S.apresentacao = !S.apresentacao; toast(S.apresentacao ? 'Modo apresentação: só o painel visual' : 'Modo técnico'); return render();
     case 'filtro': S.filtro = el.dataset.f; return render();
     case 'porque': return modalPorque(S, el.dataset.k);
-    default:
+    default: {
+      const rl = await acaoLicenciamento(a, el, S);
+      if (rl === 'render') break;
+      if (rl) return;
       if (await acaoRelatorio(a, el, S)) return;
       if (await acaoAdmin(a, el, S)) return;
       return;
+    }
   }
   agendarSalvar();
   // destaca mudança de status do item tocado
@@ -779,6 +808,7 @@ async function acao(a, el) {
 function atualizarParciais(caminho = '') {
   if (!S.D) return;
   S.av = avaliar(S.D, S.base);
+  if (caminho.startsWith('licenca.')) return atualizarParciaisLic(S);
   const p = $('[data-parcial="classif"]');
   if (p) p.innerHTML = htmlClassif();
   for (const el of $$('[data-dica-placa]')) {
@@ -841,6 +871,7 @@ document.addEventListener('input', (ev) => {
     el.closest('.consent')?.classList.toggle('ok', v);
   }
   agendarSalvar();
+  if (el.dataset.relayout !== undefined) return render();
   atualizarParciais(el.dataset.b);
 });
 
