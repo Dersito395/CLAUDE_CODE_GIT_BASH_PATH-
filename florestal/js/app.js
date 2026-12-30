@@ -1,0 +1,326 @@
+import { db, uid, comprimirImagem } from './db.js';
+import { $, esc, num, metros, dataBR, ic, toast, folha, fecharFolha, confirmar } from './ui.js';
+import * as C from './catalogo.js';
+import * as G from './geo.js';
+import * as M from './mapa.js';
+import { gps, ligarGPS, posAtual, iniciarTrilha, pararTrilha } from './gps.js';
+import { importarArquivo } from './importar.js';
+import { baixarMapa } from './satelite.js';
+import * as X from './exportar.js';
+import { exemplo } from './exemplo.js';
+
+const S = { v: null, itens: [], tecnico: '', regras: null, mf: null, q: {}, pronto: null, novaVersao: null };
+const app = $('#app'), hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const ir = (h) => { if (location.hash === h) render(); else location.hash = h; };
+// Uma gravação que termina depois da troca de tela não pode redesenhar a tela antiga.
+const naTela = (t, id) => { const h = location.hash.split('/'); return h[3] === t && (!id || h[4] === id); };
+const rota = (r) => `#/v/${S.v.id}/${r}`;
+
+// ---------- gravação: nunca falha em silêncio ----------
+function alarme(msg) { const a = $('#alarme'); a.hidden = !msg; a.textContent = msg || ''; }
+async function gravar(fn) {
+  try { await fn(); alarme(''); const s = $('.salvo'); if (s) s.textContent = 'Salvo'; return true; } catch (e) { alarme(`NÃO FOI SALVO: ${e.message}`); return false; }
+}
+const carimbar = (o) => { o.versao = (o.versao || 0) + 1; o.atualizadoEm = new Date().toISOString(); o.autor = S.tecnico; return o; };
+const salvarV = () => gravar(() => db.salvarVistoria(carimbar(S.v)));
+const salvarI = (i) => gravar(() => db.salvarItem(carimbar(i)));
+
+// ---------- cálculos da tela ----------
+function porte(v = S.v) {
+  const ha = v.imovel.perimetro ? G.areaHa(v.imovel.perimetro) : Number(v.imovel.areaDeclarada) || 0, mod = S.mf[v.imovel.municipio];
+  if (!ha || !mod) return null; const mf = ha / mod;
+  return { ha, mod, mf, id: mf <= 4 ? 'pequena' : mf <= 15 ? 'media' : 'grande', nome: mf <= 4 ? 'Pequena' : mf <= 15 ? 'Média' : 'Grande' };
+}
+const cobre = () => (S.v.imovel.perimetro ? G.cobertura(S.v.imovel.perimetro, S.itens.filter((i) => i.tipo === 'trecho').map((i) => i.geom.coordinates)) : null);
+function pendencias() {
+  const p = [], c = cobre();
+  if (!c) p.push({ t: 'Falta o perímetro da fazenda', d: 'Importe o arquivo ou desenhe no mapa.', h: rota('mapa') });
+  else for (const f of c.faltas) p.push({ t: `Divisa sem vistoria: ${metros(f.metros)}`, d: 'Percorra e registre o trecho.', h: rota('mapa') });
+  for (const k of C.ESPERADOS) if (!S.itens.some((i) => i.tipo === k) && !S.v.naoExiste[k] && !(k === 'trecho' && c)) p.push({ t: `Nada registrado em ${C.TIPOS[k].plural}`, d: C.TIPOS[k].ajuda, h: rota('mapa'), nao: C.PODE_NAO_EXISTIR.includes(k) ? k : null });
+  for (const i of S.itens) { const f = C.faltam(i.tipo, i.dados); if (f.length) p.push({ t: C.tituloItem(i), d: `${f.length} ${f.length > 1 ? 'respostas faltando' : 'resposta faltando'}: ${f.slice(0, 2).map((x) => x.texto.toLowerCase().replace(/[?:]$/, '')).join('; ')}${f.length > 2 ? '…' : ''}`, h: `#/v/${S.v.id}/item/${i.id}` }); }
+  const n = normas().filter((r) => !S.v.normas[r.id]).length; if (n) p.push({ t: `Perguntas da norma: ${n} sem resposta`, d: 'Converse com o responsável pela fazenda.', h: rota('normas') });
+  return p;
+}
+function normas() {
+  const p = porte(); if (!p) return [];
+  return S.regras.regras.filter((r) => r.ativa && r.condicao.portes.includes(p.id) && (!r.condicao.culturas || r.condicao.culturas.some((c) => (S.v.imovel.culturas || []).includes(c))));
+}
+
+// ---------- molduras ----------
+const topo = (t, s, volta, extra = '') => `<header class="topo"><button class="bi" data-a="ir" data-h="${volta}" aria-label="Voltar">${ic('voltar')}</button><div class="tit"><b>${esc(t)}</b><span>${s}</span></div>${extra}</header>${S.v?.demo ? '<p class="demo">DEMONSTRAÇÃO · dados fictícios</p>' : ''}`;
+function abas(at) {
+  const n = pendencias().length;
+  return `<nav class="abas">${[['mapa', 'mapa', 'Mapa'], ['lista', 'lista', 'Registros'], ['pendencias', 'alerta', 'Pendências'], ['mais', 'mais', 'Mais']].map(([r, i, t]) => `<a href="${rota(r)}" class="${at === r ? 'on' : ''}" ${at === r ? 'aria-current="page"' : ''}>${ic(i)}<span>${t}</span>${r === 'pendencias' && n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>`;
+}
+const linhaTopo = () => `<i class="salvo">Salvo</i> · ${navigator.onLine ? 'com internet' : 'sem internet'}`;
+
+// ---------- início ----------
+async function telaInicio() {
+  S.v = null; const vs = (await db.vistorias()).sort((a, b) => b.atualizadoEm.localeCompare(a.atualizadoEm)), bk = (await db.config('backups')) || {};
+  app.innerHTML = `<section class="inicio"><div class="capa"><img src="img/logo-escuro.png" alt="Fire Command" /><h1>Fire Command <span>Florestal</span></h1><p>Vistoria de risco de incêndio em fazendas</p></div>
+  <div class="corpo"><p class="estado ${S.pronto ? 'ok' : ''}" id="offline">${S.pronto ? 'Pronto para usar sem internet' : S.pronto === false ? 'Ainda não está pronto para uso sem internet. Abra com conexão e aguarde.' : 'Preparando o uso sem internet…'}</p>
+  ${S.novaVersao ? '<button class="btn largo" data-a="atualizar-app">Atualizar para a nova versão</button>' : ''}
+  <label class="campo">Técnico responsável<input id="tecnico" value="${esc(S.tecnico)}" autocomplete="name" placeholder="Seu nome" /></label>
+  <button class="btn prim largo" data-a="nova">${ic('adicionar')} Nova vistoria</button>
+  <h2>Vistorias neste aparelho</h2>${vs.length ? vs.map((v) => `<button class="cartao" data-a="ir" data-h="#/v/${v.id}/${v.imovel.perimetro ? 'mapa' : 'cadastro'}"><b>${esc(v.imovel.nome || 'Fazenda sem nome')}${v.demo ? ' <small class="tag">demonstração</small>' : ''}</b><span>${esc(v.imovel.municipio || 'Município não informado')} · ${dataBR(v.data)}</span><span class="${bk[v.id] >= v.atualizadoEm ? 'mudo' : 'atencao'}">${v.demo ? '' : bk[v.id] ? `Último backup: ${new Date(bk[v.id]).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}` : 'Sem backup fora do aparelho'}</span></button>`).join('') : '<p class="mudo">Nenhuma ainda. Comece uma vistoria ou veja o exemplo.</p>'}
+  <div class="linha"><button class="btn" data-a="restaurar">Abrir backup</button><button class="btn" data-a="exemplo">Ver exemplo</button></div>
+  <p class="aviso">Ferramenta preventiva. Não é alarme nem orienta combate. Em caso de fogo, ligue <b>193</b>.</p></div></section>`;
+}
+
+// ---------- cadastro ----------
+function telaCadastro() {
+  const v = S.v, c = v.cliente, i = v.imovel, p = porte();
+  app.innerHTML = `${topo(i.nome || 'Nova vistoria', linhaTopo(), i.perimetro ? rota('mapa') : '#/')}<section class="corpo">
+  <h2>Cliente</h2><label class="campo">Nome<input data-v="cliente.nome" value="${esc(c.nome)}" /></label><label class="campo">Telefone<input data-v="cliente.telefone" type="tel" value="${esc(c.telefone)}" /></label>
+  <label class="marcar"><input type="checkbox" data-a="consentir" ${c.consentimentoEm ? 'checked' : ''} /><span>O cliente autorizou o uso dos dados, das fotos e da localização da fazenda para este diagnóstico.</span></label>
+  <h2>Fazenda</h2><label class="campo">Nome da fazenda<input data-v="imovel.nome" value="${esc(i.nome)}" /></label>
+  <label class="campo">Município (SP)<input data-v="imovel.municipio" list="munis" value="${esc(i.municipio)}" autocomplete="off" /><datalist id="munis">${Object.keys(S.mf).map((m) => `<option>${m}</option>`).join('')}</datalist></label>
+  <label class="campo">Número do CAR (opcional)<input data-v="imovel.car" value="${esc(i.car)}" /></label>
+  <label class="campo">Data da visita<input type="date" data-v="data" value="${v.data}" /></label>
+  <fieldset><legend>O que a fazenda produz?</legend><div class="chips">${[['gado', 'Gado'], ...C.VEGETACAO.filter((x) => ['cana', 'soja_milho', 'cafe', 'laranja', 'abacate', 'eucalipto_pinus'].includes(x.id)).map((x) => [x.id, x.nome]), ['outra', 'Outra']].map(([k, n]) => `<button class="chip ${i.culturas.includes(k) ? 'on' : ''}" aria-pressed="${i.culturas.includes(k)}" data-a="cultura" data-k="${k}">${n}</button>`).join('')}</div></fieldset>
+  <h2>Perímetro</h2>${i.perimetro ? `<p><b>${num(G.areaHa(i.perimetro), 1)} ha</b> · divisa de ${metros(cobre().total)} · ${esc(i.origemPerimetro)}</p>` : `<p class="mudo">Traga o arquivo do CAR ou do Google Earth, ou desenhe no mapa.</p><label class="campo">Área declarada, em hectares (se ainda não houver perímetro)<input data-v="imovel.areaDeclarada" inputmode="decimal" value="${i.areaDeclarada ?? ''}" /></label>`}
+  <div class="linha"><button class="btn" data-a="importar">${ic('baixar')} Importar arquivo</button><button class="btn" data-a="desenhar-perimetro">${ic('mapa')} Desenhar no mapa</button></div><p class="mudo">Aceita KML, KMZ, GeoJSON e shapefile em ZIP.</p>
+  <div id="porte">${htmlPorte(p)}</div>
+  <button class="btn prim largo" data-a="ir-mapa">Ir para o mapa</button></section>`;
+}
+const htmlPorte = (p) => (p ? `<p class="info"><b>${p.nome} propriedade</b>: ${num(p.mf, 2)} módulos fiscais (${num(p.ha, 1)} ha ÷ ${p.mod} ha).${Math.abs(p.mf - 4) < 0.05 || Math.abs(p.mf - 15) < 0.15 ? ' <b>Está no limite entre duas faixas: confirme a área.</b>' : ''} <small>Módulo a conferir no INCRA.</small></p>` : '');
+
+// ---------- mapa ----------
+let trocaPerimetro = false;
+async function telaMapa() {
+  const v = S.v, c = cobre();
+  app.innerHTML = `${topo(v.imovel.nome || 'Fazenda', c ? `${linhaTopo()} · divisa ${Math.floor((c.coberto / c.total) * 100)}% vistoriada` : linhaTopo(), '#/')}<div class="mapa-cx"><div id="mapa"></div>
+  <div class="gps" id="gps"></div><div class="ferr"><button class="bi" data-a="zoom" data-d="1" aria-label="Aproximar">+</button><button class="bi" data-a="zoom" data-d="-1" aria-label="Afastar">−</button><button class="bi" data-a="centralizar" aria-label="Ir para minha posição">${ic('mira')}</button><button class="bi" data-a="satelite" aria-label="Baixar imagem de satélite">${ic('satelite')}</button><button class="bi ${gps.trilha ? 'gravando' : ''}" data-a="trilha" aria-label="${gps.trilha ? 'Parar' : 'Iniciar'} gravação da trilha">${ic('trilha')}</button></div>
+  <div id="acao"></div></div>${abas('mapa')}`;
+  barraMapa(); ligarGPS(eventoGPS); eventoGPS('pos');
+  await M.abrirMapa($('#mapa'), v, S.itens, { aoTocarItem: (id) => ir(`#/v/${v.id}/item/${id}`), aoDesenhar: barraDesenho });
+  if (S.desenhar) { const t = S.desenhar; S.desenhar = null; comecarDesenho(t); }
+}
+function barraMapa() { $('#acao').innerHTML = `<button class="btn prim registrar" data-a="registrar">${ic('adicionar')} Registrar</button>`; }
+function eventoGPS(tipo, x) {
+  const e = $('#gps');
+  if (e) { const p = posAtual(); e.className = `gps ${p ? (p.prec <= 15 ? 'ok' : 'medio') : 'ruim'}`; e.textContent = `${p ? `GPS ±${Math.round(p.prec)} m` : gps.erro || 'Procurando GPS…'}${gps.trilha ? ' · gravando trilha' : ''}`; }
+  if (tipo === 'pos') M.mostrarPosicao();
+  if (tipo === 'trilha') M.novoPontoTrilha(x);
+  if (tipo === 'falha') toast(`A trilha ficou ${x || 1} min sem sinal. A falha está marcada no mapa.`, true);
+  if (tipo === 'gravacao') alarme(`A TRILHA NÃO ESTÁ SENDO SALVA: ${x}`);
+}
+function comecarDesenho(tipo) {
+  const geom = tipo === 'perimetro' ? 'area' : C.TIPOS[tipo].geom; document.body.classList.add('desenhando');
+  M.comecar(tipo, geom, S.v.imovel.perimetro);
+}
+function barraDesenho(d) {
+  const ped = { ponto: 'Toque no mapa ou use sua posição', area: d.pts.length < 3 ? 'Toque nos cantos da área, em ordem' : 'Arraste os pontos para ajustar', divisa: ['Toque onde o trecho COMEÇA na divisa', 'Agora toque onde ele TERMINA', 'Confira o trecho destacado'][d.pts.length] }[d.geom];
+  $('#acao').innerHTML = `<div class="desenho"><p><b>${d.tipo === 'perimetro' ? 'Perímetro' : C.TIPOS[d.tipo].nome}</b>: ${ped}${d.msg ? `<br><strong>${esc(d.msg)}</strong>` : ''}</p><div class="linha"><button class="btn" data-a="aqui">${ic('mira')} Estou aqui</button>${d.geom === 'divisa' && d.pts.length === 2 ? `<button class="btn" data-a="outro-lado">${ic('trocar')} Outro lado</button>` : ''}${d.pts.length && d.geom !== 'ponto' ? `<button class="btn" data-a="desfazer">${ic('desfazer')} Desfazer</button>` : ''}</div><div class="linha"><button class="btn" data-a="cancelar-desenho">Cancelar</button><button class="btn prim" data-a="concluir" ${d.res ? '' : 'disabled'}>Concluir</button></div></div>`;
+  M.ajustar($('.desenho').offsetHeight);
+}
+const fimDesenho = () => { document.body.classList.remove('desenhando'); M.cancelar(); };
+
+// ---------- item: uma pergunta por vez ----------
+function telaItem(id) {
+  if (!naTela('item', id)) return;
+  const it = S.itens.find((i) => i.id === id); if (!it) return ir(rota('mapa'));
+  const T = C.TIPOS[it.tipo], ps = C.ativas(it.tipo, it.dados); let n = S.q[id]; if (n === undefined) n = S.q[id] = 'resumo';
+  if (n !== 'resumo' && n >= ps.length) n = S.q[id] = 'resumo';
+  const falta = C.faltam(it.tipo, it.dados).length;
+  if (n === 'resumo') {
+    app.innerHTML = `${topo(C.tituloItem(it), linhaTopo(), rota(S.origem || 'mapa'))}<section class="corpo">
+    <p class="estado ${falta ? '' : 'ok'}">${falta ? `${falta} ${falta > 1 ? 'respostas faltando' : 'resposta faltando'}` : 'Registro completo'}</p>
+    ${falta ? `<button class="btn prim largo" data-a="continuar">Responder o que falta</button>` : ''}
+    <p class="mudo">${it.geom.type === 'Point' ? `${G.coordTexto(it.geom.coordinates)}${it.precisao ? ` · GPS ±${Math.round(it.precisao)} m` : ` · marcado ${it.origem === 'gps' ? 'pelo GPS' : 'no mapa'}`}` : it.geom.type === 'LineString' ? `Extensão: ${metros(G.comprimento(it.geom.coordinates))}` : `Área: ${num(G.areaHa(it.geom), 2)} ha`}</p>
+    <h2>Fotos</h2><div class="fotos" id="fotos"></div><div class="linha"><button class="btn" data-a="foto" data-c="1">${ic('camera')} Tirar foto</button><button class="btn" data-a="foto">Da galeria</button></div>
+    <h2>Respostas</h2><ul class="resp">${ps.map((p, k) => `<li><button data-a="pergunta" data-n="${k}"><span>${esc(p.texto)}</span><b class="${C.respondida(p, it.dados) ? '' : p.opcional ? 'mudo' : 'nv'}">${esc(p.opcional && !C.respondida(p, it.dados) ? '—' : C.valorTexto(p, it.dados))}</b></button></li>`).join('')}</ul>
+    <button class="btn perigo largo" data-a="excluir-item">${ic('lixo')} Excluir registro</button></section>`;
+    mostrarFotos(it); return;
+  }
+  const p = ps[n], v = it.dados[p.id], ns = it.dados._ns?.[p.id];
+  const ant = n === 0 && !C.respondida(p, it.dados) ? S.itens.filter((i) => i.tipo === it.tipo && i.id !== id && C.faltam(i.tipo, i.dados).length < C.ativas(i.tipo, i.dados).length).sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))[0] : null;
+  let campo;
+  if (p.tipo === 'opcoes') campo = `<div class="ops ${p.opcoes.length > 7 ? 'duas' : ''}">${p.opcoes.map((o) => `<button class="op ${v === o.id ? 'on' : ''}" aria-pressed="${v === o.id}" data-a="resp" data-o="${o.id}"><b>${esc(o.nome)}</b>${o.dica ? `<small>${esc(o.dica)}</small>` : ''}</button>`).join('')}</div>`;
+  else if (p.tipo === 'fontes') campo = `<div class="fontes">${C.FONTES.map((f) => { const at = v?.[f.id]; return `<div class="fonte ${at ? 'on' : ''}"><button class="op" aria-pressed="${!!at}" data-a="fonte" data-f="${f.id}"><b>${esc(f.nome)}</b></button>${at ? `<div class="seg">${[['nenhum', 'Sem cuidado'], ['parcial', 'Parcial'], ['bom', 'Bem cuidado']].map(([k, t]) => `<button class="${at === k ? 'on' : ''}" aria-pressed="${at === k}" data-a="cuidado" data-f="${f.id}" data-k="${k}">${t}</button>`).join('')}</div>` : ''}</div>`; }).join('')}</div><button class="op ${v && !Object.keys(v).length ? 'on' : ''}" data-a="sem-fontes"><b>Nenhuma destas</b></button>`;
+  else if (p.tipo === 'numero') campo = `<label class="grande"><input id="num" inputmode="decimal" value="${v != null ? String(v).replace('.', ',') : ''}" aria-label="${esc(p.texto)}" /><span>${p.un}</span></label><p class="erro" id="erro"></p>`;
+  else if (p.tipo === 'data') campo = `<label class="grande"><input id="dt" type="date" max="${hoje()}" value="${esc(v || '')}" aria-label="${esc(p.texto)}" /></label>`;
+  else campo = `<textarea id="txt" rows="5" aria-label="${esc(p.texto)}">${esc(v || '')}</textarea>`;
+  app.innerHTML = `${topo(C.tituloItem(it), linhaTopo(), rota(S.origem || 'mapa'), `<button class="bi" data-a="foto" data-c="1" aria-label="Tirar foto">${ic('camera')}${it.fotos.length ? `<em>${it.fotos.length}</em>` : ''}</button>`)}<div class="prog"><i style="width:${((n + 1) / ps.length) * 100}%"></i></div>
+  <section class="corpo perg"><p class="mudo">${n + 1} de ${ps.length}</p><h1>${esc(p.texto)}</h1>${p.dica ? `<p class="dica">${esc(p.dica)}</p>` : ''}${ant ? `<button class="btn largo" data-a="copiar" data-i="${ant.id}">${ic('copiar')} Igual a: ${esc(C.tituloItem(ant))}</button>` : ''}${campo}</section>
+  <footer class="pe"><button class="btn" data-a="ant">${n ? 'Voltar' : 'Resumo'}</button><button class="btn ${ns ? 'on' : ''}" data-a="nao-sei">${p.opcional ? 'Pular' : 'Não sei'}</button><button class="btn prim" data-a="prox">Próxima</button></footer>`;
+  scrollTo(0, 0);
+}
+async function mostrarFotos(it) {
+  const cx = $('#fotos'); if (!cx) return;
+  if (!it.fotos.length) { cx.innerHTML = '<p class="mudo">Nenhuma foto ainda.</p>'; return; }
+  const fs = await Promise.all(it.fotos.map((f) => db.foto(f))); if (!cx.isConnected) return;
+  cx.innerHTML = '';
+  for (const f of fs) {
+    if (!f) { cx.insertAdjacentHTML('beforeend', '<p class="nv">Foto não encontrada</p>'); continue; }
+    const u = URL.createObjectURL(f.blob); cx.insertAdjacentHTML('beforeend', `<figure><img src="${u}" alt="Foto do registro" /><figcaption>${new Date(f.tiradaEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}${f.c ? '' : ' · sem posição'}${f.rumo != null ? ` · ${f.rumo}°` : ''}</figcaption><button class="bi" data-a="excluir-foto" data-f="${f.id}" aria-label="Excluir foto">${ic('x')}</button></figure>`);
+    cx.lastElementChild.querySelector('img').onload = () => URL.revokeObjectURL(u);
+  }
+}
+// Lê o que está digitado; devolve false se for inválido.
+async function lerCampo() {
+  const [, , , , id] = location.hash.split('/'), it = S.itens.find((i) => i.id === id), n = S.q[id]; if (!it || typeof n !== 'number') return true;
+  const p = C.ativas(it.tipo, it.dados)[n]; let val;
+  if ($('#num')) {
+    const t = $('#num').value.trim(); if (!t) { val = null; } else {
+      val = Number(/,/.test(t) ? t.replace(/\./g, '').replace(',', '.') : /^\d{1,3}(\.\d{3})+$/.test(t) ? t.replace(/\./g, '') : t);
+      if (!Number.isFinite(val) || val < 0 || val > p.max) { $('#erro').textContent = `Digite um número entre 0 e ${num(p.max)}.`; return false; }
+    }
+  } else if ($('#txt')) val = $('#txt').value.trim() || null; else if ($('#dt')) val = $('#dt').value || null; else return true;
+  if (val === (it.dados[p.id] ?? null)) return true;
+  it.dados[p.id] = val; if (val !== null && it.dados._ns) delete it.dados._ns[p.id];
+  return salvarI(it);
+}
+
+// ---------- listas ----------
+function telaLista() {
+  app.innerHTML = `${topo(S.v.imovel.nome || 'Fazenda', linhaTopo(), '#/')}<section class="corpo">${Object.entries(C.TIPOS).map(([k, T]) => { const l = S.itens.filter((i) => i.tipo === k); return `<h2><i class="bol" style="background:${T.cor}"></i>${T.plural} <small>${l.length}</small></h2>${l.map((i) => { const f = C.faltam(k, i.dados).length; return `<button class="cartao" data-a="ir" data-h="#/v/${S.v.id}/item/${i.id}"><b>${esc(C.tituloItem(i))}</b><span class="${f ? 'atencao' : 'certo'}">${f ? `${f} sem resposta` : 'Completo'}${i.fotos.length ? ` · ${i.fotos.length} foto${i.fotos.length > 1 ? 's' : ''}` : ''}</span></button>`; }).join('') || `<p class="mudo">${S.v.naoExiste[k] ? 'Vistoriado: não existe na fazenda.' : T.ajuda}</p>`}`; }).join('')}</section>${abas('lista')}`;
+}
+function telaPendencias() {
+  if (!naTela('pendencias')) return;
+  const p = pendencias(), c = cobre();
+  app.innerHTML = `${topo('Pendências', linhaTopo(), '#/')}<section class="corpo">${c ? `<p>Divisa vistoriada: <b>${metros(c.coberto)} de ${metros(c.total)}</b></p><div class="prog alta"><i style="width:${(c.coberto / c.total) * 100}%"></i></div>` : ''}
+  ${p.length ? `<p class="mudo">O que ficar em aberto aparecerá como "não verificado" no diagnóstico, nunca como risco baixo.</p>${p.map((x) => `<div class="cartao"><button class="limpo" data-a="ir" data-h="${x.h}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>${x.nao ? `<button class="btn" data-a="nao-existe" data-k="${x.nao}">Vistoriei: não existe</button>` : ''}</div>`).join('')}` : '<p class="estado ok">Vistoria completa. Faça o backup antes de sair da fazenda.</p><button class="btn prim largo" data-a="backup">Fazer backup</button>'}
+  ${Object.keys(S.v.naoExiste).filter((k) => S.v.naoExiste[k]).map((k) => `<p class="mudo">${C.TIPOS[k].plural}: não existe. <button class="link" data-a="nao-existe" data-k="${k}">Desfazer</button></p>`).join('')}</section>${abas('pendencias')}`;
+}
+function telaNormas() {
+  if (!naTela('normas')) return;
+  const l = normas(), p = porte();
+  app.innerHTML = `${topo('Perguntas da norma', linhaTopo(), rota('mais'))}<section class="corpo">${p ? `<p class="info">${p.nome} propriedade: ${l.length} perguntas. As regras ainda serão validadas pelo especialista; aqui só registramos as respostas.</p>` : '<p class="info">Informe o município e o perímetro (ou a área) no cadastro para ver as perguntas certas para o tamanho da fazenda.</p>'}
+  ${l.map((r) => `<div class="cartao"><b>${esc(r.pergunta)}</b><span class="mudo">${esc(r.titulo)} · ${esc(S.regras.fontes.find((f) => f.id === r.fonte)?.sigla || '')}${r.item ? ', ' + esc(r.item) : ''}</span><div class="seg">${[['sim', 'Sim'], ['nao', 'Não'], ['nao_sei', 'Não sei']].map(([k, t]) => `<button data-a="norma" data-i="${r.id}" data-k="${k}" class="${(S.v.normas[r.id] || (S.v.normasNS?.[r.id] ? 'nao_sei' : '')) === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('')}</section>`;
+}
+async function telaMais() {
+  const e = await navigator.storage?.estimate?.(), fs = (await db.fotos(S.v.id)).length, mapa = await db.mapa(S.v.id);
+  app.innerHTML = `${topo(S.v.imovel.nome || 'Fazenda', linhaTopo(), '#/')}<section class="corpo">
+  <button class="cartao" data-a="ir" data-h="${rota('cadastro')}"><b>Cadastro e perímetro</b><span>Cliente, município, área e arquivo do CAR</span></button>
+  <button class="cartao" data-a="ir" data-h="${rota('normas')}"><b>Perguntas da norma</b><span>${normas().length ? `${normas().filter((r) => S.v.normas[r.id]).length} de ${normas().length} respondidas` : 'Falta município ou área'}</span></button>
+  <button class="cartao" data-a="satelite"><b>Imagem de satélite</b><span>${mapa ? `Guardada no aparelho · ${new Date(mapa.data).toLocaleDateString('pt-BR')}` : 'Baixe antes de ir a campo'}</span></button>
+  <h2>Tirar os dados do aparelho</h2><p class="mudo">Os dados ficam só neste aparelho até você exportar. ${fs} foto${fs === 1 ? '' : 's'} nesta vistoria.${e?.usage ? ` O app usa ${num(e.usage / 1048576)} MB.` : ''}</p>
+  <button class="btn prim largo" data-a="backup">Fazer backup completo</button><div class="linha"><button class="btn" data-a="kml">Exportar KML</button><button class="btn" data-a="geojson">Exportar GeoJSON</button></div>
+  <h2>Excluir</h2><button class="btn perigo largo" data-a="excluir-vistoria">${ic('lixo')} Excluir esta vistoria</button></section>${abas('mais')}`;
+}
+
+// ---------- rotas ----------
+let vez = 0;
+async function render() {
+  const eu = ++vez, [, r, vid, tela, id] = location.hash.split('/'); fecharFolha(); document.body.classList.remove('desenhando');
+  if (tela !== 'mapa') M.fecharMapa();
+  if (r !== 'v') return telaInicio();
+  if (S.v?.id !== vid) { const v = await db.vistoria(vid), its = await db.itens(vid); if (eu !== vez) return; if (!v) return ir('#/'); S.v = v; S.itens = its; S.q = {}; }
+  if (['mapa', 'lista', 'pendencias'].includes(tela)) S.origem = tela;
+  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, pendencias: telaPendencias, normas: telaNormas, mais: telaMais }[tela] || telaMapa)();
+}
+const escolher = (accept, camera) => new Promise((ok) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (camera) i.capture = 'environment'; i.style.display = 'none'; document.body.append(i); i.onchange = () => { ok(i.files[0]); i.remove(); }; i.oncancel = () => { ok(null); i.remove(); }; i.click(); });
+const itemAtual = () => S.itens.find((i) => i.id === location.hash.split('/')[4]);
+async function definirPerimetro(geom, origem) { const e = S.v.imovel; e.perimetro = geom.type === 'Polygon' ? { type: 'MultiPolygon', coordinates: [geom.coordinates] } : geom; e.origemPerimetro = origem; await salvarV(); }
+async function podeTrocar() { return !S.v.imovel.perimetro || !S.itens.some((i) => i.tipo === 'trecho') || confirmar('Trocar o perímetro?', 'Os trechos de divisa já registrados continuam salvos, mas podem não encostar na nova divisa.', 'Trocar'); }
+async function responder(it, p, val) { it.dados[p.id] = val; if (it.dados._ns) delete it.dados._ns[p.id]; return salvarI(it); }
+
+const A = {
+  ir: (e) => ir(e.dataset.h), 'fechar-folha': fecharFolha,
+  'atualizar-app': () => { S.novaVersao.postMessage('atualizar'); },
+  async nova() {
+    if (!S.tecnico.trim()) { $('#tecnico').focus(); return toast('Informe o nome do técnico.', true); }
+    const t = new Date().toISOString(), v = { id: uid(), data: hoje(), tecnico: S.tecnico, anteriorId: null, criadoEm: t, cliente: { nome: '', telefone: '', consentimentoEm: null }, imovel: { nome: '', municipio: '', car: '', areaDeclarada: null, perimetro: null, origemPerimetro: '', culturas: [] }, naoExiste: {}, normas: {} };
+    S.v = v; S.itens = []; S.q = {}; if (await salvarV()) ir(rota('cadastro')); navigator.storage?.persist?.();
+  },
+  async exemplo() { const { v, itens } = exemplo(S.tecnico || 'Demonstração'); if (await gravar(async () => { await db.salvarVistoria(v); for (const i of itens) await db.salvarItem(i); })) ir(`#/v/${v.id}/mapa`); },
+  async restaurar() { const f = await escolher('.json,application/json'); if (!f) return; try { const o = await X.restaurar(f); toast(`Backup aberto: ${o.vistorias[0].imovel.nome || 'fazenda'}`); render(); } catch (e) { toast(e.message, true); } },
+  async consentir(e) { S.v.cliente.consentimentoEm = e.checked ? new Date().toISOString() : null; await salvarV(); },
+  async cultura(e) { const c = S.v.imovel.culturas, k = e.dataset.k, i = c.indexOf(k); if (i < 0) c.push(k); else c.splice(i, 1); e.classList.toggle('on', i < 0); e.setAttribute('aria-pressed', i < 0); await salvarV(); },
+  async importar() {
+    const f = await escolher('.kml,.kmz,.zip,.shp,.json,.geojson'); if (!f) return;
+    try {
+      const r = await importarArquivo(f);
+      if (r.areas.length > 1) { S.areas = r; folha('Qual é a área da fazenda?', `<p>O arquivo tem ${r.areas.length} áreas, somando ${num(r.areaHa, 1)} ha.</p><button class="cartao" data-a="usar-area" data-n="todas"><b>Usar todas</b><span>A fazenda tem mais de uma gleba</span></button>${r.areas.slice(0, 12).map((a, i) => `<button class="cartao" data-a="usar-area" data-n="${i}"><b>${num(a.areaHa, 1)} ha</b><span>Usar só esta</span></button>`).join('')}`); return; }
+      if (!(await podeTrocar())) return; await definirPerimetro(r.geometria, 'arquivo ' + f.name); toast(`Perímetro importado: ${num(r.areaHa, 1)} ha`); render();
+    } catch (e) { toast(e.message, true); }
+  },
+  async 'usar-area'(e) { const r = S.areas, n = e.dataset.n; fecharFolha(); if (!(await podeTrocar())) return; await definirPerimetro(n === 'todas' ? r.geometria : r.areas[n].geometria, 'arquivo importado'); render(); },
+  async 'desenhar-perimetro'() { if (!liberado()) return; if (await podeTrocar()) { S.desenhar = 'perimetro'; ir(rota('mapa')); } },
+  'ir-mapa': () => { if (liberado()) ir(rota('mapa')); },
+  zoom: (e) => M.zoom(Number(e.dataset.d)), centralizar: () => { if (!M.centralizar()) toast(gps.erro || 'Ainda procurando o GPS.', true); },
+  async trilha() { if (gps.trilha) { await pararTrilha(); toast('Trilha encerrada.'); } else { await iniciarTrilha(S.v.id); toast('Gravando. Mantenha a tela ligada e o app aberto.'); } render(); },
+  async satelite() {
+    const lim = G.limites([S.v.imovel.perimetro].filter(Boolean)); if (!lim) return toast('Defina primeiro o perímetro da fazenda.', true);
+    if (!navigator.onLine) return toast('Sem internet. Baixe a imagem antes de ir a campo.', true);
+    const vid = S.v.id; folha('Imagem de satélite', '<p id="prog">Preparando…</p><p class="mudo">Pode levar um minuto. A imagem fica guardada para uso sem internet.</p>');
+    try { const r = await baixarMapa(lim, (t) => { const p = $('#prog'); if (p) p.textContent = t; }); await db.salvarMapa({ id: vid, ...r, limites: r.limites }); toast(`Imagem guardada no aparelho (${num(r.blob.size / 1024)} KB).${r.parcial ? ' Parte da área ficou sem imagem.' : ''}`); if (S.v?.id === vid) render(); } catch (e) { fecharFolha(); toast(`Não consegui baixar: ${e.message}`, true); }
+  },
+  registrar: () => folha('O que você quer registrar?', `<div class="tipos">${Object.entries(C.TIPOS).map(([k, T]) => `<button class="cartao" data-a="novo-item" data-k="${k}"><i class="bol" style="background:${T.cor}"></i><b>${T.nome}</b><span>${T.ajuda}</span></button>`).join('')}</div>`),
+  'novo-item': (e) => { const k = e.dataset.k; fecharFolha(); if (C.TIPOS[k].geom === 'divisa' && !S.v.imovel.perimetro) return toast('Defina primeiro o perímetro, no Cadastro.', true); comecarDesenho(k); },
+  aqui: () => { const p = M.marcarAqui(); if (!p) toast(gps.erro || 'Sem posição recente do GPS. Toque no mapa.', true); else if (p.prec > 30) toast(`GPS impreciso (±${Math.round(p.prec)} m). Aguarde ou ajuste no mapa.`, true); },
+  desfazer: M.desfazer, 'outro-lado': M.outroLado, 'cancelar-desenho': () => { fimDesenho(); barraMapa(); },
+  async concluir() {
+    const d = M.resultado(); if (!d?.res) return;
+    if (d.tipo === 'perimetro') { await definirPerimetro(d.res, d.origem === 'gps' ? 'marcado com GPS' : 'desenhado no mapa'); fimDesenho(); return render(); }
+    const t = new Date().toISOString(), it = { id: uid(), vistoriaId: S.v.id, tipo: d.tipo, numero: Math.max(0, ...S.itens.filter((i) => i.tipo === d.tipo).map((i) => i.numero)) + 1, geom: d.res, dados: {}, fotos: [], origem: d.origem, precisao: d.precisao ?? null, criadoEm: t };
+    if (!(await salvarI(it))) return; S.itens.push(it); if (S.v.naoExiste[d.tipo]) { delete S.v.naoExiste[d.tipo]; await salvarV(); }
+    S.q[it.id] = 0; fimDesenho(); ir(`#/v/${S.v.id}/item/${it.id}`);
+  },
+  async resp(e) { const it = itemAtual(), n = S.q[it.id]; if (await responder(it, C.ativas(it.tipo, it.dados)[n], e.dataset.o)) { S.q[it.id] = n + 1; telaItem(it.id); } },
+  async fonte(e) { const it = itemAtual(), p = C.ativas(it.tipo, it.dados)[S.q[it.id]], v = { ...(it.dados[p.id] || {}) }, f = e.dataset.f; if (v[f]) delete v[f]; else v[f] = 'nenhum'; const y = scrollY; await responder(it, p, Object.keys(v).length ? v : null); telaItem(it.id); scrollTo(0, y); },
+  async cuidado(e) { const it = itemAtual(), p = C.ativas(it.tipo, it.dados)[S.q[it.id]]; const y = scrollY; await responder(it, p, { ...it.dados[p.id], [e.dataset.f]: e.dataset.k }); telaItem(it.id); scrollTo(0, y); },
+  async 'sem-fontes'() { const it = itemAtual(), n = S.q[it.id]; if (await responder(it, C.ativas(it.tipo, it.dados)[n], {})) { S.q[it.id] = n + 1; telaItem(it.id); } },
+  async 'nao-sei'() { const it = itemAtual(), n = S.q[it.id], p = C.ativas(it.tipo, it.dados)[n]; it.dados[p.id] = null; if (!p.opcional) (it.dados._ns ||= {})[p.id] = true; if (await salvarI(it)) { S.q[it.id] = n + 1; telaItem(it.id); } },
+  async prox() { const it = itemAtual(), n = S.q[it.id]; if (!(await lerCampo())) return; S.q[it.id] = n + 1; telaItem(it.id); },
+  async ant() { const it = itemAtual(), n = S.q[it.id]; if (!(await lerCampo())) return; S.q[it.id] = n ? n - 1 : 'resumo'; telaItem(it.id); },
+  pergunta: (e) => { const it = itemAtual(); S.q[it.id] = Number(e.dataset.n); telaItem(it.id); },
+  continuar: () => { const it = itemAtual(), f = C.faltam(it.tipo, it.dados)[0]; S.q[it.id] = C.ativas(it.tipo, it.dados).findIndex((p) => p.id === f.id); telaItem(it.id); },
+  async copiar(e) { const it = itemAtual(), o = S.itens.find((i) => i.id === e.dataset.i); const { obs, _ns, nome, ...d } = structuredClone(o.dados); it.dados = d; it.copiadoDe = o.id; if (await salvarI(it)) { S.q[it.id] = 'resumo'; telaItem(it.id); toast('Respostas copiadas. Confira uma a uma.'); } },
+  async foto(e) {
+    const it = itemAtual(), pos = posAtual(), antes = await lerCampo(); if (!antes) return; const f = await escolher('image/*', !!e.dataset.c); if (!f) return;
+    try {
+      const blob = await comprimirImagem(f), aqui = e.dataset.c ? posAtual() || pos : null;
+      const foto = { id: uid(), vistoriaId: it.vistoriaId, itemId: it.id, blob, tiradaEm: (e.dataset.c ? new Date() : new Date(f.lastModified)).toISOString(), c: aqui?.c || null, prec: aqui?.prec ?? null, rumo: e.dataset.c ? gps.rumo : null, daGaleria: !e.dataset.c };
+      it.fotos.push(foto.id); if (await gravar(() => db.salvarFotoEItem(foto, carimbar(it)))) { toast('Foto salva.'); if (itemAtual() === it) telaItem(it.id); } else it.fotos.pop();
+    } catch (x) { toast(x.message, true); }
+  },
+  async 'excluir-foto'(e) { const it = itemAtual(); if (!(await confirmar('Excluir a foto?', 'Não dá para desfazer.', 'Excluir', true))) return; it.fotos = it.fotos.filter((f) => f !== e.dataset.f); if (await salvarI(it)) await gravar(() => db.excluirFoto(e.dataset.f)); telaItem(it.id); },
+  async 'excluir-item'() { const it = itemAtual(); if (!(await confirmar('Excluir este registro?', `${C.tituloItem(it)} sai do mapa e do diagnóstico.`, 'Excluir', true))) return; it.excluidoEm = new Date().toISOString(); if (await salvarI(it)) { S.itens = S.itens.filter((i) => i !== it); toast('Registro excluído.'); ir(rota(S.origem || 'mapa')); } },
+  async 'nao-existe'(e) { const k = e.dataset.k; if (S.v.naoExiste[k]) delete S.v.naoExiste[k]; else S.v.naoExiste[k] = new Date().toISOString(); await salvarV(); telaPendencias(); },
+  async norma(e) { const { i, k } = e.dataset; S.v.normasNS ||= {}; if (k === 'nao_sei') { delete S.v.normas[i]; S.v.normasNS[i] = true; } else { S.v.normas[i] = k; delete S.v.normasNS[i]; } const y = scrollY; await salvarV(); telaNormas(); scrollTo(0, y); },
+  async backup() { try { toast('Preparando o backup…'); const v = S.v, marca = v.atualizadoEm, ult = [marca, ...S.itens.map((i) => i.atualizadoEm)].sort().at(-1); if (await X.entregar(await X.backup(v), X.nomeArquivo(v, 'json'))) { await db.setConfig('backups', { ...((await db.config('backups')) || {}), [v.id]: ult > new Date().toISOString() ? ult : new Date().toISOString() }); toast('Backup gerado. Guarde fora do aparelho.'); } } catch (e) { toast(`Backup falhou: ${e.message}`, true); } },
+  kml: async () => X.entregar(await X.kml(S.v), X.nomeArquivo(S.v, 'kml')), geojson: async () => X.entregar(await X.geojson(S.v), X.nomeArquivo(S.v, 'geojson')),
+  async 'excluir-vistoria'() { const v = S.v; if (!(await confirmar('Excluir a vistoria inteira?', `"${v.imovel.nome || 'Fazenda'}", com registros, fotos e trilha, será apagada deste aparelho. Só um backup poderá recuperar.`, 'Excluir tudo', true))) return; if (gps.trilha?.vistoriaId === v.id) await pararTrilha(); if (await gravar(() => db.excluirVistoria(v.id))) { S.v = null; ir('#/'); toast('Vistoria excluída.'); } },
+};
+function liberado() {
+  const f = [[S.v.imovel.nome, 'o nome da fazenda'], [S.mf[S.v.imovel.municipio], 'um município da lista'], [S.v.cliente.consentimentoEm, 'a autorização do cliente']].find((x) => !x[0]);
+  if (f) toast(`Falta informar ${f[1]}.`, true); return !f;
+}
+document.addEventListener('click', (ev) => { const e = ev.target.closest('[data-a]'); if (e && A[e.dataset.a]) Promise.resolve(A[e.dataset.a](e)).catch((x) => { console.error(x); toast(x.message || 'Algo deu errado.', true); }); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharFolha(); if (e.key === 'Enter' && e.target.matches('#num')) A.prox(); });
+let espera;
+document.addEventListener('input', (ev) => {
+  const e = ev.target;
+  if (e.id === 'tecnico') { S.tecnico = e.value; db.setConfig('tecnico', e.value); }
+  if (e.dataset.v) {
+    const c = e.dataset.v.split('.'), k = c.pop(), o = c.reduce((x, y) => x[y], S.v); if (k === 'data' && !e.value) return;
+    o[k] = k === 'areaDeclarada' ? Number(e.value.replace(/\.(?=\d{3})/g, '').replace(',', '.')) || null : e.value;
+    const s = $('.salvo'); if (s) s.textContent = 'Salvando…'; clearTimeout(espera); espera = setTimeout(salvarV, 250); const p = $('#porte'); if (p) p.innerHTML = htmlPorte(porte());
+  }
+  if (e.id === 'txt') { clearTimeout(espera); espera = setTimeout(lerCampo, 400); }
+});
+// ao trocar de app ou bloquear a tela, grava o que ainda está no campo
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.v) { if ($('[data-v]')) { clearTimeout(espera); salvarV(); } else lerCampo(); } });
+addEventListener('hashchange', render); addEventListener('online', () => { if (S.v && !document.body.classList.contains('desenhando')) atualizaRede(); }); addEventListener('offline', () => atualizaRede());
+function atualizaRede() { const s = $('.topo .tit span'); if (s) s.innerHTML = s.innerHTML.replace(/(com|sem) internet/, navigator.onLine ? 'com internet' : 'sem internet'); }
+
+async function prepararOffline() {
+  if (!('serviceWorker' in navigator)) { S.pronto = false; return; }
+  const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+  const conferir = (w) => new Promise((ok) => { const c = new MessageChannel(); c.port1.onmessage = (e) => ok(e.data); w.postMessage('conferir', [c.port2]); setTimeout(() => ok(false), 60000); });
+  S.pronto = await conferir(reg.active);
+  const nova = () => { if (reg.waiting && navigator.serviceWorker.controller) { S.novaVersao = reg.waiting; if (!S.v) render(); } };
+  nova(); reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', nova));
+  let tinha = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (tinha && S.novaVersao) location.reload(); tinha = true; });
+  if (!S.v) render();
+}
+(async () => {
+  try {
+    [S.regras, S.mf] = await Promise.all([fetch('data/regras.json').then((r) => r.json()), fetch('data/modulos-fiscais.json').then((r) => r.json()).then((x) => x.municipios)]);
+    S.tecnico = (await db.config('tecnico')) || ''; const t = await db.config('trilhaAtiva');
+    await render(); if (t && (await db.vistoria(t))) { await iniciarTrilha(t); ligarGPS(eventoGPS); toast('A gravação da trilha foi retomada.'); }
+    prepararOffline().catch(() => { S.pronto = false; if (!S.v) render(); });
+  } catch (e) { console.error(e); app.innerHTML = `<p class="carregando">Não foi possível abrir o app: ${esc(e.message)}</p>`; }
+})();

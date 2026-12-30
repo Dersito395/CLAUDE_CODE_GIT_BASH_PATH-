@@ -13,6 +13,17 @@
 | Registro rápido de ocorrência, com provas do combate | Sem ele, canavial isolado não alcança 16 pontos na CFA 16 |
 | Cálculo de referência com testes, sem telas | Evitar números errados na metodologia |
 
+## Fase 1 (30/12/2026)
+
+| Decisão | Motivo |
+| --- | --- |
+| Trecho marcado por dois toques sobre a divisa | Mais rápido que desenhar, e permite medir quanto da divisa falta |
+| Uma gravação por resposta, com confirmação em disco | O aparelho pode desligar a qualquer momento |
+| "Não sei" conta como pendência | Dado ausente nunca pode parecer risco baixo |
+| Perguntas da norma só registram respostas | A avaliação de conformidade é da Fase 2, após validação |
+| Sem nuvem nesta fase | Falta decidir se será o mesmo Supabase do app atual |
+| Sem áudio nas observações | O teclado do celular já tem ditado |
+
 ## Falta você validar ou enviar
 
 **Documentos**
