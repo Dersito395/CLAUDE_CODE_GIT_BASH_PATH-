@@ -78,7 +78,7 @@ export const TIPOS = {
     { id: 'manutencao', texto: 'Data da última manutenção', tipo: 'data', opcional: true }, obs] },
   agua: { nome: 'Ponto de água', plural: 'Pontos de água', geom: 'ponto', cor: '#0E8FA8', ajuda: 'Açude, rio, caixa, poço', perguntas: [
     { id: 'tipo', texto: 'De onde vem a água?', tipo: 'opcoes', opcoes: [op('acude', 'Açude ou represa'), op('rio', 'Rio ou córrego'), op('reservatorio', 'Caixa ou reservatório'), op('poco', 'Poço'), op('hidrante', 'Hidrante')] },
-    sn('seca', 'Tem água em agosto e setembro?', { dica: 'Pergunte a quem mora na fazenda.' }),
+    sn('seca', 'Tem água de maio a outubro?', { dica: 'Pergunte a quem mora na fazenda.' }),
     { id: 'volume', texto: 'Volume útil na seca', dica: '1.000 litros = 1 m³', tipo: 'numero', un: 'litros', max: 1e10, opcional: true },
     sn('acesso', 'Caminhão chega e consegue manobrar?'),
     { id: 'captacao', texto: 'Como tirar a água?', tipo: 'opcoes', opcoes: [op('bomba_fixa', 'Bomba fixa', 'já instalada no local'), op('motobomba', 'Precisa de motobomba', 'levar uma até lá'), op('gravidade', 'Por gravidade', 'desce sozinha pelo cano'), op('sem_meio', 'Não há como')] }, obs] },
