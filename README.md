@@ -99,5 +99,7 @@ Endereço com GitHub Pages: `https://<usuario>.github.io/<repo>/diagnostico/`. D
 
 # Fire Command Florestal (`florestal/`)
 
-Em planejamento. `florestal/PROMPT-MESTRE.md` traz o prompt para construir a plataforma de diagnóstico e prevenção de
+Em planejamento (Fase 0). `florestal/PROMPT-MESTRE.md` traz o prompt para construir a plataforma de diagnóstico e prevenção de
 incêndios florestais em imóveis rurais, com fases, metodologia, fontes e pendências de validação.
+
+Documentos da Fase 0 em `florestal/docs/`: `METODOLOGIA.md`, `FONTES.md`, `ARQUITETURA.md` e `DECISOES.md`.
