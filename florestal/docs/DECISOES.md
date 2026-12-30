@@ -1,0 +1,56 @@
+# Decisões e pendências
+
+## Decisões tomadas (30/12/2026)
+
+| Decisão | Motivo |
+| --- | --- |
+| Risco do INPE como perigo diário; FMA+ adiada | Fonte testada; artigo da FMA+ não abriu |
+| Leaflet no mapa | Muito mais leve; suficiente para o uso |
+| CAR por importação de arquivo | Servidor não respondeu e há relato de captcha |
+| Sincronização por item | O modelo atual sobrescreve sem avisar |
+| Mapas no IndexedDB | O cache pode ser apagado por outro app do site |
+| Gatilho G4 (vizinho crítico) | O exemplo mostrou resultado otimista demais |
+| Registro rápido de ocorrência, com provas do combate | Sem ele, canavial isolado não alcança 16 pontos na CFA 16 |
+| Cálculo de referência com testes, sem telas | Evitar números errados na metodologia |
+
+## Fase 1 (30/12/2026)
+
+| Decisão | Motivo |
+| --- | --- |
+| Trecho marcado por dois toques sobre a divisa | Mais rápido que desenhar, e permite medir quanto da divisa falta |
+| Uma gravação por resposta, com confirmação em disco | O aparelho pode desligar a qualquer momento |
+| "Não sei" conta como pendência | Dado ausente nunca pode parecer risco baixo |
+| Perguntas da norma só registram respostas | A avaliação de conformidade é da Fase 2, após validação |
+| Sem nuvem nesta fase | Falta decidir se será o mesmo Supabase do app atual |
+| Sem áudio nas observações | O teclado do celular já tem ditado |
+
+## Falta você validar ou enviar
+
+**Documentos**
+- Recebidos e lidos: COMIF 2 e 3/2025, Portaria CFA 16/2017, SEMIL 21/2024, módulos fiscais. Resumo em `NORMAS.md`
+- **IT 17/2025, Anexo G** (veio a IT 21, de extintores)
+- Decreto 6.514/2008 consolidado, art. 58-A em diante (multas)
+
+**Confirmar com a SEMIL ou a Polícia Ambiental**
+- A Portaria CFA 16/2017 continua em uso depois da SEMIL 21/2024?
+- Aceiro mecânico, sem fogo, precisa de autorização? Em que casos?
+- Quais municípios da região são "área de risco" ou "prioritária"?
+- Há retificação da COMIF 3/2025 posterior ao texto original de 01/09/2025?
+
+**Validação por especialista** (engenheiro florestal ou agrônomo com prática em incêndio)
+- Pesos e faixas de `data/risco.json`, em especial carga (t/ha), força das ignições e eficácia dos aceiros
+- As duas matrizes e os quatro gatilhos
+- As 30 regras de `data/regras.json`
+
+**Para o piloto**
+- Uma fazenda real com perímetro (KML, ou shapefile do CAR). **Não coloque o arquivo neste repositório, que é público**
+
+## Riscos do projeto
+
+| Risco | Como tratamos |
+| --- | --- |
+| Pesos sem calibração parecerem ciência exata | Marca "A VALIDAR", exibição dos fatores, comparação no piloto |
+| Cliente entender "Baixo" como garantia | Aviso fixo; gatilhos; nível nunca sai sem dados |
+| Trilha GPS parar com a tela bloqueada | Tela acesa, aviso de falha, teste de campo na Fase 1 |
+| Fonte pública sair do ar | Resultado salvo no diagnóstico e entrada manual |
+| Conflito de interesse (quem diagnostica também vende) | Proposta separada, critérios visíveis |

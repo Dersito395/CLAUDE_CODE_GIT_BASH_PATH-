@@ -1,0 +1,111 @@
+# Metodologia de risco (proposta para aprovação)
+
+> **Situação:** proposta. Os pesos são opinião técnica inicial, não vêm de norma nem de calibração em campo. Ficam em `data/risco.json`, sem nada fixo em código. Números deste documento conferidos por `ferramentas/calculo-referencia.mjs` (10 testes).
+
+## 1. Ideia central
+A fazenda é dividida em **talhões** (áreas homogêneas) e **trechos de divisa**. Cada talhão recebe três notas de 0 a 100, sempre visíveis separadamente:
+
+| Nota | Pergunta |
+| --- | --- |
+| **I**, ignição | Qual a chance de o fogo começar ou entrar aqui? |
+| **P**, propagação | Se começar, com que força se espalha? |
+| **C**, consequência | O que se perde? |
+| **R**, resposta (à parte) | O que existe hoje funciona? |
+
+Faixas: 0–24 Baixo · 25–49 Moderado · 50–74 Alto · 75–100 Crítico (as mesmas do app estrutural).
+
+## 2. Cálculo
+
+**Ignição** = 100 × [1 − Π(1 − força × controle)] × receptividade.
+Fontes se acumulam sem passar de 100, e uma fonte forte não é diluída por fracas. A pressão da divisa entra como mais uma fonte.
+
+**Propagação** = 100 × (0,5 carga + 0,3 altura + 0,2 continuidade vertical) × continuidade horizontal × secura × declive × vento, com teto em 100. Sem combustível, o vento não cria risco.
+
+**Aceiro** = eficácia pela relação entre a **menor** largura e a altura do combustível × limpeza × continuidade. Teto de 80%, porque fagulhas pulam aceiros. A eficácia não substitui a largura exigida em norma, que é verificada à parte.
+
+**Trecho de divisa**, nos dois sentidos: pressão = ignição do lado de origem × propagação × (1 − eficácia do aceiro).
+
+**Consequência** = maior bem (valor × exposição) + 10% da soma dos demais.
+
+**Resposta** = recursos testados (30) + água (25) + pessoas treinadas (25) + tempo (20). Equipamento sem teste aprovado vale zero.
+
+## 3. Combinação por matriz
+
+**Perigo** (linha: ignição; coluna: propagação)
+
+| I \ P | Baixo | Moderado | Alto | Crítico |
+| --- | --- | --- | --- | --- |
+| **Baixo** | Baixo | Baixo | Moderado | Alto |
+| **Moderado** | Baixo | Moderado | Alto | Alto |
+| **Alto** | Moderado | Alto | Alto | Crítico |
+| **Crítico** | Moderado | Alto | Crítico | Crítico |
+
+**Risco** (linha: perigo; coluna: consequência)
+
+| Perigo \ C | Baixo | Moderado | Alto | Crítico |
+| --- | --- | --- | --- | --- |
+| **Baixo** | Baixo | Baixo | Moderado | Moderado |
+| **Moderado** | Baixo | Moderado | Alto | Alto |
+| **Alto** | Moderado | Alto | Alto | Crítico |
+| **Crítico** | Moderado | Alto | Crítico | Crítico |
+
+Resposta de 70 ou mais reduz **um** nível, nunca de "Crítico" nem com gatilho ativo.
+
+## 4. Gatilhos (a média não esconde)
+
+| | Situação | Nível mínimo |
+| --- | --- | --- |
+| G1 | Pessoas sem segunda saída junto a combustível contínuo | Crítico |
+| G2 | Combustível, GLP ou defensivo sem faixa limpa | Alto |
+| G3 | Combustível alto e contínuo nos dois lados da divisa, sem barreira eficaz | Alto |
+| G4 | Vizinho com propagação crítica, mesmo havendo aceiro | Moderado |
+
+O G4 nasceu do exemplo abaixo: sem ele, o plano de ação levava o talhão a "Baixo" em plena seca, com um vizinho crítico do outro lado da cerca.
+
+## 5. Exemplo completo, pior período da seca
+Pasto alto, declive de 10 a 20%, exposto ao vento, com galpão de máquinas, cerca e uma APP. Do outro lado da divisa, vegetação mais alta e uma rodovia. Aceiro de 3 m, parcialmente limpo e com falhas. *Situação fictícia.*
+
+**Trecho de divisa (fogo que entra)**
+1. Ignição no vizinho: rodovia 0,45 e histórico 0,35 → 1 − (0,55 × 0,65) = **64,3**
+2. Propagação no vizinho: (0,5×0,85 + 0,3×0,9 + 0,2×0,5) = 0,795 × 1,15 × 1,2 = 1,097 → teto **100**
+3. Aceiro: 3 m ÷ 1,5 m = 2 → 0,35 × 0,5 (limpeza) × 0,6 (falhas) = **10,5% de eficácia**
+4. Pressão: 0,643 × 100 × 0,895 = **57,5**. No sentido contrário, o fogo que sai: 30,5
+
+**Talhão**
+1. Fonte "divisa": 0,6 × 0,575 = 0,345
+2. **I** = 1 − (0,85 rede elétrica × 0,70 máquinas × 0,655 divisa) = **61,0, Alto**
+3. **P** = (0,5×0,6 + 0,3×0,7 + 0,2×0,5) = 0,61 × 1,15 × 1,2 = **84,2, Crítico**
+4. **C** = APP 60 + 10% × (galpão 45,5 + cerca 30) = **67,6, Alto**
+5. **R** = 0 (equipamento não ligou) + 12,5 + 0 + 10 = **22,5**
+6. Perigo: Alto × Crítico = Crítico. Risco: Crítico × Alto = **CRÍTICO**, com G3 e G4 ativos
+
+**Três cenários**
+
+| | I | P | C | R | Pressão da divisa | Nível |
+| --- | --- | --- | --- | --- | --- | --- |
+| Hoje (transição) | 28,4 | 42,1 | 67,6 | 22,5 | 18,9 | **Alto** (G3) |
+| Pior da seca | 61,0 | 84,2 | 67,6 | 22,5 | 57,5 | **Crítico** |
+| Pior da seca, depois do plano | 22,3 | 43,5 | 44,1 | 90,0 | 12,8 | **Moderado** (G4) |
+
+O plano do exemplo: rebaixar o pasto, alargar o aceiro para 10 m limpos e contínuos, cuidar da rede e das máquinas, limpar ao redor do galpão, testar equipamentos e treinar pessoas. Para sair de "Moderado", é preciso agir **com o vizinho**.
+
+## 6. Dado ausente e confiança
+- Falta de qualquer campo do cálculo → **"Não verificado"**, em cinza. Nunca "Baixo".
+- "Não existe aceiro" (vistoriado) é diferente de "aceiro não verificado".
+- Confiança (0–100%) = completude (60) + idade dos dados (20) + origem (20: medido em campo > drone > satélite > relato). Abaixo de 70%, o relatório sai como **preliminar**. Esta parte ainda não está no cálculo de referência.
+
+## 7. Nível da fazenda
+Mostrar sempre juntos: o pior talhão com pessoas, o pior talhão em geral e a distribuição por área. Nunca só a média.
+
+## 8. Perigo diário
+**Mudança em relação ao prompt:** começar pelo **risco de fogo do INPE**, que foi testado, tem célula de ~1 km e previsão. A FMA+ fica para depois, porque o artigo original não abriu e a calibração publicada é do Paraná.
+
+## 9. O que o método não faz
+Não prevê hora de chegada nem velocidade do fogo, não substitui avaliação profissional e ainda não foi comparado a incêndios reais. No piloto, comparar com o histórico das fazendas e com a opinião independente de um especialista.
+
+## 10. Propriedades testadas
+Melhorar uma medida nunca aumentou o risco em 20 mil combinações aleatórias. Também testados: dado ausente, saída única, equipamento reprovado, cana colhida × madura e limites de porte (3,9 / 4 / 4,1 / 15 / 15,1 módulos).
+
+```bash
+node --test florestal/ferramentas/calculo-referencia.test.mjs florestal/ferramentas/cana-cfa16.test.mjs
+```

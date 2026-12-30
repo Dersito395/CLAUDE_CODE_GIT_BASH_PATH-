@@ -1,0 +1,77 @@
+{
+  "versao": "0.1-proposta",
+  "status": "A VALIDAR",
+  "aviso": "Pesos e faixas propostos pela equipe do projeto (opinião técnica inicial). Não vêm de norma nem de calibração em campo. Validar com especialista e recalibrar no piloto.",
+  "classes": [
+    { "ate": 24, "nivel": "Baixo" }, { "ate": 49, "nivel": "Moderado" },
+    { "ate": 74, "nivel": "Alto" }, { "ate": 100, "nivel": "Crítico" }
+  ],
+  "ignicao": {
+    "descricao": "I = 100 × [1 − Π(1 − força × controle)] × receptividade. Fontes se somam sem passar de 100, e uma fonte forte não é diluída pelas fracas.",
+    "forca": {
+      "rodovia": 0.45, "estrada_publica": 0.3, "ferrovia": 0.35, "rede_eletrica": 0.25,
+      "divisa_urbana": 0.45, "maquinas": 0.3, "queima_lixo": 0.4, "pesca_acampamento": 0.25,
+      "historico_5_anos": 0.35, "raio": 0.05
+    },
+    "controle": { "nenhum": 1, "parcial": 0.6, "bom": 0.3 },
+    "receptividade": { "verde": 0.3, "transicao": 0.6, "seco": 0.85, "muito_seco": 1 },
+    "transmissaoDivisa": 0.6
+  },
+  "propagacao": {
+    "descricao": "P = 100 × continuidade × (0,5 carga + 0,3 altura + 0,2 vertical) × secura × declive × vento, com teto em 100.",
+    "pesos": { "carga": 0.5, "altura": 0.3, "vertical": 0.2 },
+    "carga": { "muito_baixa": 0.15, "baixa": 0.35, "media": 0.6, "alta": 0.85, "muito_alta": 1 },
+    "cargaFaixasTha": { "muito_baixa": "até 2", "baixa": "2 a 5", "media": "5 a 10", "alta": "10 a 20", "muito_alta": "acima de 20" },
+    "altura": { "ate_20cm": 0.15, "20_50cm": 0.4, "50_100cm": 0.7, "1_2m": 0.9, "acima_2m": 1 },
+    "vertical": { "sem_escada": 0.1, "parcial": 0.5, "completa": 1 },
+    "continuidade": { "isolada": 0.2, "falhada": 0.5, "quase_continua": 0.8, "continua": 1 },
+    "secura": { "verde": 0.2, "transicao": 0.5, "seco": 0.85, "muito_seco": 1 },
+    "declive": { "ate_10": 1, "10_20": 1.15, "20_40": 1.35, "acima_40": 1.6 },
+    "vento": { "protegido": 0.9, "normal": 1, "exposto": 1.2 }
+  },
+  "aceiro": {
+    "descricao": "Eficácia = tabela(largura mínima ÷ altura do combustível mais alto) × limpeza × continuidade. Teto de 0,8: fagulhas podem pular qualquer aceiro.",
+    "razaoLarguraAltura": [
+      { "ate": 0.99, "eficacia": 0.1 }, { "ate": 2.99, "eficacia": 0.35 },
+      { "ate": 5.99, "eficacia": 0.6 }, { "ate": 999999, "eficacia": 0.8 }
+    ],
+    "limpeza": { "limpo": 1, "parcial": 0.5, "sujo": 0.15 },
+    "continuidade": { "sem_interrupcao": 1, "poucas_falhas": 0.6, "interrompido": 0.2 }
+  },
+  "consequencia": {
+    "descricao": "Por bem: valor × exposição. C = maior bem + 10% da soma dos demais, com teto em 100.",
+    "valor": {
+      "moradia": 100, "trabalhadores": 90, "combustivel_glp": 85, "animais_confinados": 75, "galpao_maquinas": 70,
+      "silo_armazem": 65, "app_reserva": 60, "cultura_perene": 60, "cana": 45, "irrigacao_energia": 50, "graos": 40, "pasto_cerca": 30
+    },
+    "exposicao": { "protegido": 0.3, "parcial": 0.65, "exposto": 1 },
+    "fracaoDemais": 0.1
+  },
+  "resposta": {
+    "descricao": "R = recursos testados (30) + água (25) + pessoas treinadas (25) + tempo de chegada (20). Equipamento sem teste aprovado vale zero.",
+    "pesos": { "recursos": 30, "agua": 25, "pessoas": 25, "tempo": 20 },
+    "nivel": { "nenhum": 0, "parcial": 0.5, "adequado": 1 },
+    "minimoParaReduzir": 70
+  },
+  "matrizPerigo": {
+    "descricao": "Linha = ignição; coluna = propagação.",
+    "Baixo": ["Baixo", "Baixo", "Moderado", "Alto"],
+    "Moderado": ["Baixo", "Moderado", "Alto", "Alto"],
+    "Alto": ["Moderado", "Alto", "Alto", "Crítico"],
+    "Crítico": ["Moderado", "Alto", "Crítico", "Crítico"]
+  },
+  "matrizRisco": {
+    "descricao": "Linha = perigo; coluna = consequência.",
+    "Baixo": ["Baixo", "Baixo", "Moderado", "Moderado"],
+    "Moderado": ["Baixo", "Moderado", "Alto", "Alto"],
+    "Alto": ["Moderado", "Alto", "Alto", "Crítico"],
+    "Crítico": ["Moderado", "Alto", "Crítico", "Crítico"]
+  },
+  "gatilhos": [
+    { "id": "G1", "titulo": "Pessoas sem segunda saída junto a combustível contínuo", "nivelMinimo": "Crítico" },
+    { "id": "G2", "titulo": "Combustível, GLP ou defensivo sem faixa limpa", "nivelMinimo": "Alto" },
+    { "id": "G3", "titulo": "Divisa com combustível alto e contínuo dos dois lados e sem barreira eficaz", "nivelMinimo": "Alto" },
+    { "id": "G4", "titulo": "Vizinho com propagação crítica: fagulhas podem pular qualquer aceiro", "nivelMinimo": "Moderado" }
+  ],
+  "confianca": { "minimaParaRelatorioFinal": 70 }
+}

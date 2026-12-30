@@ -94,3 +94,10 @@ painel de conformidade colorido, relatório em PDF e envio pelo WhatsApp.
 
 Endereço com GitHub Pages: `https://<usuario>.github.io/<repo>/diagnostico/`. Detalhes em
 `diagnostico/README.md` e `diagnostico/docs/ARQUITETURA.md`.
+
+---
+
+# Fire Command Florestal (`florestal/`)
+
+App de vistoria de risco de incêndio em fazendas (PWA, funciona sem internet). Fase 1: coleta em campo. Uso, limites e testes
+em `florestal/README.md`; metodologia, normas, fontes, arquitetura e decisões em `florestal/docs/`.

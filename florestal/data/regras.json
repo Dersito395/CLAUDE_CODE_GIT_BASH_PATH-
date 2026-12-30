@@ -1,0 +1,748 @@
+{
+ "versao": "0.2-rascunho",
+ "atualizadoEm": "2026-12-30",
+ "aviso": "Níveis de conferência: A = texto oficial lido; B = visto em resumo de busca; C = só referência. Mesmo no nível A, a regra segue A VALIDAR até a aprovação do especialista.",
+ "porte": {
+  "fonte": "COMIF-3",
+  "item": "art. 4º, I a III",
+  "status": "A VALIDAR",
+  "unidade": "módulos fiscais",
+  "pequenaAte": 4,
+  "mediaAte": 15,
+  "prazoAdequacao": "2027-09-01",
+  "itemPrazo": "art. 3º: até 2 anos da publicação (01/09/2025)",
+  "nota": "O texto diz 'até quatro' (pequena) e 'de quatro até quinze' (média): 4,0 exatos cabem nas duas. O app trata como pequena e avisa."
+ },
+ "modulosFiscais": {
+  "arquivo": "data/modulos-fiscais.json"
+ },
+ "fontes": [
+  {
+   "id": "COMIF-3",
+   "sigla": "Res. COMIF 3/2025",
+   "titulo": "Medidas preventivas mínimas em imóveis rurais, por porte",
+   "nivelConferencia": "A",
+   "pendencia": "Lido o texto original do DOU de 01/09/2025. Conferir se há retificação posterior (o site do MMA publica versão 'com retificação').",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "COMIF-2",
+   "sigla": "Res. COMIF 2/2025",
+   "titulo": "Conteúdo de PMIF e PPCIF",
+   "nivelConferencia": "A",
+   "pendencia": "Lida a versão com a retificação de 20/10/2025 (art. 40).",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "DEC-12189",
+   "sigla": "Decreto 12.189/2024",
+   "titulo": "Altera o Decreto 6.514/2008 (infrações e multas)",
+   "nivelConferencia": "B",
+   "pendencia": "Fontes divergem no valor: ler art. 58-C consolidado",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "LEI-12651",
+   "sigla": "Lei 12.651/2012",
+   "titulo": "Código Florestal (APP, Reserva Legal, art. 38)",
+   "nivelConferencia": "B",
+   "pendencia": "Ler o art. 38",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "CFA-16",
+   "sigla": "Portaria CFA 16/2017 (SP)",
+   "titulo": "Critérios para incêndio em canavial de autoria desconhecida",
+   "nivelConferencia": "A",
+   "pendencia": "Texto e Anexo A lidos. Confirmar se segue em vigor após a Res. SEMIL 21/2024.",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "SEMIL-21",
+   "sigla": "Res. SEMIL 21/2024 (SP)",
+   "titulo": "Autuação por uso do fogo: dolo ou culpa e nexo causal",
+   "nivelConferencia": "A",
+   "pendencia": "Texto lido (DOE 29/02/2024).",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "IT-17",
+   "sigla": "IT 17/2025 CBPMESP, Anexo G",
+   "titulo": "Formação de brigada de incêndio florestal",
+   "nivelConferencia": "B",
+   "pendencia": "Ler o Anexo G",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "NR-31",
+   "sigla": "NR-31 e NR-6",
+   "titulo": "Segurança no trabalho rural e EPI",
+   "nivelConferencia": "C",
+   "pendencia": "Localizar os itens aplicáveis",
+   "status": "A VALIDAR"
+  },
+  {
+   "id": "TEC",
+   "sigla": "Recomendação técnica Fire Command",
+   "titulo": "Boa prática, sem força de lei",
+   "nivelConferencia": "-",
+   "pendencia": "Aprovação do especialista",
+   "status": "A VALIDAR"
+  }
+ ],
+ "regras": [
+  {
+   "id": "COM-01",
+   "titulo": "Uso do fogo só com autorização",
+   "pergunta": "Qualquer uso do fogo tem autorização prévia e formal do órgão ambiental?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, I",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": false,
+   "explicacao": "Queimar sem autorização é proibido.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-02",
+   "titulo": "Comunicação e alerta",
+   "pergunta": "Existe um meio rápido de acionar vizinhos, brigadas, Bombeiros e Defesa Civil?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, II",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": true,
+   "explicacao": "Pode ser um grupo de mensagens, desde que funcione onde não há sinal.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-03",
+   "titulo": "Treinamento e responsável definido",
+   "pergunta": "Proprietário e funcionários foram treinados por entidade credenciada, e há um responsável (ponto focal) definido?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, III",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": true,
+   "explicacao": "A norma pede as duas coisas: treinamento e uma pessoa de referência na fazenda.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-04",
+   "titulo": "Aceiros e fragmentação do combustível",
+   "pergunta": "Há aceiros ou outra fragmentação do combustível, com orientação técnica e autorização ambiental quando exigida?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, IV",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ],
+    "pequenaSoEmAreaDeRisco": true
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "A norma não fixa largura. A forma de autorização do aceiro sem fogo precisa ser confirmada com o órgão ambiental.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-05",
+   "titulo": "Quantidade mínima de equipamentos",
+   "pergunta": "Os equipamentos para prevenção e combate estão no imóvel ou em local de rápido acesso?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, V",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ],
+    "pequenaSoEmAreaDeRisco": true
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "A norma não fixa quantidades: elas vêm do PMIF ou PPCIF (art. 13).",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-06",
+   "titulo": "Adesão a monitoramento e alerta",
+   "pergunta": "O imóvel aderiu a um sistema de monitoramento e alerta de incêndios?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, VI",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ],
+    "pequenaSoEmAreaDeRisco": true
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Adesão a mecanismo existente. É diferente da vigilância própria (inciso IX).",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-07",
+   "titulo": "Veículo com água",
+   "pergunta": "Há veículo terrestre para transportar e lançar água?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, VII",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Pode ser compartilhado entre vizinhos (art. 9º).",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-08",
+   "titulo": "Plano (PMIF ou PPCIF)",
+   "pergunta": "O imóvel tem PMIF ou PPCIF?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, VIII; art. 4º, III e § 4º; art. 6º",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ],
+    "obrigatoriaSe": [
+     "afetadoPorIncendio",
+     "areaPrioritaria",
+     "usaFogoNaPrevencao"
+    ]
+   },
+   "prioridade": "proximo_ciclo",
+   "vidaEmRisco": false,
+   "explicacao": "Passa a ser obrigatório se o imóvel foi afetado por incêndio, está em área prioritária ou usa fogo na prevenção.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-09",
+   "titulo": "Vigilância das áreas críticas",
+   "pergunta": "As áreas críticas têm vigilância (ronda, câmera, torre ou plataforma)?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, IX",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Fogo visto cedo é fogo pequeno.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-10",
+   "titulo": "Recomendações dos processos",
+   "pergunta": "As recomendações das aprovações e autorizações foram cumpridas?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, X",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "proximo_ciclo",
+   "vidaEmRisco": false,
+   "explicacao": "Vale para planos aprovados e autorizações de uso do fogo.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-11",
+   "titulo": "Educação e sensibilização",
+   "pergunta": "Há ações de educação para funcionários e comunidade?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, XI",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Boa parte das ignições vem de descuido.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-12",
+   "titulo": "Apoio quando solicitado",
+   "pergunta": "A fazenda presta apoio, dentro do possível, quando solicitada?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, XII",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "melhoria",
+   "vidaEmRisco": false,
+   "explicacao": "Inclui o próprio imóvel e o entorno.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-13",
+   "titulo": "Manutenção de máquinas",
+   "pergunta": "As máquinas têm manutenção periódica conforme o fabricante?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, XIII",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Palha acumulada e rolamento quente iniciam incêndios.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-14",
+   "titulo": "Mapa de risco",
+   "pergunta": "Há mapa de risco e propagação com relevo, vegetação, histórico e uso do solo, e as medidas seguem esse mapa?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, XIV",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "É o que este diagnóstico produz.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-15",
+   "titulo": "Aeronave",
+   "pergunta": "Há acesso a aeronave para lançamento de água?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, XV; art. 4º, III",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "melhoria",
+   "vidaEmRisco": false,
+   "explicacao": "A norma trata como desejável.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-16",
+   "titulo": "Reservatório e bomba",
+   "pergunta": "Há reservatório e bomba para abastecer veículos?",
+   "fonte": "COMIF-3",
+   "item": "art. 2º, XVI; art. 4º, III",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "A norma trata como desejável; tecnicamente é decisivo na seca.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-17",
+   "titulo": "Avisar vizinhos",
+   "pergunta": "Os vizinhos são avisados das atividades preventivas, em especial do uso do fogo?",
+   "fonte": "COMIF-3",
+   "item": "art. 8º",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": false,
+   "explicacao": "Fumaça sem aviso vira alarme falso, ou atraso no alarme verdadeiro.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-18",
+   "titulo": "Equipe própria ou acordo",
+   "pergunta": "Há pessoal treinado e equipado, ou acordo com quem tenha?",
+   "fonte": "COMIF-3",
+   "item": "art. 10",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": true,
+   "explicacao": "Sindicato, cooperativa ou associação podem atender.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-19",
+   "titulo": "EPI completo",
+   "pergunta": "Todos que atuam têm EPI completo?",
+   "fonte": "COMIF-3",
+   "item": "art. 11",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": true,
+   "explicacao": "Roupa sintética derrete na pele.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "COM-20",
+   "titulo": "Comprovar o aviso imediato",
+   "pergunta": "Existe rotina para registrar que o incêndio foi comunicado imediatamente aos Bombeiros, à Defesa Civil ou à brigada?",
+   "fonte": "COMIF-2",
+   "item": "art. 32, VI",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": false,
+   "explicacao": "A norma pede comprovação: guarde hora, número e print.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "CAN-01",
+   "titulo": "Critérios da cana",
+   "pergunta": "Os 14 critérios têm evidências fotográficas datadas?",
+   "fonte": "CFA-16",
+   "item": "art. 4º e Anexo A",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ],
+    "culturas": [
+     "cana"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Em incêndio de autoria desconhecida, soma abaixo de 16 pontos estabelece nexo causal por omissão.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true
+  },
+  {
+   "id": "AMB-01",
+   "titulo": "Aceiro em APP, Reserva Legal ou mata nativa",
+   "pergunta": "A abertura do aceiro tem orientação técnica e, se preciso, autorização ambiental?",
+   "fonte": "LEI-12651",
+   "tipo": "OBRIGATORIA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ],
+    "temAreaProtegida": true
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": false,
+   "explicacao": "Abrir aceiro em área protegida sem autorização pode gerar outra infração.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "BRI-01",
+   "titulo": "Brigada formada conforme a IT 17",
+   "pergunta": "A formação da brigada seguiu o conteúdo do Anexo G da IT 17?",
+   "fonte": "IT-17",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "proximo_ciclo",
+   "vidaEmRisco": false,
+   "explicacao": "Padroniza o treinamento com o Corpo de Bombeiros.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "TEC-01",
+   "titulo": "Duas saídas independentes",
+   "pergunta": "Moradores e trabalhadores têm duas saídas independentes e livres?",
+   "fonte": "TEC",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": true,
+   "explicacao": "Se o fogo fechar uma saída, a outra salva vidas.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "TEC-02",
+   "titulo": "Faixa limpa ao redor das casas e galpões",
+   "pergunta": "Há faixa sem vegetação seca ao redor das construções?",
+   "fonte": "TEC",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": true,
+   "explicacao": "Fagulhas acendem folhas secas junto às paredes.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "TEC-03",
+   "titulo": "Faixa limpa em tanque de combustível, GLP e defensivos",
+   "pergunta": "Os depósitos estão afastados de vegetação e sinalizados?",
+   "fonte": "TEC",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "imediato",
+   "vidaEmRisco": true,
+   "explicacao": "Um incêndio de pasto vira explosão ou contaminação.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "TEC-04",
+   "titulo": "Água disponível na seca",
+   "pergunta": "Há água com volume e acesso para abastecimento em agosto e setembro?",
+   "fonte": "TEC",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Açude cheio em março pode estar seco em setembro.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "TEC-05",
+   "titulo": "Acesso para caminhão dos bombeiros",
+   "pergunta": "Porteiras, pontes e estradas permitem a entrada de caminhão?",
+   "fonte": "TEC",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": true,
+   "explicacao": "Se o caminhão não passa, a ajuda não chega.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "TEC-06",
+   "titulo": "Acordo com vizinhos",
+   "pergunta": "Há contatos e combinado de ajuda mútua com os vizinhos?",
+   "fonte": "TEC",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "A maior parte da defesa da divisa depende dos dois lados.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  },
+  {
+   "id": "TEC-07",
+   "titulo": "Parada de máquinas em dia crítico",
+   "pergunta": "Existe regra para parar ou reforçar cuidados na colheita em dia crítico?",
+   "fonte": "TEC",
+   "tipo": "RECOMENDADA",
+   "condicao": {
+    "portes": [
+     "pequena",
+     "media",
+     "grande"
+    ]
+   },
+   "prioridade": "antes_da_seca",
+   "vidaEmRisco": false,
+   "explicacao": "Palha seca, vento e máquina quente formam a combinação típica.",
+   "evidencia": "foto ou documento com data",
+   "status": "A VALIDAR",
+   "verificadoEm": null,
+   "ativa": true,
+   "item": null
+  }
+ ]
+}

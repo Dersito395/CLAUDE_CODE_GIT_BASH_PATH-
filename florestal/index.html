@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Fire Command Florestal</title>
+<meta name="theme-color" content="#1F4D3A" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="FC Florestal" />
+<meta name="robots" content="noindex" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="img/icon-192.png" type="image/png" />
+<link rel="apple-touch-icon" href="img/icon-192.png" />
+<link rel="stylesheet" href="lib/leaflet.css" />
+<link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+<div id="alarme" role="alert" hidden></div>
+<main id="app"><p class="carregando">Carregando…</p></main>
+<div id="folha"></div>
+<div id="toast" role="status"></div>
+<script src="lib/leaflet.js"></script>
+<script src="lib/geotiff.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
