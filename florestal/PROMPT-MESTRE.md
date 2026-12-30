@@ -2,13 +2,7 @@
 
 **Como usar:** abra uma sessão nova do Claude Code neste repositório e cole tudo o que está entre `INÍCIO DO PROMPT` e `FIM DO PROMPT`. O prompt trabalha por fases e para ao fim de cada uma para você aprovar.
 
-**Antes da Fase 1, tenha em mãos** (os PDFs podem ser anexados à conversa):
-
-1. Resolução COMIF nº 3/2025 com retificação, e nº 2/2025 (site do MMA)
-2. Portaria CFA nº 16/2017 e Resolução SEMIL nº 21/2024 (critérios para canaviais em SP)
-3. IT 17/2025 do CBPMESP, Anexo G (brigada de incêndio florestal)
-4. Guia de prevenção de incêndios da SAA/SEMIL (2026)
-5. Uma fazenda real para o piloto, com o arquivo do perímetro (KML ou CAR)
+**Situação em 30/12/2026:** a Fase 0 está feita. Leia `docs/` (NORMAS, METODOLOGIA, FONTES, ARQUITETURA, DECISOES) antes de continuar. Ainda faltam a IT 17/2025 (Anexo G), o Decreto 6.514/2008 consolidado e uma fazenda real para o piloto.
 
 ---
 
@@ -67,16 +61,16 @@ O que é novo e exige projeto cuidadoso: mapa georreferenciado offline, geometri
 
 # BASE LEGAL E TÉCNICA
 
-Monte `florestal/data/regras.json` a partir da tabela. O nível indica o quanto já foi conferido: **B** = visto em resumos de busca, falta ler o texto oficial; **C** = apenas referência a pesquisar. Nenhum item foi lido na íntegra, portanto **todos começam `A VALIDAR`**. Se o acesso a um site for negado, peça o PDF a mim em vez de seguir de memória.
+Monte `florestal/data/regras.json` a partir da tabela. O nível indica o quanto já foi conferido: **A** = texto lido (resumo em `docs/NORMAS.md`); **B** = visto em resumos de busca, falta ler o texto oficial; **C** = apenas referência a pesquisar. **Todos começam `A VALIDAR`**, inclusive os lidos, até a aprovação do especialista. Se o acesso a um site for negado, peça o PDF a mim em vez de seguir de memória.
 
 | Fonte | Uso na plataforma | Nível |
 | --- | --- | --- |
 | **Lei 14.944/2024**, Política Nacional de Manejo Integrado do Fogo | Conceitos, uso autorizado do fogo, responsabilidades | B |
-| **Resolução COMIF nº 3/2025** (DOU 01/09/2025) | Medidas preventivas mínimas em imóveis rurais, por porte. **Módulo central de conformidade** | B |
-| **Resolução COMIF nº 2/2025** | Conteúdo de PMIF e PPCIF | B |
+| **Resolução COMIF nº 3/2025** (DOU 01/09/2025) | Medidas preventivas mínimas em imóveis rurais, por porte. **Módulo central de conformidade** | A |
+| **Resolução COMIF nº 2/2025** | Conteúdo de PMIF e PPCIF | A |
 | **Decreto 12.189/2024**, altera o Decreto 6.514/2008 | Multas, inclusive por não adotar prevenção. As fontes divergem nos valores: só exibir valor após leitura do texto consolidado | B |
 | **Lei 12.651/2012**, Código Florestal, art. 38 | APP, Reserva Legal, uso do fogo e nexo causal | B |
-| **Portaria CFA nº 16/2017** e **Resolução SEMIL nº 21/2024** (SP) | Critérios pontuados para incêndio em canavial de autoria desconhecida | B |
+| **Portaria CFA nº 16/2017** e **Resolução SEMIL nº 21/2024** (SP) | Critérios pontuados para incêndio em canavial de autoria desconhecida | A |
 | **Lei SP 11.241/2002** e **Decreto SP 47.700/2003** | Queima da palha da cana | B |
 | **IT 17/2025 CBPMESP, Anexo G** | Formação de brigada de incêndio florestal | B |
 | Guias de prevenção SEMIL, SAA e CBPMESP; Operação SP Sem Fogo | Calendário, orientações, fases do ano | B |
@@ -87,13 +81,16 @@ Monte `florestal/data/regras.json` a partir da tabela. O nível indica o quanto 
 | Legislação municipal de queimadas e aceiros | Varia: cadastro por município | C |
 | IBHS/FEMA e Univ. da Califórnia (UC ANR) para fazendas; NFPA 1140; Firewise; FireSmart; CFA/AFAC (Austrália); ICNF e projeto Condomínio de Aldeia (Portugal) | Boas práticas, sempre como **recomendação**, nunca como exigência no Brasil | C |
 
-**Conformidade COMIF 3/2025, conforme resumos (confirmar inciso por inciso):**
+**Conformidade COMIF 3/2025 (texto lido):**
 
-- Até 4 módulos fiscais: incisos I a III; os incisos IV a VI quando em área de risco definida pelo órgão ambiental.
-- Acima de 4 até 15: incisos I a VI.
-- Acima de 15: incisos I a VII e IX a XIV; VIII, XV e XVI desejáveis. As fontes divergem quanto à obrigatoriedade de PMIF/PPCIF (inciso VIII).
-- Prazo de adequação de até 2 anos da publicação, ou seja, **por volta de 1º/09/2027**. Notificação prévia com 30 dias para corrigir.
-- Admite compartilhar equipamentos, brigadistas e estrutura entre vizinhos, associações e cooperativas.
+- Até 4 módulos fiscais: incisos I a III; IV a VI se em área de risco definida pelo órgão ambiental.
+- De 4 a 15: incisos I a VI.
+- Acima de 15: incisos I a VII e IX a XIV; VIII, XV e XVI desejados.
+- PMIF ou PPCIF é necessário em qualquer porte se o imóvel foi afetado por incêndio, está em área prioritária ou usa fogo na prevenção (art. 6º).
+- Prazo: **01/09/2027**. Notificação prévia, com 30 dias para corrigir.
+- A atenuante só vale com medidas comprovadas e previstas em plano aprovado. O app deve gerar a base do PMIF/PPCIF, não só o laudo.
+- A norma não fixa largura de aceiro nem quantidade de equipamentos.
+- Admite compartilhar equipamentos e equipes entre vizinhos, associações, cooperativas e sindicatos.
 
 O app calcula o porte (área ÷ módulo fiscal do município, tabela do INCRA), mostra o checklist aplicável, a evidência de cada item e a contagem regressiva do prazo.
 
@@ -179,7 +176,7 @@ E, em separado, a **Capacidade de Resposta (R)**: recursos testados, água, pess
 
 **7. Grau de confiança (0–100%)**, por completude, idade e origem dos dados. Abaixo de um mínimo, o PDF sai como "preliminar".
 
-**8. Módulo cana:** simulador dos critérios da Portaria CFA 16/2017, com evidências fotográficas datadas, depois de confirmada a vigência e transcrita a tabela oficial. Sem prometer defesa em autuação.
+**8. Módulo cana:** simulador dos critérios da Portaria CFA 16/2017, com evidências fotográficas datadas, com a tabela já transcrita em `data/cana-cfa16.json`, depois de confirmada a vigência. Inclui registro rápido das provas do combate. Sem prometer defesa em autuação.
 
 # PLANO DE AÇÃO
 
@@ -274,13 +271,12 @@ Automatize os cálculos e verifique as telas no navegador, em tamanho de celular
 
 ## Notas da pesquisa (30/12/2026)
 
-As informações normativas vieram de **resumos de busca**; os sites oficiais não abriram na sessão em que este prompt foi escrito. Confira os textos antes de usar com clientes.
+COMIF 2 e 3, CFA 16 e SEMIL 21 foram lidas depois, nos PDFs. As demais informações normativas vieram de **resumos de busca**: confira os textos antes de usar com clientes.
 
 **Divergências e lacunas**
 
 - Decreto 12.189/2024: notícia da Agência Gov cita multa de R$ 5 mil a R$ 10 milhões por falta de prevenção; trecho atribuído ao decreto traz R$ 10 mil a R$ 50 milhões. Conferir art. 58-C do Decreto 6.514/2008.
-- COMIF 3/2025: fontes divergem sobre PMIF/PPCIF ser obrigatório para grandes imóveis.
-- Portaria CFA 16/2017: vigência e tabela de pontos em 2026 não confirmadas.
+- Portaria CFA 16/2017: texto lido; falta confirmar a vigência após a SEMIL 21/2024.
 - Não foi encontrada IT do CBPMESP específica para aceiros ou incêndio florestal; a mais próxima é a IT 17, Anexo G.
 - Equação e classes da FMA+ não puderam ser lidas no original.
 

@@ -107,5 +107,5 @@ Não prevê hora de chegada nem velocidade do fogo, não substitui avaliação p
 Melhorar uma medida nunca aumentou o risco em 20 mil combinações aleatórias. Também testados: dado ausente, saída única, equipamento reprovado, cana colhida × madura e limites de porte (3,9 / 4 / 4,1 / 15 / 15,1 módulos).
 
 ```bash
-node --test florestal/ferramentas/calculo-referencia.test.mjs
+node --test florestal/ferramentas/calculo-referencia.test.mjs florestal/ferramentas/cana-cfa16.test.mjs
 ```

@@ -23,7 +23,7 @@ Testes feitos em 30/12/2026, por requisição direta. Ponto de teste: 22,40° S,
 | **INMET** | Rede desta sessão não permite; não testado | Usar umidade e chuva do INPE; testar depois |
 | **Open-Meteo** | Não testado. Segundo os termos, o plano gratuito é **só para uso não comercial** | Não usar sem assinar plano |
 | **DataGEO-SP, IBGE, ICMBio, OpenStreetMap** | Rede não permite; não testados | Fase 5 |
-| **Textos legais** (MMA, Planalto, Alesp, UDOP, Unicamp) | Rede não permite | PDFs enviados por você |
+| **Textos legais** | Rede não permite | Lidos nos PDFs enviados: ver `NORMAS.md` |
 | **Google Maps** | Decisão: não armazenar imagens | Só link "abrir no mapa" |
 
 ## Licenças

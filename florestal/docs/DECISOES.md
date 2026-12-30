@@ -10,22 +10,26 @@
 | Sincronização por item | O modelo atual sobrescreve sem avisar |
 | Mapas no IndexedDB | O cache pode ser apagado por outro app do site |
 | Gatilho G4 (vizinho crítico) | O exemplo mostrou resultado otimista demais |
+| Registro rápido de ocorrência, com provas do combate | Sem ele, canavial isolado não alcança 16 pontos na CFA 16 |
 | Cálculo de referência com testes, sem telas | Evitar números errados na metodologia |
 
 ## Falta você validar ou enviar
 
-**Documentos em PDF** (em ordem de impacto)
-1. Resolução COMIF nº 3/2025 **com retificação**: define o módulo de conformidade
-2. Portaria CFA nº 16/2017 e Resolução SEMIL nº 21/2024
-3. IT 17/2025, Anexo G
-4. Decreto 6.514/2008 consolidado, art. 58-A em diante
-5. Resolução COMIF nº 2/2025
-6. Tabela de módulos fiscais do INCRA para os municípios atendidos
+**Documentos**
+- Recebidos e lidos: COMIF 2 e 3/2025, Portaria CFA 16/2017, SEMIL 21/2024, módulos fiscais. Resumo em `NORMAS.md`
+- **IT 17/2025, Anexo G** (veio a IT 21, de extintores)
+- Decreto 6.514/2008 consolidado, art. 58-A em diante (multas)
+
+**Confirmar com a SEMIL ou a Polícia Ambiental**
+- A Portaria CFA 16/2017 continua em uso depois da SEMIL 21/2024?
+- Aceiro mecânico, sem fogo, precisa de autorização? Em que casos?
+- Quais municípios da região são "área de risco" ou "prioritária"?
+- Há retificação da COMIF 3/2025 posterior ao texto original de 01/09/2025?
 
 **Validação por especialista** (engenheiro florestal ou agrônomo com prática em incêndio)
 - Pesos e faixas de `data/risco.json`, em especial carga (t/ha), força das ignições e eficácia dos aceiros
 - As duas matrizes e os quatro gatilhos
-- As 19 regras de `data/regras.json`
+- As 30 regras de `data/regras.json`
 
 **Para o piloto**
 - Uma fazenda real com perímetro (KML, ou shapefile do CAR). **Não coloque o arquivo neste repositório, que é público**

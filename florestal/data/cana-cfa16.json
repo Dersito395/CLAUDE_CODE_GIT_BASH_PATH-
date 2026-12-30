@@ -1,0 +1,230 @@
+{
+ "fonte": "CFA-16",
+ "titulo": "Portaria CFA nº 16, de 01/09/2017, Anexo A (DOE 02/09/2017)",
+ "status": "A VALIDAR",
+ "minimoSemNexo": 16,
+ "aviso": "Simulação para organizar prevenção e provas. Não prevê decisão da autoridade ambiental.",
+ "lacunasDoTexto": [
+  "XII: não há pontuação entre 3 m e 15 m; o app usa 1 (a menor) e avisa.",
+  "XI: 15 m exatos não está em nenhuma faixa; o app usa 0.",
+  "II: 7 m exatos cabe em duas faixas; o app usa a que diz 'igual ou maior'.",
+  "XIII: abaixo de 3 m não há pontuação; o app usa 0.",
+  "V: sem ocorrência não está na tabela; o app usa 0."
+ ],
+ "criterios": [
+  {
+   "id": "I",
+   "titulo": "Aceiro de UC, APP, Reserva Legal e fragmento florestal",
+   "tipo": "aceiro",
+   "antesDoIncendio": true,
+   "soSeLindeiro": "areaProtegida",
+   "faixas": [
+    {
+     "min": 0,
+     "ate": 6,
+     "adequada": 1,
+     "inadequada": -2
+    },
+    {
+     "min": 6,
+     "ate": 10,
+     "adequada": 3,
+     "inadequada": -2
+    },
+    {
+     "min": 10,
+     "ate": null,
+     "adequada": 5,
+     "inadequada": 0
+    }
+   ]
+  },
+  {
+   "id": "II",
+   "titulo": "Aceiro de estrada, rodovia e via movimentada",
+   "tipo": "aceiro",
+   "antesDoIncendio": true,
+   "soSeLindeiro": "estrada",
+   "faixas": [
+    {
+     "min": 0,
+     "ate": 3,
+     "adequada": 1,
+     "inadequada": -2
+    },
+    {
+     "min": 3,
+     "ate": 7,
+     "adequada": 3,
+     "inadequada": -2
+    },
+    {
+     "min": 7,
+     "ate": null,
+     "adequada": 5,
+     "inadequada": 0
+    }
+   ]
+  },
+  {
+   "id": "III",
+   "titulo": "Combate ao incêndio",
+   "tipo": "situacao",
+   "antesDoIncendio": false,
+   "opcoes": {
+    "mais_de_uma_equipe": 5,
+    "indicios": 3,
+    "nao_ou_com_retardo": -1
+   }
+  },
+  {
+   "id": "IV",
+   "titulo": "Obstáculos ao acesso",
+   "tipo": "situacao",
+   "antesDoIncendio": true,
+   "opcoes": {
+    "existentes": 2,
+    "desnecessarios": 2,
+    "inexistentes": -2
+   }
+  },
+  {
+   "id": "V",
+   "titulo": "Recorrência em 2 anos",
+   "tipo": "situacao",
+   "antesDoIncendio": true,
+   "opcoes": {
+    "sem_ocorrencia": 0,
+    "autuada": -2,
+    "sem_nexo": 0,
+    "autuada_sem_transito": 0
+   }
+  },
+  {
+   "id": "VI",
+   "titulo": "Umidade relativa do ar",
+   "tipo": "situacao",
+   "antesDoIncendio": false,
+   "opcoes": {
+    "ate_25": 1,
+    "acima_25": 0
+   }
+  },
+  {
+   "id": "VII",
+   "titulo": "Plano de prevenção (monitoramento, pontos de observação, pontos críticos)",
+   "tipo": "situacao",
+   "antesDoIncendio": true,
+   "opcoes": {
+    "dois_ou_mais": 2,
+    "um": 1,
+    "nenhum": 0
+   }
+  },
+  {
+   "id": "VIII",
+   "titulo": "Plano de Apoio Mútuo (PAM)",
+   "tipo": "situacao",
+   "antesDoIncendio": true,
+   "opcoes": {
+    "operacionalizado": 3,
+    "nao_operacionalizado": 1,
+    "inexistente": 0
+   }
+  },
+  {
+   "id": "IX",
+   "titulo": "Origem do incêndio",
+   "tipo": "situacao",
+   "antesDoIncendio": false,
+   "opcoes": {
+    "fora": 3,
+    "nao_identificado": 0,
+    "na_propriedade": -1
+   }
+  },
+  {
+   "id": "X",
+   "titulo": "Altura do canavial",
+   "tipo": "situacao",
+   "antesDoIncendio": false,
+   "opcoes": {
+    "ate_1_5m": 3,
+    "acima_1_5m": 0
+   }
+  },
+  {
+   "id": "XI",
+   "titulo": "Aceiro de aglomeração residencial ou industrial",
+   "tipo": "aceiro",
+   "antesDoIncendio": true,
+   "soSeLindeiro": "aglomeracao",
+   "faixas": [
+    {
+     "min": 0,
+     "ate": 15.0001,
+     "adequada": 0,
+     "inadequada": -2
+    },
+    {
+     "min": 15.0001,
+     "ate": null,
+     "adequada": 3,
+     "inadequada": -2
+    }
+   ]
+  },
+  {
+   "id": "XII",
+   "titulo": "Aceiro de divisa de propriedade",
+   "tipo": "aceiro",
+   "antesDoIncendio": true,
+   "soSeLindeiro": null,
+   "faixas": [
+    {
+     "min": 0,
+     "ate": 15.0001,
+     "adequada": 1,
+     "inadequada": 0
+    },
+    {
+     "min": 15.0001,
+     "ate": null,
+     "adequada": 4,
+     "inadequada": 0
+    }
+   ]
+  },
+  {
+   "id": "XIII",
+   "titulo": "Aceiro de carreadores",
+   "tipo": "aceiro",
+   "antesDoIncendio": true,
+   "soSeLindeiro": null,
+   "faixas": [
+    {
+     "min": 0,
+     "ate": 3,
+     "adequada": 0,
+     "inadequada": 0
+    },
+    {
+     "min": 3,
+     "ate": null,
+     "adequada": 3,
+     "inadequada": 0
+    }
+   ]
+  },
+  {
+   "id": "XIV",
+   "titulo": "Protocolo Etanol Mais Verde",
+   "tipo": "situacao",
+   "antesDoIncendio": true,
+   "opcoes": {
+    "signatario": 1,
+    "nao_signatario": 0
+   }
+  }
+ ]
+}
