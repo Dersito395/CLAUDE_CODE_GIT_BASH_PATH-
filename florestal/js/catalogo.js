@@ -102,10 +102,13 @@ export const PODE_NAO_EXISTIR = ['recurso', 'agua'];
 export const ativas = (tipo, d) => TIPOS[tipo].perguntas.filter((p) => !p.se || p.se(d));
 export const respondida = (p, d) => { const v = d[p.id]; return v !== undefined && v !== null && v !== '' && (p.tipo !== 'fontes' || Object.entries(v).every(fonteOk)); };
 export const faltam = (tipo, d) => ativas(tipo, d).filter((p) => !p.opcional && !respondida(p, d));
+// "Não sei" foi respondido, mas segue como dado não verificado; "em branco" ninguém respondeu.
+export const emBranco = (tipo, d) => faltam(tipo, d).filter((p) => !d._ns?.[p.id]);
+export const aConfirmar = (tipo, d) => faltam(tipo, d).filter((p) => d._ns?.[p.id]);
 const nomeOp = (p, v) => p.opcoes?.find((o) => o.id === v)?.nome;
 export function valorTexto(p, d) {
   const v = d[p.id];
-  if (!respondida(p, d) && !(p.tipo === 'fontes' && v)) return 'Não verificado';
+  if (!respondida(p, d) && !(p.tipo === 'fontes' && v)) return d._ns?.[p.id] ? 'Não sei' : 'Sem resposta';
   if (p.tipo === 'fontes') return Object.keys(v).length ? Object.entries(v).map(([k, c]) => { const f = FONTES.find((x) => x.id === k); return `${f?.nome || k}${f && !f.opcoes.length ? '' : ` (${opcaoFonte(k, c)?.nome.toLowerCase() || 'falta responder'})`}`; }).join('; ') : 'Nenhuma';
   if (p.tipo === 'numero') return `${p.un === 'R$' ? 'R$ ' : ''}${Number(v).toLocaleString('pt-BR')}${p.un === 'R$' ? '' : ' ' + p.un}`;
   if (p.tipo === 'data') return v.split('-').reverse().join('/');

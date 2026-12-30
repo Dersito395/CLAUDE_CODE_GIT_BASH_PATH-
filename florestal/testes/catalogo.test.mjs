@@ -17,3 +17,7 @@ test('resposta antiga sem sentido ("bem cuidado" para incêndio passado) pede co
   assert.ok(!C.respondida(p, d)); assert.equal(C.valorTexto(p, d), 'Já pegou fogo nos últimos 5 anos (falta responder); Rodovia (roçada em parte)');
 });
 test('erosão tem legenda em cada termo', () => { for (const t of ['talhao', 'trecho']) for (const o of C.TIPOS[t].perguntas.find((x) => x.id === 'erosao').opcoes.slice(1)) assert.ok(o.dica); });
+test('"Não sei" é diferente de pergunta em branco, mas nenhum dos dois conta como verificado', () => {
+  const d = { tipo: 'acude', seca: null, acesso: 'sim', _ns: { seca: true } };
+  assert.deepEqual(C.emBranco('agua', d).map((x) => x.id), ['captacao']); assert.deepEqual(C.aConfirmar('agua', d).map((x) => x.id), ['seca']); assert.equal(C.faltam('agua', d).length, 2);
+});

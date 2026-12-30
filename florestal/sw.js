@@ -1,5 +1,5 @@
 /* Fire Command Florestal: guarda o app inteiro para uso sem internet. Dados e mapas ficam no IndexedDB. */
-const VERSAO = 'fc-florestal-v3';
+const VERSAO = 'fc-florestal-v4';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './css/app.css', './lib/leaflet.css', './lib/leaflet.js', './lib/geotiff.js',
   './js/app.js', './js/catalogo.js', './js/db.js', './js/exemplo.js', './js/exportar.js', './js/geo.js', './js/gps.js', './js/importar.js', './js/mapa.js', './js/satelite.js', './js/ui.js',
   './data/regras.json', './data/modulos-fiscais.json', './img/logo.png', './img/logo-escuro.png', './img/icon-192.png', './img/icon-512.png'];

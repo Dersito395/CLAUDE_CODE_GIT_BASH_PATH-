@@ -19,7 +19,7 @@
 | --- | --- |
 | Trecho marcado por dois toques sobre a divisa | Mais rápido que desenhar, e permite medir quanto da divisa falta |
 | Uma gravação por resposta, com confirmação em disco | O aparelho pode desligar a qualquer momento |
-| "Não sei" conta como pendência | Dado ausente nunca pode parecer risco baixo |
+| "Não sei" conta como respondido, mas fica em lista à parte e sai como "não verificado" | Dado ausente nunca pode parecer risco baixo, e o técnico não deve ser cobrado pelo que já respondeu |
 | Perguntas da norma só registram respostas | A avaliação de conformidade é da Fase 2, após validação |
 | Sem nuvem nesta fase | Falta decidir se será o mesmo Supabase do app atual |
 | Sem áudio nas observações | O teclado do celular já tem ditado |
