@@ -1,5 +1,5 @@
 {
-  "versao": "2026.12-rascunho-6",
+  "versao": "2026.12-rascunho-7",
   "atualizadoEm": "2026-12-17",
   "aviso": "BASE DE EXEMPLO EM REVISÃO. Conferida com o texto do Decreto Estadual nº 69.118/2024 (site da ALESP, 18/12/2026) – Anexo A, Tabelas 1, 2, 3, 5 e 6 –, com as ITs 01, 17, 22, 28, 41 e 42 (edição 2025) e as ITs 11, 14, 18, 19, 20 e 21 (edição 2026, texto reproduzido em guiasegci.com.br). Todas as regras continuam A VALIDAR até o especialista conferir com a publicação oficial.",
   "fontes": [
@@ -155,7 +155,7 @@
       "sigla": "IT 42/2025",
       "titulo": "Projeto Técnico Simplificado (PTS)",
       "status": "A VALIDAR",
-      "conferido": "Texto da IT 42/2025 (Portaria CCB 002/800/25) enviado pelo cliente: itens 4.1, 4.2, 5.2 a 5.4 e 7"
+      "conferido": "Texto da IT 42/2025 (Portaria CCB 002/800/25) enviado pelo cliente: itens 4.1, 4.2, 5.2 a 5.4 e 7. Comparada também com a página oficial “Instruções para Licenciamento” do CBPMESP (corpodebombeiros.sp.gov.br), em 30/12/2026."
     }
   ],
   "ocupacoes": [
@@ -645,17 +645,101 @@
         },
         "nome": "Projeto Técnico Simplificado (PTS) → AVCB",
         "descricao": "Enquadra-se no PTS, mas não no CLCB (área acima de 750 m², mais de 3 pavimentos ou mais de 190 kg de GLP). Não há análise de projeto: o processo é de vistoria para emissão do AVCB, com as medidas das Tabelas 6 do Decreto.",
-        "referencia": "IT 42/2025 – itens 4.2 (requisitos do CLCB: até 750 m², até 3 pavimentos e sem as ocupações das letras a a t, como GLP acima de 190 kg), 5.3 (PTS com AVCB) e 7.2 (exigências acima de 750 m²)",
-        "status": "A VALIDAR"
+        "referencia": "IT 42/2025 – itens 4.2 (requisitos do CLCB: até 750 m², até 3 pavimentos e sem as ocupações das letras a a t, como GLP acima de 190 kg), 5.3 (PTS com AVCB) e 7.2 (exigências acima de 750 m²); IT 42/2025 – item 4.1 (limites do PTS: subsolo, GLP, líquidos e gases inflamáveis, área descoberta e produtos perigosos)",
+        "status": "A VALIDAR",
+        "alertas": [
+          {
+            "condicao": {
+              "categorias": [
+                "residencial_multi",
+                "comercial"
+              ]
+            },
+            "texto": "Subsolo: se houver subsolo usado como local de reunião de público (Grupo F), ou subsolo com outro uso que não seja estacionamento acima de 50 m², a edificação sai do PTS e o processo é Projeto Técnico (IT 42/2025, item 4.1.3)."
+          },
+          {
+            "condicao": {
+              "categorias": [
+                "comercial"
+              ]
+            },
+            "texto": "Produtos perigosos: se o local manipula ou armazena explosivos, fogos de artifício, peróxidos orgânicos ou substâncias oxidantes, tóxicas, radioativas ou corrosivas, o processo é Projeto Técnico. Exceção: comércio de agrotóxicos e produtos estáveis e não explosivos, com estoque limitado ao necessário para a atividade (IT 42/2025, itens 4.1.10 e 4.1.10.1)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "inflamaveis"
+              ]
+            },
+            "texto": "Líquidos inflamáveis ou combustíveis: acima de 20 m³ armazenados (em tanques aéreos ou fracionados) ou com instalação de processo acima de 250 L, o processo é Projeto Técnico (IT 42/2025, itens 4.1.6 e 4.1.7)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "glp"
+              ]
+            },
+            "texto": "Gases inflamáveis: acima de 10 m³ em recipientes transportáveis ou estacionários, ou revenda de GLP acima de 12.480 kg (960 botijões de 13 kg), o processo é Projeto Técnico (IT 42/2025, itens 4.1.5 e 4.1.8)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "material_combustivel"
+              ]
+            },
+            "texto": "Armazenamento a céu aberto: com mais de 2.500 m² de área descoberta usada para guardar materiais sólidos combustíveis, o processo é Projeto Técnico (IT 42/2025, item 4.1.9)."
+          }
+        ]
       },
       {
         "id": "pts_clcb",
         "condicao": {},
         "nome": "Projeto Técnico Simplificado (PTS) → CLCB",
         "descricao": "Edificação de menor porte: licença pelo Certificado de Licença do Corpo de Bombeiros (CLCB), emitido pelo portal Via Fácil Bombeiros após o envio dos documentos e o pagamento da taxa.",
-        "referencia": "IT 42/2025 – itens 4.2 e 5.4 (CLCB); IT 01/2025 – item 6.5.1; Decreto 69.118/2024 – Anexo A, Tabela 5",
+        "referencia": "IT 42/2025 – itens 4.2 e 5.4 (CLCB); IT 01/2025 – item 6.5.1; Decreto 69.118/2024 – Anexo A, Tabela 5; IT 42/2025 – item 4.1 (limites do PTS: subsolo, GLP, líquidos e gases inflamáveis, área descoberta e produtos perigosos)",
         "status": "A VALIDAR",
         "alertas": [
+          {
+            "condicao": {
+              "categorias": [
+                "residencial_multi",
+                "comercial"
+              ]
+            },
+            "texto": "Subsolo: se houver subsolo usado como local de reunião de público (Grupo F), ou subsolo com outro uso que não seja estacionamento acima de 50 m², a edificação sai do PTS e o processo é Projeto Técnico (IT 42/2025, item 4.1.3)."
+          },
+          {
+            "condicao": {
+              "categorias": [
+                "comercial"
+              ]
+            },
+            "texto": "Produtos perigosos: se o local manipula ou armazena explosivos, fogos de artifício, peróxidos orgânicos ou substâncias oxidantes, tóxicas, radioativas ou corrosivas, o processo é Projeto Técnico. Exceção: comércio de agrotóxicos e produtos estáveis e não explosivos, com estoque limitado ao necessário para a atividade (IT 42/2025, itens 4.1.10 e 4.1.10.1)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "inflamaveis"
+              ]
+            },
+            "texto": "Líquidos inflamáveis ou combustíveis: acima de 20 m³ armazenados (em tanques aéreos ou fracionados) ou com instalação de processo acima de 250 L, o processo é Projeto Técnico (IT 42/2025, itens 4.1.6 e 4.1.7)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "glp"
+              ]
+            },
+            "texto": "Gases inflamáveis: acima de 10 m³ em recipientes transportáveis ou estacionários, ou revenda de GLP acima de 12.480 kg (960 botijões de 13 kg), o processo é Projeto Técnico (IT 42/2025, itens 4.1.5 e 4.1.8)."
+          },
+          {
+            "condicao": {
+              "riscos": [
+                "material_combustivel"
+              ]
+            },
+            "texto": "Armazenamento a céu aberto: com mais de 2.500 m² de área descoberta usada para guardar materiais sólidos combustíveis, o processo é Projeto Técnico (IT 42/2025, item 4.1.9)."
+          },
           {
             "condicao": {
               "ocupacoes": [
