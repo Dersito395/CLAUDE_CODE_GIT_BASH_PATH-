@@ -94,3 +94,10 @@ painel de conformidade colorido, relatório em PDF e envio pelo WhatsApp.
 
 Endereço com GitHub Pages: `https://<usuario>.github.io/<repo>/diagnostico/`. Detalhes em
 `diagnostico/README.md` e `diagnostico/docs/ARQUITETURA.md`.
+
+---
+
+# Fire Command Florestal (`florestal/`)
+
+Em planejamento. `florestal/PROMPT-MESTRE.md` traz o prompt para construir a plataforma de diagnóstico e prevenção de
+incêndios florestais em imóveis rurais, com fases, metodologia, fontes e pendências de validação.
