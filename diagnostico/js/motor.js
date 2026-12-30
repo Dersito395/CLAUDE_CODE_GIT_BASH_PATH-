@@ -124,7 +124,7 @@ export function classificar(D, base) {
   const parcial = { ocupacao: oc, area, alturaConsiderada: h, risco };
   const processo = base.classificacao.processos.find((p) => atende(p.condicao || {}, D, parcial));
   const lot = estimarLotacao(D, base);
-  if (lot?.total && Number(e.lotacao) > 0 && Number(e.lotacao) < lot.total) alertas.push(`A lotação informada (${e.lotacao} pessoas) está abaixo do mínimo calculado pela IT 42/2025, Anexo A (${lot.total} pessoas: ${lot.texto}). A lotação define iluminação, brigada, barra antipânico e o tipo de processo.`);
+  if (lot?.total && Number(e.lotacao) > 0 && Number(e.lotacao) < lot.total) alertas.push(`A lotação informada (${e.lotacao} pessoas) está abaixo do mínimo calculado pela IT 42/2026, Anexo A (${lot.total} pessoas: ${lot.texto}). A lotação define iluminação, brigada, barra antipânico e o tipo de processo.`);
   for (const al of processo?.alertas || []) if (atende(al.condicao || {}, D, parcial)) alertas.push(al.texto);
   const vg = base.classificacao.vigencia;
   const vigencia = vg && processo && processo.id !== 'isento'
