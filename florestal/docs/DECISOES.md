@@ -33,6 +33,16 @@
 - Versão nova é aplicada ao abrir o app, ou por aviso em qualquer tela.
 - Legendas nas opções técnicas e botão "Próximo passo" ao fim de cada registro.
 
+## Fase 2 (31/12/2026)
+
+| Decisão | Motivo |
+| --- | --- |
+| Aviso fixo de "uso interno" até `risco.json › status` ser `VALIDADA` | Pesos sem validação não podem chegar ao cliente |
+| Quatro perguntas novas sobre a fazenda | Definem o que é obrigatório (COMIF 3, art. 4º e 6º) e o tempo de socorro |
+| "Sim" que contraria o que foi visto vira "Conferir" | Evita conformidade só no papel |
+| Risco à vida sempre em primeiro no "O que mais pesa" | Some da conta quando o talhão já é crítico por outros motivos |
+| Resultado calculado na hora, sem gravar | A cópia do cálculo será guardada com o relatório, na Fase 3 |
+
 ## Falta você validar ou enviar
 
 **Documentos**

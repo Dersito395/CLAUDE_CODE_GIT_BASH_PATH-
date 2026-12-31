@@ -1,6 +1,6 @@
 # Fire Command Florestal
 
-App de vistoria de risco de incêndio em fazendas. Funciona sem internet. **Fase 1 (campo)**: coleta de dados. Ainda não calcula risco nem gera relatório (Fases 2 e 3).
+App de vistoria de risco de incêndio em fazendas. Funciona sem internet. Coleta em campo (Fase 1) e cálculo do risco, mapa e conformidade (Fase 2). **O resultado é de uso interno** até um especialista validar pesos e regras. Relatório e plano de ação virão na Fase 3.
 
 ## Roteiro de uso
 **Antes de sair, com internet:** abrir o app e esperar "Pronto para usar sem internet" → Nova vistoria → cadastro e autorização do cliente → importar o perímetro (KML, KMZ, GeoJSON ou ZIP do CAR) → baixar a imagem de satélite.
@@ -16,7 +16,7 @@ App de vistoria de risco de incêndio em fazendas. Funciona sem internet. **Fase
 - Testado em Chromium, em tamanho de celular. **Falta testar em aparelhos reais**, Android e iPhone.
 
 ## Arquivos
-`js/app.js` telas · `mapa.js` mapa e desenho · `catalogo.js` perguntas · `geo.js` geometria · `importar.js` arquivos · `satelite.js` imagem · `gps.js` posição e trilha · `db.js` banco local · `exportar.js` backup, KML, GeoJSON · `sw.js` uso offline (**mude `VERSAO` a cada publicação**) · `data/` regras e pesos.
+`js/app.js` telas · `motor.js` cálculo do risco · `risco.js` telas do risco · `mapa.js` mapa e desenho · `catalogo.js` perguntas · `geo.js` geometria · `importar.js` arquivos · `satelite.js` imagem · `gps.js` posição e trilha · `db.js` banco local · `exportar.js` backup, KML, GeoJSON · `sw.js` uso offline (**mude `VERSAO` a cada publicação**) · `data/` regras e pesos.
 
 ## Testes
 ```bash
@@ -24,5 +24,11 @@ node --test florestal/testes/geo.test.mjs florestal/ferramentas/*.test.mjs
 ```
 ```bash
 node florestal/testes/vistoria.e2e.cjs
+```
+```bash
+node florestal/testes/pendencias.e2e.cjs
+```
+```bash
+node florestal/testes/risco.e2e.cjs
 ```
 O segundo faz uma vistoria inteira num navegador, com servidor desligado e o navegador encerrado à força no meio.

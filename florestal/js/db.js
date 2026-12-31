@@ -35,7 +35,7 @@ export const db = {
   vistorias: () => tx('vistorias', 'readonly', (s) => s.getAll()),
   vistoria: (id) => tx('vistorias', 'readonly', (s) => s.get(id)),
   salvarVistoria: (v) => tx('vistorias', 'readwrite', (s) => s.put(v)),
-  itens: async (id, { excluidos = false } = {}) => (await doIndice('itens', id)).filter((i) => excluidos || !i.excluidoEm),
+  itens: async (id, { excluidos = false } = {}) => (await doIndice('itens', id)).filter((i) => excluidos || !i.excluidoEm).sort((a, b) => a.numero - b.numero || a.id.localeCompare(b.id)),
   salvarItem: (i) => tx('itens', 'readwrite', (s) => s.put(i)),
   fotos: (id) => doIndice('fotos', id),
   foto: (id) => tx('fotos', 'readonly', (s) => s.get(id)),
