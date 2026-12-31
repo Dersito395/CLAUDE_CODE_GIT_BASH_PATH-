@@ -19,10 +19,19 @@
 | --- | --- |
 | Trecho marcado por dois toques sobre a divisa | Mais rápido que desenhar, e permite medir quanto da divisa falta |
 | Uma gravação por resposta, com confirmação em disco | O aparelho pode desligar a qualquer momento |
-| "Não sei" conta como pendência | Dado ausente nunca pode parecer risco baixo |
+| "Não sei" conta como respondido, mas fica em lista à parte e sai como "não verificado" | Dado ausente nunca pode parecer risco baixo, e o técnico não deve ser cobrado pelo que já respondeu |
 | Perguntas da norma só registram respostas | A avaliação de conformidade é da Fase 2, após validação |
 | Sem nuvem nesta fase | Falta decidir se será o mesmo Supabase do app atual |
 | Sem áudio nas observações | O teclado do celular já tem ditado |
+
+### Ajustes após o primeiro teste do cliente
+- Cada fonte de ignição tem pergunta e opções próprias; "bem cuidado" não servia para "já pegou fogo". Novas chaves e pesos em `risco.json › ignicao.controle` (**A VALIDAR**): 2 ou mais incêndios 1,0; um 0,6; um com causa resolvida 0,3; queima sempre 1,0; às vezes 0,6; parou 0,3.
+- Respostas antigas dessas duas fontes voltam como pendência, para não mudar de sentido sem o técnico confirmar.
+- Água na seca: o período perguntado é de maio a outubro (definição do cliente).
+- Google Maps e Earth abrem por link, no ponto do mapa. As imagens do Google não são guardadas no app, por causa dos termos de uso; o perímetro volta do Earth em KML.
+- Resposta digitada é salva durante a digitação e ao sair da tela. Antes, número só era salvo ao tocar em "Próxima".
+- Versão nova é aplicada ao abrir o app, ou por aviso em qualquer tela.
+- Legendas nas opções técnicas e botão "Próximo passo" ao fim de cada registro.
 
 ## Falta você validar ou enviar
 

@@ -13,7 +13,7 @@
       "divisa_urbana": 0.45, "maquinas": 0.3, "queima_lixo": 0.4, "pesca_acampamento": 0.25,
       "historico_5_anos": 0.35, "raio": 0.05
     },
-    "controle": { "nenhum": 1, "parcial": 0.6, "bom": 0.3 },
+    "controle": { "nenhum": 1, "parcial": 0.6, "bom": 0.3, "frequente": 1, "as_vezes": 0.6, "parou": 0.3, "varias": 1, "uma": 0.6, "resolvida": 0.3, "presente": 1 },
     "receptividade": { "verde": 0.3, "transicao": 0.6, "seco": 0.85, "muito_seco": 1 },
     "transmissaoDivisa": 0.6
   },
