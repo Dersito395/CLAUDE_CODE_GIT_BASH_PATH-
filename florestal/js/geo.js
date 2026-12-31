@@ -159,3 +159,12 @@ export function quadriculaMGRS(lon, lat) {
   return { zona: z, banda, quadrado: col + lin };
 }
 export const coordTexto = (p) => (p ? `${p[1].toFixed(6)}, ${p[0].toFixed(6)}` : '');
+// Aceita "-22.4, -50.1", "22°24'00"S 50°06'00"W" ou link completo do Google Maps/Earth.
+export function lerCoordenada(t) {
+  const ok = (la, lo) => (Number.isFinite(la) && Number.isFinite(lo) && la > -34.5 && la < 6 && lo > -75 && lo < -28 ? [lo, la] : null);
+  t = decodeURIComponent(t.trim()); let k = t.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/) || t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || t.match(/[?&](?:q|query|center|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/);
+  if (k) return ok(+k[1], +k[2]);
+  k = [...t.matchAll(/(\d+)\s*[°º]\s*(?:(\d+)\s*['’′]\s*)?(?:([\d.,]+)\s*["”″]\s*)?([NSLEOW])/gi)];
+  if (k.length === 2) { const g = (x) => (+x[1] + (+x[2] || 0) / 60 + (parseFloat((x[3] || '0').replace(',', '.')) || 0) / 3600) * (/[SOW]/i.test(x[4]) ? -1 : 1); return ok(g(k[0]), g(k[1])); }
+  k = t.match(/^(-?\d+[.,]\d+)\s*[,;\s]\s*(-?\d+[.,]\d+)$/); return k ? ok(+k[1].replace(',', '.'), +k[2].replace(',', '.')) : null;
+}

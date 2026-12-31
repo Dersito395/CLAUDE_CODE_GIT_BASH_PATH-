@@ -21,7 +21,7 @@ export async function restaurar(arquivo) {
 }
 function propriedades(i) {
   const p = { titulo: tituloItem(i), tipo: TIPOS[i.tipo].nome, atualizado_em: i.atualizadoEm, precisao_m: i.precisao ?? null, origem: i.origem };
-  for (const q of ativas(i.tipo, i.dados)) p[q.id] = i.dados[q.id] ?? null;
+  for (const q of ativas(i.tipo, i.dados)) { p[q.id] = i.dados[q.id] ?? null; if (i.dados[`${q.id}_outro`]) p[`${q.id}_outro`] = i.dados[`${q.id}_outro`]; }
   return p;
 }
 const trilhas = (pts) => Object.values(Object.groupBy ? Object.groupBy(pts, (p) => p.seg) : pts.reduce((m, p) => ((m[p.seg] ||= []).push(p), m), {})).filter((s) => s.length > 1).map((s) => s.map((p) => p.c));

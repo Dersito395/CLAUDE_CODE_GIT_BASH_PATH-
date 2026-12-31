@@ -21,3 +21,5 @@ test('"Não sei" é diferente de pergunta em branco, mas nenhum dos dois conta c
   const d = { tipo: 'acude', seca: null, acesso: 'sim', _ns: { seca: true } };
   assert.deepEqual(C.emBranco('agua', d).map((x) => x.id), ['captacao']); assert.deepEqual(C.aConfirmar('agua', d).map((x) => x.id), ['seca']); assert.equal(C.faltam('agua', d).length, 2);
 });
+test('versão mostrada na tela é a mesma do cache', () => { const l = (f) => readFileSync(new URL(f, import.meta.url), 'utf8'); assert.equal(l('../js/ui.js').match(/VERSAO_APP = '(\d+)'/)[1], l('../sw.js').match(/fc-florestal-v(\d+)/)[1]); });
+test('"Outra" só conta com o texto escrito', () => { const q = C.TIPOS.talhao.perguntas[0]; assert.ok(!C.respondida(q, { vegetacao: 'outra' })); assert.ok(C.respondida(q, { vegetacao: 'outra', vegetacao_outro: 'Seringueira' })); assert.equal(C.valorTexto(q, { vegetacao: 'outra', vegetacao_outro: 'Seringueira' }), 'Seringueira'); });

@@ -100,7 +100,11 @@ export const ESPERADOS = ['talhao', 'trecho', 'bem', 'recurso', 'agua', 'rota'];
 export const PODE_NAO_EXISTIR = ['recurso', 'agua'];
 
 export const ativas = (tipo, d) => TIPOS[tipo].perguntas.filter((p) => !p.se || p.se(d));
-export const respondida = (p, d) => { const v = d[p.id]; return v !== undefined && v !== null && v !== '' && (p.tipo !== 'fontes' || Object.entries(v).every(fonteOk)); };
+export const respondida = (p, d) => { const v = d[p.id]; return v !== undefined && v !== null && v !== '' && (p.tipo !== 'fontes' || Object.entries(v).every(fonteOk)) && (!ehOutro(p, v) || !!d[`${p.id}_outro`]); };
+// Diz exatamente o que falta, inclusive dentro de uma pergunta com vários itens.
+export const detalheFalta = (p, d) => { const v = d[p.id]; if (p.tipo !== 'fontes' || !v) return ehOutro(p, v) ? `${p.texto} (escreva qual)` : p.texto; return Object.entries(v).filter((x) => !fonteOk(x)).map(([k]) => { const f = FONTES.find((x) => x.id === k); return f ? `${f.nome}: ${f.pergunta}` : k; }).join(' · ') || p.texto; };
+// Escolheu "Outra": abre caixa para escrever qual é, e a resposta só vale com o texto.
+export const ehOutro = (p, v) => p.tipo === 'opcoes' && ['outra', 'outro'].includes(v);
 export const faltam = (tipo, d) => ativas(tipo, d).filter((p) => !p.opcional && !respondida(p, d));
 // "Não sei" foi respondido, mas segue como dado não verificado; "em branco" ninguém respondeu.
 export const emBranco = (tipo, d) => faltam(tipo, d).filter((p) => !d._ns?.[p.id]);
@@ -112,10 +116,11 @@ export function valorTexto(p, d) {
   if (p.tipo === 'fontes') return Object.keys(v).length ? Object.entries(v).map(([k, c]) => { const f = FONTES.find((x) => x.id === k); return `${f?.nome || k}${f && !f.opcoes.length ? '' : ` (${opcaoFonte(k, c)?.nome.toLowerCase() || 'falta responder'})`}`; }).join('; ') : 'Nenhuma';
   if (p.tipo === 'numero') return `${p.un === 'R$' ? 'R$ ' : ''}${Number(v).toLocaleString('pt-BR')}${p.un === 'R$' ? '' : ' ' + p.un}`;
   if (p.tipo === 'data') return v.split('-').reverse().join('/');
+  if (ehOutro(p, v)) return d[`${p.id}_outro`] || `${nomeOp(p, v)} (falta escrever qual)`;
   return nomeOp(p, v) || String(v);
 }
 export function tituloItem(i) {
-  const d = i.dados, T = TIPOS[i.tipo], t = (id) => { const p = T.perguntas.find((x) => x.id === id); return d[id] ? nomeOp(p, d[id]) : ''; };
+  const d = i.dados, T = TIPOS[i.tipo], t = (id) => { const p = T.perguntas.find((x) => x.id === id); return d[id] ? (ehOutro(p, d[id]) && d[`${id}_outro`]) || nomeOp(p, d[id]) : ''; };
   const s = { talhao: () => t('vegetacao'), trecho: () => t('vizinho.vegetacao') && `vizinho: ${t('vizinho.vegetacao')}`, bem: () => d.nome || t('tipo'), recurso: () => t('tipo') && `${d.quantidade ? d.quantidade + ' × ' : ''}${t('tipo')}`, agua: () => t('tipo'), rota: () => t('tipo'), ponto: () => t('assunto') }[i.tipo]();
   return i.tipo === 'talhao' || i.tipo === 'trecho' ? `${T.nome} ${i.numero}${s ? ' · ' + s : ''}` : s || `${T.nome} ${i.numero}`;
 }

@@ -53,6 +53,14 @@ export function mostrarPosicao() {
   eu.setLatLng(p); halo.setLatLng(p).setRadius(gps.pos.prec);
 }
 export function centralizar() { if (!m || !gps.pos) return false; m.setView(ll(gps.pos.c), Math.max(m.getZoom(), 17), { animate: false }); return true; }
+// Área visível, limitada, para baixar imagem antes de existir perímetro.
+export function areaVisivel() {
+  if (!m) return null; const c = m.getCenter(), z = m.getZoom(); if (z < 12) return null;
+  const b = m.getBounds(), k = 111320 * Math.cos((c.lat * Math.PI) / 180), meio = (v) => Math.min(6000, Math.max(1000, v)), x = meio(((b.getEast() - b.getWest()) * k) / 2) / k, y = meio(((b.getNorth() - b.getSouth()) * 111000) / 2) / 111000;
+  return [c.lng - x, c.lat - y, c.lng + x, c.lat + y];
+}
+export const centro = () => { const c = m?.getCenter(); return c ? { c: [c.lng, c.lat], z: m.getZoom() } : null; };
+export const irPara = (c, z = 15) => m?.setView(ll(c), z, { animate: false });
 export const zoom = (d) => m?.setZoom(m.getZoom() + d, { animate: false });
 
 // ---------- desenho ----------

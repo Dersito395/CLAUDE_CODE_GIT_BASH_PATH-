@@ -34,3 +34,8 @@ test('dentro, furo e polígono cruzado', () => {
   assert.ok(G.dentro(q, [-49.995, -21.995])); assert.ok(!G.dentro(q, [-49.98, -21.995]));
   assert.ok(G.seCruza([[0, 0], [1, 1], [1, 0], [0, 1]])); assert.ok(!G.seCruza(q.coordinates[0]));
 });
+test('coordenada colada: decimal, graus e links do Google', () => {
+  const p = [-50.1, -22.4], c = (t) => G.lerCoordenada(t)?.map((x) => +x.toFixed(4));
+  for (const t of ['-22.400000, -50.100000', '-22,4 -50,1', `22°24'00.0"S 50°06'00.0"W`, 'https://www.google.com/maps/@-22.4,-50.1,15z', 'https://www.google.com/maps/place/X/@-22.41,-50.11,17z/data=!3d-22.4!4d-50.1', 'https://maps.google.com/?q=-22.4,-50.1']) assert.deepEqual(c(t), p, t);
+  for (const t of ['', 'Marília', '-50.1, -122.4', 'https://maps.app.goo.gl/abc']) assert.equal(G.lerCoordenada(t), null, t);
+});

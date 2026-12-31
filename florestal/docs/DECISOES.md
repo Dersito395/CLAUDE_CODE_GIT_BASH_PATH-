@@ -28,6 +28,9 @@
 - Cada fonte de ignição tem pergunta e opções próprias; "bem cuidado" não servia para "já pegou fogo". Novas chaves e pesos em `risco.json › ignicao.controle` (**A VALIDAR**): 2 ou mais incêndios 1,0; um 0,6; um com causa resolvida 0,3; queima sempre 1,0; às vezes 0,6; parou 0,3.
 - Respostas antigas dessas duas fontes voltam como pendência, para não mudar de sentido sem o técnico confirmar.
 - Água na seca: o período perguntado é de maio a outubro (definição do cliente).
+- Google Maps e Earth abrem por link, no ponto do mapa. As imagens do Google não são guardadas no app, por causa dos termos de uso; o perímetro volta do Earth em KML.
+- Resposta digitada é salva durante a digitação e ao sair da tela. Antes, número só era salvo ao tocar em "Próxima".
+- Versão nova é aplicada ao abrir o app, ou por aviso em qualquer tela.
 - Legendas nas opções técnicas e botão "Próximo passo" ao fim de cada registro.
 
 ## Falta você validar ou enviar
