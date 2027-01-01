@@ -11,7 +11,7 @@ App de vistoria de risco de incêndio em fazendas. Funciona sem internet. Coleta
 - Os dados ficam **só no aparelho**. Não há sincronização com a nuvem nem senha: use bloqueio de tela e faça backup. O backup não é criptografado.
 - A trilha GPS para com a tela bloqueada ou com outro app na frente. O app mantém a tela acesa e marca a falha, sem inventar o caminho.
 - Largura de aceiro se mede com trena, não com GPS.
-- Satélite tem 10 m por pixel: não mostra porteira nem aceiro estreito.
+- A imagem do INPE tem 2 m por ponto: mostra carreador e árvore, mas não serve para medir aceiro. Para mais detalhe, importe a ortofoto do drone (GeoTIFF).
 - Só municípios de SP.
 - Testado em Chromium, em tamanho de celular. **Falta testar em aparelhos reais**, Android e iPhone.
 

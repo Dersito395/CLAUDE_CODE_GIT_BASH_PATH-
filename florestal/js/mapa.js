@@ -1,33 +1,36 @@
 // Tela do mapa: camadas, posição e desenho (ponto, área, trecho de divisa).
 import * as G from './geo.js';
 import { db } from './db.js';
-import { TIPOS, tituloItem, faltam } from './catalogo.js';
+import { TIPOS, tituloItem, faltam, codigo } from './catalogo.js';
 import { gps, posAtual } from './gps.js';
 const L = window.L, ll = (c) => [c[1], c[0]], gj = (e) => [e.lng, e.lat];
-let m = null, urlFundo = null, cam = {}, desenho = null, eu = null, halo = null, avisar = () => {};
+let m = null, urlFundo = [], cam = {}, desenho = null, eu = null, halo = null, avisar = () => {};
 const visao = {};
 
 export function fecharMapa() {
   if (!m) return; visao[m.vid] = { c: m.getCenter(), z: m.getZoom() };
-  m.stop(); m.remove(); m = null; desenho = null; eu = halo = null; if (urlFundo) URL.revokeObjectURL(urlFundo); urlFundo = null;
+  m.stop(); m.remove(); m = null; desenho = null; eu = halo = null; urlFundo.forEach((u) => URL.revokeObjectURL(u)); urlFundo = [];
 }
 export async function abrirMapa(el, v, itens, { aoTocarItem, aoDesenhar, risco = null }) {
   fecharMapa(); avisar = aoDesenhar || (() => {});
-  const mapa = L.map(el, { zoomControl: false, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, attributionControl: true, maxZoom: 20, minZoom: 4, tap: false }); m = mapa; m.vid = v.id; window.__mapa = m;
+  const mapa = L.map(el, { zoomControl: false, zoomSnap: 0.25, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, attributionControl: true, maxZoom: 21, minZoom: 4, tap: false }); m = mapa; m.vid = v.id; window.__mapa = m;
   m.attributionControl.setPrefix(''); L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(m);
   cam = { trilha: L.layerGroup().addTo(m), per: L.layerGroup().addTo(m), itens: L.layerGroup().addTo(m), des: L.layerGroup().addTo(m) };
   const lim = G.limites([v.imovel.perimetro, ...itens.map((i) => i.geom)].filter(Boolean));
   if (visao[v.id]) m.setView(visao[v.id].c, visao[v.id].z, { animate: false });
-  else if (lim) m.fitBounds([[lim[1], lim[0]], [lim[3], lim[2]]], { padding: [30, 30], maxZoom: 17, animate: false });
+  else if (lim) m.fitBounds([[lim[1], lim[0]], [lim[3], lim[2]]], { padding: [30, 30], maxZoom: 19, animate: false });
   else if (gps.pos) m.setView(ll(gps.pos.c), 16, { animate: false }); else m.setView([-22.3, -49.9], 8, { animate: false });
+  // nomes dos pontos só aparecem de perto, para não amontoar
+  const perto = () => el.classList.toggle('perto', mapa.getZoom() >= 18); mapa.on('zoomend', perto); perto();
   m.on('click', (e) => { if (desenho) tocar(gj(e.latlng)); });
   desenharItens(v, itens, aoTocarItem, risco); if (!risco) mostrarPosicao();
-  const [fundo, pts] = await Promise.all([db.mapa(v.id), db.trilha(v.id)]);
+  const [fundos, pts] = await Promise.all([db.mapas(v.id), db.trilha(v.id)]);
   if (m !== mapa) return; if (risco) pts.length = 0;
-  if (fundo) { urlFundo = URL.createObjectURL(fundo.blob); const [o, s, l, n] = fundo.limites; L.imageOverlay(urlFundo, [[s, o], [n, l]], { attribution: `Contém dados Copernicus Sentinel · imagem de ${new Date(fundo.data).toLocaleDateString('pt-BR')}` }).addTo(m).bringToBack(); }
+  fundos.forEach((f, k) => { const u = URL.createObjectURL(f.blob), [o, s, l, n] = f.limites; urlFundo.push(u); L.imageOverlay(u, [[s, o], [n, l]], { zIndex: k + 1, attribution: creditoMapa(f) }).addTo(m); });
   const seg = {}; pts.forEach((p) => (seg[p.seg] ||= []).push(ll(p.c)));
   for (const [k, s] of Object.entries(seg)) linhaTrilha(k, s);
 }
+export const creditoMapa = (f) => `${f.credito || 'Contém dados Copernicus Sentinel'} · ${new Date(f.data).toLocaleDateString('pt-BR')}`;
 const linhas = {};
 function linhaTrilha(seg, pts) { linhas[seg] = L.polyline(pts, { color: '#fff', weight: 3, opacity: 0.9, dashArray: '1 6', interactive: false }).addTo(cam.trilha); }
 export function novoPontoTrilha(p) { if (!m || m.vid !== p.vistoriaId) return; if (linhas[p.seg] && cam.trilha.hasLayer(linhas[p.seg])) linhas[p.seg].addLatLng(ll(p.c)); else linhaTrilha(p.seg, [ll(p.c)]); }
@@ -41,9 +44,10 @@ function desenharItens(v, itens, aoTocar, risco) {
   }
   for (const i of [...itens].sort((a, b) => 'talhao trecho'.indexOf(a.tipo) - 'talhao trecho'.indexOf(b.tipo))) {
     const T = TIPOS[i.tipo], falta = faltam(i.tipo, i.dados).length, z = risco?.(i); let c;
-    if (i.geom.type === 'Point') c = L.marker(ll(i.geom.coordinates), { icon: L.divIcon({ className: '', iconSize: [36, 36], html: `<span class="pino${falta ? ' falta' : ''}" style="--c:${T.cor}">${T.nome[0]}</span>` }), title: tituloItem(i), alt: tituloItem(i) });
-    else if (i.geom.type === 'LineString') c = L.polyline(i.geom.coordinates.map(ll), { color: z?.cor || T.cor, weight: 8, opacity: 0.95, dashArray: z?.nv ? '4 12' : null });
-    else c = L.polygon(i.geom.coordinates.map((r) => r.map(ll)), z ? { color: '#fff', weight: 2, fillColor: z.cor, fillOpacity: 0.62, dashArray: z.nv ? '6 6' : null } : { color: T.cor, weight: 2, fillOpacity: 0.18, dashArray: falta ? '6 6' : null });
+    if (i.geom.type === 'Point') c = L.marker(ll(i.geom.coordinates), { icon: L.divIcon({ className: '', iconSize: [40, 40], html: `<span class="pino${falta ? ' falta' : ''}" style="--c:${T.cor}">${codigo(i)}</span><span class="nome">${tituloItem(i).replace(/[<>&]/g, '')}</span>` }), title: tituloItem(i), alt: tituloItem(i) });
+    else if (i.geom.type === 'LineString') c = L.polyline(i.geom.coordinates.map(ll), { color: z?.cor || T.cor, weight: 7, opacity: 0.95, dashArray: z?.nv ? '4 12' : null });
+    else c = L.polygon(i.geom.coordinates.map((r) => r.map(ll)), z ? { color: '#fff', weight: 2, fillColor: z.cor, fillOpacity: 0.45, dashArray: z.nv ? '6 6' : null } : { color: T.cor, weight: 3, fillOpacity: 0.08, dashArray: falta ? '6 6' : null });
+    if (i.geom.type !== 'Point' && !z) c.bindTooltip(codigo(i), { permanent: true, direction: 'center', className: 'rot-risco' });
     if (z && i.tipo === 'talhao') c.bindTooltip(z.rotulo, { permanent: true, direction: 'center', className: 'rot-risco' });
     c.on('click', (e) => { L.DomEvent.stop(e); if (desenho) tocar(gj(e.latlng)); else aoTocar(i.id); }).addTo(cam.itens);
   }

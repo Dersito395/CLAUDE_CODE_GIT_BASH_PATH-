@@ -46,11 +46,14 @@ export const db = {
   trilha: async (id) => (await doIndice('trilha', id)).sort((a, b) => a.t - b.t),
   salvarPontoTrilha: (p) => tx('trilha', 'readwrite', (s) => s.put(p)),
   mapa: (id) => tx('mapas', 'readonly', (s) => s.get(id)),
+  // do menos para o mais detalhado
+  mapas: async (id) => (await Promise.all([id, id + ':orto'].map((x) => tx('mapas', 'readonly', (s) => s.get(x))))).filter(Boolean),
+  excluirMapa: (id) => tx('mapas', 'readwrite', (s) => s.delete(id)),
   salvarMapa: (m) => tx('mapas', 'readwrite', (s) => s.put(m)),
   config: async (id) => (await tx('config', 'readonly', (s) => s.get(id)))?.valor,
   setConfig: (id, valor) => tx('config', 'readwrite', (s) => s.put({ id, valor })),
   excluirVistoria: (id) => tx(['vistorias', 'itens', 'fotos', 'trilha', 'mapas'], 'readwrite', (v, ...r) => {
-    v.delete(id); r[3].delete(id);
+    v.delete(id); r[3].delete(id); r[3].delete(id + ':orto');
     for (const s of r.slice(0, 3)) s.index('vistoriaId').openKeyCursor(id).onsuccess = (e) => { const c = e.target.result; if (c) { s.delete(c.primaryKey); c.continue(); } };
   }),
   // Restaura um backup inteiro de uma vez; se algo falhar, nada muda.

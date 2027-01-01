@@ -5,7 +5,7 @@ import * as G from './geo.js';
 import * as M from './mapa.js';
 import { gps, ligarGPS, posAtual, iniciarTrilha, pararTrilha } from './gps.js';
 import { importarArquivo } from './importar.js';
-import { baixarMapa } from './satelite.js';
+import { baixarMapa, baixarDetalhe, importarOrtofoto } from './satelite.js';
 import * as X from './exportar.js';
 import { exemplo } from './exemplo.js';
 import { telaRisco, folhaTalhao, folhaTrecho, telaConformidade } from './risco.js';
@@ -216,7 +216,7 @@ async function telaMais() {
   app.innerHTML = `${topo(S.v.imovel.nome || 'Fazenda', linhaTopo(), '#/')}<section class="corpo">
   <button class="cartao" data-a="ir" data-h="${rota('cadastro')}"><b>Cadastro e perímetro</b><span>Cliente, município, área e arquivo do CAR</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('normas')}"><b>Perguntas da norma</b><span>${normas().length ? `${normas().length - normasEmBranco().length} de ${normas().length} respondidas` : 'Falta município ou área'}</span></button>
-  <button class="cartao" data-a="satelite"><b>Imagem de satélite</b><span>${mapa ? `Guardada no aparelho · ${new Date(mapa.data).toLocaleDateString('pt-BR')}` : 'Baixe antes de ir a campo'}</span></button>
+  <button class="cartao" data-a="satelite"><b>Imagem de satélite</b><span>${mapa ? `Guardada no aparelho · ${mapa.metros || 10} m por ponto · ${new Date(mapa.data).toLocaleDateString('pt-BR')}${(mapa.metros || 10) >= 10 ? ' · baixe de novo para ter mais detalhe' : ''}` : 'Baixe antes de ir a campo'}</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('plano')}"><b>Plano de ação</b><span>Prioridades, prazos, custos e cenário depois do plano</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('documentos')}"><b>Documentos</b><span>Relatório, plano de emergência e proposta em PDF</span></button>
   <h2>Tirar os dados do aparelho</h2><p class="mudo">Os dados ficam só neste aparelho até você exportar. ${fs} foto${fs === 1 ? '' : 's'} nesta vistoria.${e?.usage ? ` O app usa ${num(e.usage / 1048576)} MB.` : ''}</p>
@@ -271,22 +271,33 @@ const A = {
   'ir-mapa': () => { if (liberado()) ir(rota('mapa')); },
   zoom: (e) => M.zoom(Number(e.dataset.d)), centralizar: () => { if (!M.centralizar()) toast(gps.erro || 'Ainda procurando o GPS.', true); },
   async trilha() { if (gps.trilha) { await pararTrilha(); toast('Trilha encerrada.'); } else { await iniciarTrilha(S.v.id); toast('Gravando. Mantenha a tela ligada e o app aberto.'); } render(); },
-  'opcoes-mapa'() {
-    const x = M.centro(), [lon, lat] = x.c, z = Math.round(x.z), alt = Math.round(40000000 / 2 ** z);
-    folha('Mapa', `<button class="cartao" data-a="satelite"><b>Baixar satélite para usar sem internet</b><span>${S.v.imovel.perimetro ? 'Área da fazenda e 1 km em volta' : 'Área que está na tela agora'}</span></button>
+  async 'opcoes-mapa'() {
+    const temOrto = !!(await db.mapa(S.v.id + ':orto')), x = M.centro(), [lon, lat] = x.c, z = Math.round(x.z), alt = Math.round(40000000 / 2 ** z);
+    folha('Mapa', `<button class="cartao" data-a="satelite"><b>Baixar satélite para usar sem internet</b><span>${S.v.imovel.perimetro ? 'Área da fazenda e 1 km em volta' : 'Área que está na tela agora'}. Detalhe de 2 m</span></button>
+    <button class="cartao" data-a="ortofoto"><b>Importar ortofoto do drone</b><span>GeoTIFF com coordenadas. É o mapa mais nítido</span></button>${temOrto ? '<button class="btn perigo largo" data-a="tirar-orto">Remover ortofoto</button>' : ''}
     <a class="cartao" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=map&center=${lat.toFixed(6)}%2C${lon.toFixed(6)}&zoom=${Math.min(21, z)}&basemap=satellite"><b>Abrir no Google Maps</b><span>Imagem detalhada deste ponto. Precisa de internet</span></a>
     <a class="cartao" target="_blank" rel="noopener" href="https://earth.google.com/web/@${lat.toFixed(6)},${lon.toFixed(6)},0a,${alt}d,35y,0h,0t,0r"><b>Abrir no Google Earth</b><span>Para desenhar o perímetro com imagem detalhada</span></a>
     <div class="cartao"><b>Ir para um lugar</b><label class="campo">Cole a coordenada ou o link do Google Maps<input id="coord" placeholder="-22.400000, -50.100000" autocomplete="off" /></label><button class="btn largo" data-a="ir-coord">Ir</button></div>
     <details class="cartao"><summary><b>Trazer o perímetro do Google Earth</b></summary><ol><li>No Google Earth, desenhe a área da fazenda (polígono).</li><li>Exporte o projeto como <b>KML</b>.</li><li>Volte aqui e toque em Importar arquivo.</li></ol><button class="btn largo" data-a="importar">${ic('baixar')} Importar arquivo</button></details>
     ${S.v.imovel.perimetro ? '' : `<button class="btn prim largo" data-a="perimetro-aqui">Desenhar o perímetro neste mapa</button>`}`);
   },
+  async ortofoto() {
+    const f = await escolher('.tif,.tiff,image/tiff'); if (!f) return; const vid = S.v.id; folha('Ortofoto do drone', '<p id="prog">Lendo…</p><p class="mudo">Arquivos grandes podem demorar.</p>');
+    try { const r = await importarOrtofoto(f, (t) => { const p = $('#prog'); if (p) p.textContent = t; }); await db.salvarMapa({ id: vid + ':orto', ...r }); fecharFolha(); toast(`Ortofoto guardada: ${num(r.metros * 100)} cm por ponto.`); if (S.v?.id === vid) render(); } catch (e) { fecharFolha(); toast(`Não consegui importar: ${e.message}`, true); }
+  },
+  async 'tirar-orto'() { if (!(await confirmar('Remover a ortofoto?', 'O arquivo original não é apagado.', 'Remover', true))) return; await db.excluirMapa(S.v.id + ':orto'); render(); },
   'ir-coord'() { const t = $('#coord').value, c = G.lerCoordenada(t); if (!c) return toast(/goo\.gl/.test(t) ? 'Link curto não serve. No Google Maps, segure o dedo no local e copie os números.' : 'Não reconheci. Use, por exemplo: -22.400000, -50.100000', true); fecharFolha(); M.irPara(c); },
   'perimetro-aqui'() { fecharFolha(); if (liberado()) comecarDesenho('perimetro'); },
   async satelite() {
     const lim = G.limites([S.v.imovel.perimetro].filter(Boolean)) || M.areaVisivel(); if (!lim) return toast(naTela('mapa') ? 'Aproxime o mapa até ver a região da fazenda e tente de novo.' : 'Abra o mapa e aproxime a região da fazenda.', true);
     if (!navigator.onLine) return toast('Sem internet. Baixe a imagem antes de ir a campo.', true);
     const vid = S.v.id; folha('Imagem de satélite', '<p id="prog">Preparando…</p><p class="mudo">Pode levar um minuto. A imagem fica guardada para uso sem internet.</p>');
-    try { const r = await baixarMapa(lim, (t) => { const p = $('#prog'); if (p) p.textContent = t; }); await db.salvarMapa({ id: vid, ...r, limites: r.limites }); toast(`Imagem guardada no aparelho (${num(r.blob.size / 1024)} KB).${r.parcial ? ' Parte da área ficou sem imagem.' : ''}`); if (S.v?.id === vid) render(); } catch (e) { fecharFolha(); toast(`Não consegui baixar: ${e.message}`, true); }
+    const av = (t) => { const p = $('#prog'); if (p) p.textContent = t; }, guardar = ({ _cv, ...r }) => db.salvarMapa({ id: vid, ...r }); let base = null, det = null, erro = null;
+    // primeiro a imagem simples, que é rápida; depois a de 2 m, que a substitui
+    try { base = await baixarMapa(lim, av); await guardar(base); } catch (e) { erro = e; }
+    try { det = await baixarDetalhe(lim, await fetch('data/cbers-sp.json').then((r) => r.json()), base, av); await guardar(det); } catch (e) { erro = e; }
+    fecharFolha(); const f = det || base; if (!f) return toast(`Não consegui baixar: ${erro.message}`, true);
+    toast(det ? `Imagem de ${num(det.metros, det.metros % 1 ? 1 : 0)} m guardada no aparelho (${num(det.blob.size / 1024)} KB).` : `Só consegui a imagem simples, de 10 m. ${erro.message}`, !det); if (S.v?.id === vid) render();
   },
   registrar: () => folha('O que você quer registrar?', `<div class="tipos">${Object.entries(C.TIPOS).map(([k, T]) => `<button class="cartao" data-a="novo-item" data-k="${k}"><i class="bol" style="background:${T.cor}"></i><b>${T.nome}</b><span>${T.ajuda}</span></button>`).join('')}</div>`),
   'novo-item': (e) => { const k = e.dataset.k; fecharFolha(); if (C.TIPOS[k].geom === 'divisa' && !S.v.imovel.perimetro) return toast('Defina primeiro o perímetro, no Cadastro.', true); if (naTela('mapa')) comecarDesenho(k); else { S.desenhar = k; ir(rota('mapa')); } },
