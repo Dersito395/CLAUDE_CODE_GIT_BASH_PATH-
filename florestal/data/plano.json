@@ -1,0 +1,339 @@
+{
+ "versao": "0.1-proposta",
+ "status": "A VALIDAR",
+ "aviso": "Medidas, alvos e quantidades propostos pela equipe do projeto. Nenhum preço vem preenchido: informe os da sua região.",
+ "alvos": {
+  "aceiroMin": 6,
+  "aceiroMax": 15,
+  "aceiroRazaoAltura": 6,
+  "nota": "Largura de referência = 6 vezes a altura do combustível, entre 6 e 15 m. É referência técnica do modelo, não exigência legal."
+ },
+ "vegetacao": {
+  "rebaixar": {
+   "tipos": [
+    "pasto",
+    "abandonada",
+    "outra"
+   ],
+   "titulo": "Rebaixar a vegetação",
+   "medida": "Baixar a altura e a quantidade de material seco com pastejo controlado, roçada ou retirada, antes da seca. Manter cobertura no solo onde houver erosão.",
+   "alvo": {
+    "altura": "20_50cm",
+    "carga": "baixa",
+    "vertical": "sem_escada"
+   },
+   "preco": "rocada"
+  },
+  "entrelinhas": {
+   "tipos": [
+    "cafe",
+    "laranja",
+    "abacate",
+    "eucalipto_pinus"
+   ],
+   "titulo": "Limpar entrelinhas e galhos baixos",
+   "medida": "Roçar as entrelinhas, retirar ou triturar restos de poda e cortar galhos baixos e cipós que ligam o chão à copa.",
+   "alvo": {
+    "carga": "media",
+    "vertical": "sem_escada",
+    "continuidade": "falhada"
+   },
+   "preco": "rocada"
+  },
+  "fragmentar": {
+   "tipos": [
+    "cana",
+    "soja_milho"
+   ],
+   "titulo": "Quebrar a continuidade da lavoura e da palhada",
+   "medida": "Manter carreadores limpos dividindo a área e recolher ou incorporar a palha em faixas, principalmente junto à divisa, casas e mata.",
+   "alvo": {
+    "continuidade": "quase_continua"
+   },
+   "preco": null
+  },
+  "nativa": {
+   "tipos": [
+    "mata",
+    "cerrado",
+    "varzea"
+   ],
+   "titulo": "Proteger a vegetação nativa pelo lado de fora",
+   "medida": "Manter faixa limpa no entorno, fora da área protegida. Não roçar nem abrir faixa dentro de APP, Reserva Legal ou mata sem orientação técnica e autorização ambiental.",
+   "alvo": {},
+   "preco": null
+  }
+ },
+ "fontes": {
+  "rodovia": {
+   "medida": "Roçar e limpar a faixa interna junto à rodovia e pedir à concessionária ou ao órgão da rodovia a roçada da faixa de domínio.",
+   "para": "bom"
+  },
+  "estrada_publica": {
+   "medida": "Roçar e limpar as beiras, colocar placas e pedir manutenção à prefeitura.",
+   "para": "bom"
+  },
+  "ferrovia": {
+   "medida": "Limpar a faixa interna e pedir à concessionária a roçada junto aos trilhos.",
+   "para": "bom"
+  },
+  "rede_eletrica": {
+   "medida": "Pedir à concessionária de energia a poda perto dos fios. Nunca podar por conta própria junto à rede.",
+   "para": "bom"
+  },
+  "divisa_urbana": {
+   "medida": "Manter cerca e faixa limpa contínua junto ao bairro e combinar aviso com moradores.",
+   "para": "bom"
+  },
+  "maquinas": {
+   "medida": "Limpar palha e pó todo dia, revisar rolamentos e escapamento e manter extintor carregado em cada máquina.",
+   "para": "bom"
+  },
+  "queima_lixo": {
+   "medida": "Parar a queima de lixo e restos. Destinar à coleta, compostagem ou trituração.",
+   "para": "parou"
+  },
+  "pesca_acampamento": {
+   "medida": "Controlar o acesso, colocar placas e proibir fogueira na seca.",
+   "para": "bom"
+  },
+  "historico_5_anos": {
+   "medida": "Apurar a causa dos incêndios anteriores e registrar a solução.",
+   "para": null
+  }
+ },
+ "regras": {
+  "COM-01": "Suspender qualquer queima até obter autorização formal do órgão ambiental.",
+  "COM-02": "Criar grupo de mensagens com vizinhos, brigada e funcionários, com rádio ou ponto de sinal onde o celular não pega. Testar todo mês na seca.",
+  "COM-04": "Abrir e manter aceiros, com orientação técnica e autorização quando exigida.",
+  "COM-06": "Aderir a um sistema de monitoramento e alerta e definir quem recebe o aviso.",
+  "COM-07": "Dispor de veículo com tanque e bomba, próprio ou compartilhado com vizinhos.",
+  "COM-08": "Elaborar o plano (PMIF ou PPCIF) e submeter ao órgão ambiental. As informações deste diagnóstico servem de base.",
+  "COM-09": "Organizar rondas, câmera ou plataforma para as áreas críticas na seca.",
+  "COM-10": "Reunir as recomendações das autorizações e registrar o cumprimento.",
+  "COM-11": "Fazer conversa com funcionários e comunidade antes da seca e registrar presença.",
+  "COM-12": "Combinar como a fazenda apoia vizinhos e autoridades, dentro do possível.",
+  "COM-13": "Criar ficha de manutenção por máquina, conforme o manual do fabricante.",
+  "COM-14": "Adotar as medidas deste plano e manter o mapa de risco atualizado a cada ano.",
+  "COM-16": "Garantir reservatório e bomba para abastecer veículos.",
+  "COM-17": "Avisar os vizinhos de cada atividade preventiva, principalmente com fogo autorizado.",
+  "COM-19": "Fornecer EPI completo a todos que atuam e proibir a atuação sem ele.",
+  "COM-20": "Anotar hora, número e quem atendeu em todo chamado de incêndio, e guardar o registro.",
+  "CAN-01": "Reunir fotos datadas de aceiros, plano, pontos críticos e apoio mútuo.",
+  "AMB-01": "Consultar o órgão ambiental antes de abrir aceiro junto a área protegida.",
+  "BRI-01": "Formar a brigada conforme o Anexo G da IT 17.",
+  "TEC-02": "Manter faixa limpa em volta das construções e calhas sem folhas.",
+  "TEC-03": "Limpar em volta de tanques, gás e defensivos e sinalizar.",
+  "TEC-05": "Corrigir porteiras, pontes e estradas para a passagem do caminhão.",
+  "TEC-06": "Registrar contatos e combinar ajuda com cada vizinho.",
+  "TEC-07": "Definir regra de parada ou reforço em dia muito seco, quente e com vento."
+ },
+ "semAcao": [
+  "COM-15"
+ ],
+ "pacotes": {
+  "nota": "Quantidades por equipe de primeira resposta. Especificação técnica, sem marca.",
+  "essencial": [
+   {
+    "chave": "epi",
+    "tipos": [
+     "epi"
+    ],
+    "porPessoa": 1,
+    "espec": "Roupa de algodão ou tecido antichama, bota, luva, capacete, óculos e proteção respiratória"
+   },
+   {
+    "chave": "abafador",
+    "tipos": [
+     "abafador"
+    ],
+    "porPessoa": 0.5,
+    "espec": "Cabo longo com lâmina de borracha"
+   },
+   {
+    "chave": "bomba_costal",
+    "tipos": [
+     "bomba_costal"
+    ],
+    "porPessoa": 0.5,
+    "espec": "Cerca de 20 litros, com jato e neblina"
+   },
+   {
+    "chave": "manual",
+    "tipos": [
+     "manual"
+    ],
+    "porPessoa": 1,
+    "espec": "Enxada, rastelo e foice"
+   },
+   {
+    "chave": "radio",
+    "tipos": [
+     "radio"
+    ],
+    "fixo": 2,
+    "espec": "Par de rádios para onde não há celular"
+   }
+  ],
+  "recomendado": [
+   {
+    "chave": "soprador",
+    "tipos": [
+     "soprador"
+    ],
+    "fixo": 1,
+    "espec": "Costal, a combustão"
+   },
+   {
+    "chave": "kit_pickup",
+    "tipos": [
+     "kit_pickup",
+     "trator_tanque",
+     "caminhao_pipa"
+    ],
+    "fixo": 1,
+    "espec": "Tanque, motobomba e mangueira para caminhonete ou trator"
+   }
+  ],
+  "avancado": [
+   {
+    "chave": "motobomba",
+    "tipos": [
+     "motobomba"
+    ],
+    "fixo": 1,
+    "espec": "Para abastecer tanques em açude ou rio"
+   },
+   {
+    "chave": "monitoramento",
+    "tipos": [
+     "monitoramento"
+    ],
+    "fixo": 1,
+    "espec": "Câmera, torre ou plataforma com alerta"
+   }
+  ]
+ },
+ "precos": [
+  {
+   "id": "aceiro_novo",
+   "nome": "Abertura de aceiro",
+   "un": "m²",
+   "oferta": false
+  },
+  {
+   "id": "aceiro_manut",
+   "nome": "Limpeza de aceiro",
+   "un": "m²",
+   "oferta": false
+  },
+  {
+   "id": "rocada",
+   "nome": "Roçada ou rebaixamento",
+   "un": "ha",
+   "oferta": false
+  },
+  {
+   "id": "faixa_construcao",
+   "nome": "Faixa limpa em volta de construção",
+   "un": "local",
+   "oferta": false
+  },
+  {
+   "id": "saida",
+   "nome": "Abertura de segunda saída",
+   "un": "obra",
+   "oferta": false
+  },
+  {
+   "id": "acesso",
+   "nome": "Correção de porteira, ponte ou acesso",
+   "un": "local",
+   "oferta": false
+  },
+  {
+   "id": "agua",
+   "nome": "Ponto de água ou acesso ao açude",
+   "un": "obra",
+   "oferta": false
+  },
+  {
+   "id": "reparo",
+   "nome": "Reparo de equipamento",
+   "un": "un.",
+   "oferta": false
+  },
+  {
+   "id": "treinamento",
+   "nome": "Treinamento de prevenção e primeira resposta",
+   "un": "turma",
+   "oferta": true
+  },
+  {
+   "id": "plano_mif",
+   "nome": "Elaboração de PPCIF ou PMIF",
+   "un": "plano",
+   "oferta": true
+  },
+  {
+   "id": "sinalizacao",
+   "nome": "Placas de saída e ponto de encontro",
+   "un": "un.",
+   "oferta": true
+  },
+  {
+   "id": "epi",
+   "nome": "EPI florestal completo",
+   "un": "conj.",
+   "oferta": true
+  },
+  {
+   "id": "abafador",
+   "nome": "Abafador",
+   "un": "un.",
+   "oferta": true
+  },
+  {
+   "id": "bomba_costal",
+   "nome": "Bomba costal",
+   "un": "un.",
+   "oferta": true
+  },
+  {
+   "id": "manual",
+   "nome": "Ferramentas manuais",
+   "un": "conj.",
+   "oferta": true
+  },
+  {
+   "id": "radio",
+   "nome": "Rádio comunicador",
+   "un": "un.",
+   "oferta": true
+  },
+  {
+   "id": "soprador",
+   "nome": "Soprador costal",
+   "un": "un.",
+   "oferta": true
+  },
+  {
+   "id": "kit_pickup",
+   "nome": "Kit de combate para caminhonete",
+   "un": "un.",
+   "oferta": true
+  },
+  {
+   "id": "motobomba",
+   "nome": "Motobomba",
+   "un": "un.",
+   "oferta": true
+  },
+  {
+   "id": "monitoramento",
+   "nome": "Monitoramento com alerta",
+   "un": "ano",
+   "oferta": true
+  }
+ ]
+}

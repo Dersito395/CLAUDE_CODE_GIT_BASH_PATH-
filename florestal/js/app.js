@@ -9,8 +9,9 @@ import { baixarMapa } from './satelite.js';
 import * as X from './exportar.js';
 import { exemplo } from './exemplo.js';
 import { telaRisco, folhaTalhao, folhaTrecho, telaConformidade } from './risco.js';
+import * as E from './entrega.js';
 
-const S = { v: null, itens: [], tecnico: '', regras: null, risco: null, cen: 'seca', mf: null, q: {}, pronto: null, novaVersao: null };
+const S = { v: null, itens: [], tecnico: '', regras: null, risco: null, medidas: null, precos: {}, validacao: null, cen: 'seca', mf: null, q: {}, pronto: null, novaVersao: null };
 const app = $('#app'), hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const ir = (h) => { if (location.hash === h) render(); else location.hash = h; };
 // Uma gravação que termina depois da troca de tela não pode redesenhar a tela antiga.
@@ -216,13 +217,16 @@ async function telaMais() {
   <button class="cartao" data-a="ir" data-h="${rota('cadastro')}"><b>Cadastro e perímetro</b><span>Cliente, município, área e arquivo do CAR</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('normas')}"><b>Perguntas da norma</b><span>${normas().length ? `${normas().length - normasEmBranco().length} de ${normas().length} respondidas` : 'Falta município ou área'}</span></button>
   <button class="cartao" data-a="satelite"><b>Imagem de satélite</b><span>${mapa ? `Guardada no aparelho · ${new Date(mapa.data).toLocaleDateString('pt-BR')}` : 'Baixe antes de ir a campo'}</span></button>
+  <button class="cartao" data-a="ir" data-h="${rota('plano')}"><b>Plano de ação</b><span>Prioridades, prazos, custos e cenário depois do plano</span></button>
+  <button class="cartao" data-a="ir" data-h="${rota('documentos')}"><b>Documentos</b><span>Relatório, plano de emergência e proposta em PDF</span></button>
   <h2>Tirar os dados do aparelho</h2><p class="mudo">Os dados ficam só neste aparelho até você exportar. ${fs} foto${fs === 1 ? '' : 's'} nesta vistoria.${e?.usage ? ` O app usa ${num(e.usage / 1048576)} MB.` : ''}</p>
   <button class="btn prim largo" data-a="backup">Fazer backup completo</button><div class="linha"><button class="btn" data-a="kml">Exportar KML</button><button class="btn" data-a="geojson">Exportar GeoJSON</button></div>
   <h2>Excluir</h2><button class="btn perigo largo" data-a="excluir-vistoria">${ic('lixo')} Excluir esta vistoria</button></section>${abas('mais')}`;
 }
 
 // ---------- risco (Fase 2) ----------
-const ctx = () => ({ S, app, topo, abas, linhaTopo, rota, porte, normas, naTela });
+const avisoUso = () => (E.validado(S) ? '' : '<p class="alerta-validar"><b>Uso interno.</b> Pesos e regras ainda não foram validados por especialista. Não entregue este resultado ao cliente.</p>');
+const ctx = () => ({ S, app, topo, abas, linhaTopo, rota, porte, normas, naTela, avisoUso, OB });
 
 // ---------- rotas ----------
 let vez = 0;
@@ -232,7 +236,7 @@ async function render() {
   if (r !== 'v') return telaInicio();
   if (S.v?.id !== vid) { const v = await db.vistoria(vid), its = await db.itens(vid); if (eu !== vez) return; if (!v) return ir('#/'); S.v = v; S.itens = its; S.q = {}; }
   if (['mapa', 'lista', 'pendencias', 'risco'].includes(tela)) S.origem = tela;
-  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, risco: () => telaRisco(ctx()), conformidade: () => telaConformidade(ctx()), pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
+  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, risco: () => telaRisco(ctx()), conformidade: () => telaConformidade(ctx()), plano: () => E.telaPlano(ctx()), precos: () => E.telaPrecos(ctx()), documentos: () => E.telaDocumentos(ctx()), validacao: () => E.telaValidacao(ctx()), pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
 }
 const escolher = (accept, camera) => new Promise((ok) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (camera) i.capture = 'environment'; i.style.display = 'none'; document.body.append(i); i.onchange = () => { ok(i.files[0]); i.remove(); }; i.oncancel = () => { ok(null); i.remove(); }; i.click(); });
 const itemAtual = () => S.itens.find((i) => i.id === location.hash.split('/')[4]);
@@ -242,7 +246,7 @@ async function responder(it, p, val) { it.dados[p.id] = val; if (it.dados._ns) d
 
 const A = {
   // salva o que está digitado antes de sair; se for inválido, avisa e fica
-  async ir(e) { if (naTela('item') && !(await lerCampo())) return; ir(e.dataset.h); }, 'fechar-folha': fecharFolha,
+  async ir(e) { if (naTela('item') && !(await lerCampo())) return; await descarregar(); ir(e.dataset.h); }, 'fechar-folha': fecharFolha,
   async 'atualizar-app'() { if (naTela('item') && !(await lerCampo())) return; if ($('[data-v]')) { clearTimeout(espera); await salvarV(); } S.novaVersao.postMessage('atualizar'); },
   async nova() {
     if (!S.tecnico.trim()) { $('#tecnico').focus(); return toast('Informe o nome do técnico.', true); }
@@ -324,26 +328,29 @@ const A = {
   kml: async () => X.entregar(await X.kml(S.v), X.nomeArquivo(S.v, 'kml')), geojson: async () => X.entregar(await X.geojson(S.v), X.nomeArquivo(S.v, 'geojson')),
   async 'excluir-vistoria'() { const v = S.v; if (!(await confirmar('Excluir a vistoria inteira?', `"${v.imovel.nome || 'Fazenda'}", com registros, fotos e trilha, será apagada deste aparelho. Só um backup poderá recuperar.`, 'Excluir tudo', true))) return; if (gps.trilha?.vistoriaId === v.id) await pararTrilha(); if (await gravar(() => db.excluirVistoria(v.id))) { S.v = null; ir('#/'); toast('Vistoria excluída.'); } },
 };
+Object.assign(A, E.acoes(ctx, { salvarV, gravar, escolher, confirmar, ir }));
 function liberado() {
   const f = [[S.v.imovel.nome, 'o nome da fazenda'], [S.mf[S.v.imovel.municipio], 'um município da lista'], [S.v.cliente.consentimentoEm, 'a autorização do cliente'], [!S.v.imovel.culturas.includes('outra') || S.v.imovel.culturaOutra?.trim(), 'qual é a outra produção']].find((x) => !x[0]);
   if (f) toast(`Falta informar ${f[1]}.`, true); return !f;
 }
 document.addEventListener('click', (ev) => { const e = ev.target.closest('[data-a]'); if (e && A[e.dataset.a]) Promise.resolve(A[e.dataset.a](e)).catch((x) => { console.error(x); toast(x.message || 'Algo deu errado.', true); }); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharFolha(); if (e.key === 'Enter' && e.target.matches('#num,#outro')) A.prox(); });
-let espera, esperaNum;
+let espera, esperaNum, salvarJa = null;
+const descarregar = async () => { if (salvarJa) { const f = salvarJa; salvarJa = null; clearTimeout(espera); await f(); } };
 document.addEventListener('input', (ev) => {
   const e = ev.target;
+  if (E.aoDigitar(e, S, { salvarV, depois: (f) => { clearTimeout(espera); salvarJa = f; espera = setTimeout(() => { salvarJa = null; f(); }, 250); } })) return;
   if (e.id === 'tecnico') { S.tecnico = e.value; db.setConfig('tecnico', e.value); }
   if (e.dataset.v) {
-    const c = e.dataset.v.split('.'), k = c.pop(), o = c.reduce((x, y) => x[y], S.v); if (k === 'data' && !e.value) return;
+    const c = e.dataset.v.split('.'), k = c.pop(), o = c.reduce((x, y) => (x[y] ||= {}), S.v); if (k === 'data' && !e.value) return;
     o[k] = k === 'areaDeclarada' ? Number(e.value.replace(/\.(?=\d{3})/g, '').replace(',', '.')) || null : e.value;
-    const s = $('.salvo'); if (s) s.textContent = 'Salvando…'; clearTimeout(espera); espera = setTimeout(salvarV, 250); const p = $('#porte'); if (p) p.innerHTML = htmlPorte(porte());
+    const s = $('.salvo'); if (s) s.textContent = 'Salvando…'; clearTimeout(espera); salvarJa = salvarV; espera = setTimeout(() => { salvarJa = null; salvarV(); }, 250); const p = $('#porte'); if (p) p.innerHTML = htmlPorte(porte());
   }
   if (['txt', 'outro', 'dt'].includes(e.id)) { clearTimeout(espera); espera = setTimeout(lerCampo, 400); }
   if (e.id === 'num') { $('#erro').textContent = ''; clearTimeout(esperaNum); esperaNum = setTimeout(lerCampo, 500); }
 });
 // ao trocar de app ou bloquear a tela, grava o que ainda está no campo
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.v) { if ($('[data-v]')) { clearTimeout(espera); salvarV(); } else lerCampo(); } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.v) { descarregar(); if ($('[data-v]')) { clearTimeout(espera); salvarV(); } else lerCampo(); } });
 addEventListener('hashchange', render); addEventListener('online', () => { if (S.v && !document.body.classList.contains('desenhando')) atualizaRede(); }); addEventListener('offline', () => atualizaRede());
 function atualizaRede() { const s = $('.topo .tit span'); if (s) s.innerHTML = s.innerHTML.replace(/(com|sem) internet/, navigator.onLine ? 'com internet' : 'sem internet'); }
 
@@ -360,8 +367,8 @@ async function prepararOffline() {
 }
 (async () => {
   try {
-    [S.risco, S.regras, S.mf] = await Promise.all([fetch('data/risco.json').then((r) => r.json()), fetch('data/regras.json').then((r) => r.json()), fetch('data/modulos-fiscais.json').then((r) => r.json()).then((x) => x.municipios)]);
-    S.tecnico = (await db.config('tecnico')) || ''; const t = await db.config('trilhaAtiva');
+    [S.medidas, S.risco, S.regras, S.mf] = await Promise.all([fetch('data/plano.json').then((r) => r.json()), fetch('data/risco.json').then((r) => r.json()), fetch('data/regras.json').then((r) => r.json()), fetch('data/modulos-fiscais.json').then((r) => r.json()).then((x) => x.municipios)]);
+    S.tecnico = (await db.config('tecnico')) || ''; S.precos = (await db.config('precos')) || {}; S.validacao = (await db.config('validacao')) || null; const t = await db.config('trilhaAtiva');
     await render(); if (t && (await db.vistoria(t))) { await iniciarTrilha(t); ligarGPS(eventoGPS); toast('A gravação da trilha foi retomada.'); }
     prepararOffline().catch(() => { S.pronto = false; if (!S.v) render(); });
   } catch (e) { console.error(e); app.innerHTML = `<p class="carregando">Não foi possível abrir o app: ${esc(e.message)}</p>`; }

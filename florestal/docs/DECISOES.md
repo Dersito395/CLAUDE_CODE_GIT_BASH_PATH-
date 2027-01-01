@@ -43,6 +43,17 @@
 | Risco à vida sempre em primeiro no "O que mais pesa" | Some da conta quando o talhão já é crítico por outros motivos |
 | Resultado calculado na hora, sem gravar | A cópia do cálculo será guardada com o relatório, na Fase 3 |
 
+## Fase 3 (01/01/2027)
+
+| Decisão | Motivo |
+| --- | --- |
+| Nenhum preço vem preenchido | Não há fonte confiável; sem preço, sai "a orçar" |
+| Validação do especialista registrada com nome, registro, data e versões | Libera o relatório; se pesos, regras ou medidas mudarem de versão, perde a validade |
+| "Laudo técnico" só com validação, registro e ART/TRT | Evita documento com valor que não tem |
+| Plano de emergência sem marca de uso interno | Não usa os pesos; protege pessoas já |
+| Proposta separada, com aviso de livre escolha de fornecedor | Separa necessidade técnica de venda |
+| Cópia do resultado guardada a cada relatório | Saber o que foi entregue e com quais pesos |
+
 ## Falta você validar ou enviar
 
 **Documentos**
@@ -60,6 +71,9 @@
 - Pesos e faixas de `data/risco.json`, em especial carga (t/ha), força das ignições e eficácia dos aceiros
 - As duas matrizes e os quatro gatilhos
 - As 30 regras de `data/regras.json`
+
+**Conferir com o CREA-SP e o CFTA**
+- Quais profissionais podem validar os pesos e assinar o laudo, e se cabe ART ou TRT
 
 **Para o piloto**
 - Uma fazenda real com perímetro (KML, ou shapefile do CAR). **Não coloque o arquivo neste repositório, que é público**
