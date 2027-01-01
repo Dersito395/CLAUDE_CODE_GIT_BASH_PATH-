@@ -1,5 +1,5 @@
 // Mostrada na tela inicial. Deve ser igual ao número em sw.js (há teste para isso).
-export const VERSAO_APP = '8';
+export const VERSAO_APP = '9';
 export const $ = (s, r = document) => r.querySelector(s);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const num = (v, c = 0) => (Number(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });

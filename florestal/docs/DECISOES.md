@@ -58,11 +58,23 @@
 
 | Decisão | Motivo |
 | --- | --- |
-| CBERS-4A de 2 m como fundo, com cores ajustadas pelo Sentinel | O Sentinel, de 10 m, vira borrão em fazenda pequena |
+| Foto aérea do Estado, de 25 cm, como fundo principal (02/01/2027) | 2 m ainda não bastava para apontar cerca, casa e carreador |
+| O técnico escolhe entre "Nítida" (2023/2024) e "Recente" (INPE) | A nítida não mostra mudança de cultura ou obra nova |
+| Fazenda grande guardada em até cerca de 120 pedaços, só os visíveis na tela | Não cabe inteira na memória do celular |
+| CBERS-4A de 2 m como imagem recente, com cores ajustadas pelo Sentinel | O Sentinel, de 10 m, vira borrão em fazenda pequena |
 | Ortofoto do drone por GeoTIFF | Detalhe de centímetros, da própria Fire Command, sem limite de uso |
 | Google, Esri e Mapbox fora do app | Pelas informações encontradas, os termos restringem guardar e usar sem internet |
 | No PDF, imagem grossa demais para a escala não entra | Mapa limpo é mais útil que borrão |
 | Mesmo código no mapa e no PDF (T, D, B, E, A, R, O) | Conferir o documento em campo |
+
+## Fase 4, preparação do piloto (02/01/2027)
+
+| Decisão | Motivo |
+| --- | --- |
+| O técnico dá o próprio nível por talhão, antes de ver o do app | Opinião dada depois de ver o resultado copia o resultado |
+| Vistorias anteriores à Versão 9 não entram na comparação | Não há como saber se o nível do app já tinha sido visto |
+| Arquivo do piloto sem nomes, textos da vistoria nem coordenadas | Pode ser enviado para análise sem expor o cliente |
+| Pesos só mudam com a resposta do especialista e as três fazendas | Ajustar por um caso só piora os outros |
 
 ## Falta você validar ou enviar
 

@@ -5,11 +5,12 @@ import * as G from './geo.js';
 import * as M from './mapa.js';
 import { gps, ligarGPS, posAtual, iniciarTrilha, pararTrilha } from './gps.js';
 import { importarArquivo } from './importar.js';
-import { baixarMapa, baixarDetalhe, importarOrtofoto } from './satelite.js';
+import { baixarMapa, baixarDetalhe, baixarEstado, importarOrtofoto } from './satelite.js';
 import * as X from './exportar.js';
 import { exemplo } from './exemplo.js';
 import { telaRisco, folhaTalhao, folhaTrecho, telaConformidade } from './risco.js';
 import * as E from './entrega.js';
+import { telaPiloto, arquivoPiloto } from './piloto.js';
 
 const S = { v: null, itens: [], tecnico: '', regras: null, risco: null, medidas: null, precos: {}, validacao: null, cen: 'seca', mf: null, q: {}, pronto: null, novaVersao: null };
 const app = $('#app'), hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -212,13 +213,14 @@ function telaNormas(rolar) {
   if (rolar && branco.size && branco.size < l.length) $('.cartao.branco').scrollIntoView({ block: 'center' });
 }
 async function telaMais() {
-  const e = await navigator.storage?.estimate?.(), fs = (await db.fotos(S.v.id)).length, mapa = await db.mapa(S.v.id);
+  const e = await navigator.storage?.estimate?.(), fs = (await db.fotos(S.v.id)).length, mapa = (await db.mapa(S.v.id + ':sp')) || (await db.mapa(S.v.id));
   app.innerHTML = `${topo(S.v.imovel.nome || 'Fazenda', linhaTopo(), '#/')}<section class="corpo">
   <button class="cartao" data-a="ir" data-h="${rota('cadastro')}"><b>Cadastro e perímetro</b><span>Cliente, município, área e arquivo do CAR</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('normas')}"><b>Perguntas da norma</b><span>${normas().length ? `${normas().length - normasEmBranco().length} de ${normas().length} respondidas` : 'Falta município ou área'}</span></button>
-  <button class="cartao" data-a="satelite"><b>Imagem de satélite</b><span>${mapa ? `Guardada no aparelho · ${mapa.metros || 10} m por ponto · ${new Date(mapa.data).toLocaleDateString('pt-BR')}${(mapa.metros || 10) >= 10 ? ' · baixe de novo para ter mais detalhe' : ''}` : 'Baixe antes de ir a campo'}</span></button>
+  <button class="cartao" data-a="satelite"><b>Imagem de satélite</b><span>${mapa ? `Guardada no aparelho · ${mapa.detalhe ? `${num(mapa.detalhe * 100)} cm por ponto · ${mapa.quando}` : `${mapa.metros || 10} m por ponto · ${new Date(mapa.data).toLocaleDateString('pt-BR')} · baixe de novo para ter a foto de 25 cm`}` : 'Baixe antes de ir a campo'}</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('plano')}"><b>Plano de ação</b><span>Prioridades, prazos, custos e cenário depois do plano</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('documentos')}"><b>Documentos</b><span>Relatório, plano de emergência e proposta em PDF</span></button>
+  <button class="cartao" data-a="ir" data-h="${rota('piloto')}"><b>Piloto</b><span>Comparar o app com o seu olhar e contar o que falhou</span></button>
   <h2>Tirar os dados do aparelho</h2><p class="mudo">Os dados ficam só neste aparelho até você exportar. ${fs} foto${fs === 1 ? '' : 's'} nesta vistoria.${e?.usage ? ` O app usa ${num(e.usage / 1048576)} MB.` : ''}</p>
   <button class="btn prim largo" data-a="backup">Fazer backup completo</button><div class="linha"><button class="btn" data-a="kml">Exportar KML</button><button class="btn" data-a="geojson">Exportar GeoJSON</button></div>
   <h2>Excluir</h2><button class="btn perigo largo" data-a="excluir-vistoria">${ic('lixo')} Excluir esta vistoria</button></section>${abas('mais')}`;
@@ -226,17 +228,20 @@ async function telaMais() {
 
 // ---------- risco (Fase 2) ----------
 const avisoUso = () => (E.validado(S) ? '' : '<p class="alerta-validar"><b>Uso interno.</b> Pesos e regras ainda não foram validados por especialista. Não entregue este resultado ao cliente.</p>');
-const ctx = () => ({ S, app, topo, abas, linhaTopo, rota, porte, normas, naTela, avisoUso, OB });
+// Depois que o técnico vê o nível do app, a opinião dele deixa de ser independente.
+const marcarVisto = () => { if (!S.v.viuRiscoEm) { S.v.viuRiscoEm = new Date().toISOString(); salvarV(); } };
+const ctx = () => ({ S, app, topo, abas, linhaTopo, rota, porte, normas, naTela, avisoUso, OB, marcarVisto });
 
 // ---------- rotas ----------
 let vez = 0;
 async function render() {
+  if (!S.aberto) return; // as tabelas ainda estão carregando: a abertura desenha a tela no final
   const eu = ++vez, [, r, vid, tela, id] = location.hash.split('/'); fecharFolha(); document.body.classList.remove('desenhando');
   if (tela !== 'mapa' && tela !== 'risco') M.fecharMapa();
   if (r !== 'v') return telaInicio();
   if (S.v?.id !== vid) { const v = await db.vistoria(vid), its = await db.itens(vid); if (eu !== vez) return; if (!v) return ir('#/'); S.v = v; S.itens = its; S.q = {}; }
   if (['mapa', 'lista', 'pendencias', 'risco'].includes(tela)) S.origem = tela;
-  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, risco: () => telaRisco(ctx()), conformidade: () => telaConformidade(ctx()), plano: () => E.telaPlano(ctx()), precos: () => E.telaPrecos(ctx()), documentos: () => E.telaDocumentos(ctx()), validacao: () => E.telaValidacao(ctx()), pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
+  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, risco: () => telaRisco(ctx()), conformidade: () => telaConformidade(ctx()), plano: () => E.telaPlano(ctx()), precos: () => E.telaPrecos(ctx()), documentos: () => E.telaDocumentos(ctx()), validacao: () => E.telaValidacao(ctx()), piloto: () => telaPiloto(ctx()), pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
 }
 const escolher = (accept, camera) => new Promise((ok) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (camera) i.capture = 'environment'; i.style.display = 'none'; document.body.append(i); i.onchange = () => { ok(i.files[0]); i.remove(); }; i.oncancel = () => { ok(null); i.remove(); }; i.click(); });
 const itemAtual = () => S.itens.find((i) => i.id === location.hash.split('/')[4]);
@@ -247,10 +252,12 @@ async function responder(it, p, val) { it.dados[p.id] = val; if (it.dados._ns) d
 const A = {
   // salva o que está digitado antes de sair; se for inválido, avisa e fica
   async ir(e) { if (naTela('item') && !(await lerCampo())) return; await descarregar(); ir(e.dataset.h); }, 'fechar-folha': fecharFolha,
+  async 'piloto-resp'(e) { (S.v.piloto ||= {})[e.dataset.i] = e.dataset.k; const y = scrollY; await salvarV(); telaPiloto(ctx()); scrollTo(0, y); },
+  'piloto-enviar': async () => { const { blob, nome } = arquivoPiloto(ctx()); if (await X.entregar(blob, nome)) toast('Resultado gerado, sem nomes nem localização.'); },
   async 'atualizar-app'() { if (naTela('item') && !(await lerCampo())) return; if ($('[data-v]')) { clearTimeout(espera); await salvarV(); } S.novaVersao.postMessage('atualizar'); },
   async nova() {
     if (!S.tecnico.trim()) { $('#tecnico').focus(); return toast('Informe o nome do técnico.', true); }
-    const t = new Date().toISOString(), v = { id: uid(), data: hoje(), tecnico: S.tecnico, anteriorId: null, criadoEm: t, cliente: { nome: '', telefone: '', consentimentoEm: null }, imovel: { nome: '', municipio: '', car: '', areaDeclarada: null, perimetro: null, origemPerimetro: '', culturas: [] }, naoExiste: {}, normas: {} };
+    const t = new Date().toISOString(), v = { id: uid(), data: hoje(), tecnico: S.tecnico, anteriorId: null, criadoEm: t, pilotoCego: true, cliente: { nome: '', telefone: '', consentimentoEm: null }, imovel: { nome: '', municipio: '', car: '', areaDeclarada: null, perimetro: null, origemPerimetro: '', culturas: [] }, naoExiste: {}, normas: {} };
     S.v = v; S.itens = []; S.q = {}; if (await salvarV()) ir(rota('cadastro')); navigator.storage?.persist?.();
   },
   async exemplo() { const { v, itens } = exemplo(S.tecnico || 'Demonstração'); if (await gravar(async () => { await db.salvarVistoria(v); for (const i of itens) await db.salvarItem(i); })) ir(`#/v/${v.id}/mapa`); },
@@ -272,8 +279,9 @@ const A = {
   zoom: (e) => M.zoom(Number(e.dataset.d)), centralizar: () => { if (!M.centralizar()) toast(gps.erro || 'Ainda procurando o GPS.', true); },
   async trilha() { if (gps.trilha) { await pararTrilha(); toast('Trilha encerrada.'); } else { await iniciarTrilha(S.v.id); toast('Gravando. Mantenha a tela ligada e o app aberto.'); } render(); },
   async 'opcoes-mapa'() {
-    const temOrto = !!(await db.mapa(S.v.id + ':orto')), x = M.centro(), [lon, lat] = x.c, z = Math.round(x.z), alt = Math.round(40000000 / 2 ** z);
-    folha('Mapa', `<button class="cartao" data-a="satelite"><b>Baixar satélite para usar sem internet</b><span>${S.v.imovel.perimetro ? 'Área da fazenda e 1 km em volta' : 'Área que está na tela agora'}. Detalhe de 2 m</span></button>
+    const temOrto = !!(await db.mapa(S.v.id + ':orto')), sp = await db.mapa(S.v.id + ':sp'), rec = await db.mapa(S.v.id), x = M.centro(), [lon, lat] = x.c, z = Math.round(x.z), alt = Math.round(40000000 / 2 ** z);
+    folha('Mapa', `${sp && rec ? `<div class="cartao"><b>Imagem de fundo</b><div class="seg">${[['detalhe', `Nítida, ${num(sp.detalhe * 100)} cm<br>${sp.quando}`], ['recente', `Recente, ${rec.metros} m<br>${new Date(rec.data).toLocaleDateString('pt-BR')}`]].map(([k, n]) => `<button data-a="fundo" data-k="${k}" class="${(S.v.fundo || 'detalhe') === k ? 'on' : ''}" aria-pressed="${(S.v.fundo || 'detalhe') === k}">${n}</button>`).join('')}</div><span>Vale também para os PDFs</span></div>` : ''}
+    <button class="cartao" data-a="satelite"><b>Baixar imagens para usar sem internet</b><span>${S.v.imovel.perimetro ? 'Área da fazenda e arredores' : 'Área que está na tela agora'}. Foto aérea de 25 cm e satélite recente de 2 m</span></button>
     <button class="cartao" data-a="ortofoto"><b>Importar ortofoto do drone</b><span>GeoTIFF com coordenadas. É o mapa mais nítido</span></button>${temOrto ? '<button class="btn perigo largo" data-a="tirar-orto">Remover ortofoto</button>' : ''}
     <a class="cartao" target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=map&center=${lat.toFixed(6)}%2C${lon.toFixed(6)}&zoom=${Math.min(21, z)}&basemap=satellite"><b>Abrir no Google Maps</b><span>Imagem detalhada deste ponto. Precisa de internet</span></a>
     <a class="cartao" target="_blank" rel="noopener" href="https://earth.google.com/web/@${lat.toFixed(6)},${lon.toFixed(6)},0a,${alt}d,35y,0h,0t,0r"><b>Abrir no Google Earth</b><span>Para desenhar o perímetro com imagem detalhada</span></a>
@@ -288,16 +296,19 @@ const A = {
   async 'tirar-orto'() { if (!(await confirmar('Remover a ortofoto?', 'O arquivo original não é apagado.', 'Remover', true))) return; await db.excluirMapa(S.v.id + ':orto'); render(); },
   'ir-coord'() { const t = $('#coord').value, c = G.lerCoordenada(t); if (!c) return toast(/goo\.gl/.test(t) ? 'Link curto não serve. No Google Maps, segure o dedo no local e copie os números.' : 'Não reconheci. Use, por exemplo: -22.400000, -50.100000', true); fecharFolha(); M.irPara(c); },
   'perimetro-aqui'() { fecharFolha(); if (liberado()) comecarDesenho('perimetro'); },
+  async fundo(e) { S.v.fundo = e.dataset.k; await salvarV(); fecharFolha(); render(); },
   async satelite() {
     const lim = G.limites([S.v.imovel.perimetro].filter(Boolean)) || M.areaVisivel(); if (!lim) return toast(naTela('mapa') ? 'Aproxime o mapa até ver a região da fazenda e tente de novo.' : 'Abra o mapa e aproxime a região da fazenda.', true);
     if (!navigator.onLine) return toast('Sem internet. Baixe a imagem antes de ir a campo.', true);
-    const vid = S.v.id; folha('Imagem de satélite', '<p id="prog">Preparando…</p><p class="mudo">Pode levar um minuto. A imagem fica guardada para uso sem internet.</p>');
-    const av = (t) => { const p = $('#prog'); if (p) p.textContent = t; }, guardar = ({ _cv, ...r }) => db.salvarMapa({ id: vid, ...r }); let base = null, det = null, erro = null;
+    const vid = S.v.id; folha('Imagem de satélite', '<p id="prog">Preparando…</p><p class="mudo">Pode levar alguns minutos em fazenda grande. Mantenha o app aberto, de preferência no Wi-Fi.</p>');
+    const av = (t) => { const p = $('#prog'); if (p) p.textContent = t; }, guardar = ({ _cv, ...r }) => db.salvarMapa({ id: vid, ...r }); let base = null, det = null, sp = null, erro = null, erroSp = null;
+    // foto do Estado primeiro: é a que serve para marcar
+    try { const novas = new Map(), g = await baixarEstado(lim, (n, p) => novas.set(n, p), av); await db.trocarEstado(vid, g, novas); sp = g; } catch (e) { erroSp = e; }
     // primeiro a imagem simples, que é rápida; depois a de 2 m, que a substitui
     try { base = await baixarMapa(lim, av); await guardar(base); } catch (e) { erro = e; }
     try { det = await baixarDetalhe(lim, await fetch('data/cbers-sp.json').then((r) => r.json()), base, av); await guardar(det); } catch (e) { erro = e; }
-    fecharFolha(); const f = det || base; if (!f) return toast(`Não consegui baixar: ${erro.message}`, true);
-    toast(det ? `Imagem de ${num(det.metros, det.metros % 1 ? 1 : 0)} m guardada no aparelho (${num(det.blob.size / 1024)} KB).` : `Só consegui a imagem simples, de 10 m. ${erro.message}`, !det); if (S.v?.id === vid) render();
+    fecharFolha(); const f = sp || det || base; if (!f) return toast(`Não consegui baixar: ${erroSp.message}`, true);
+    toast(sp ? `Foto aérea de ${num(sp.detalhe * 100)} cm guardada no aparelho.${det ? '' : ' A imagem recente de satélite falhou; tente de novo depois.'}` : `A foto de 25 cm não veio: ${erroSp.message} Ficou a imagem de ${num(f.metros)} m.`, !sp); if (S.v?.id === vid) render();
   },
   registrar: () => folha('O que você quer registrar?', `<div class="tipos">${Object.entries(C.TIPOS).map(([k, T]) => `<button class="cartao" data-a="novo-item" data-k="${k}"><i class="bol" style="background:${T.cor}"></i><b>${T.nome}</b><span>${T.ajuda}</span></button>`).join('')}</div>`),
   'novo-item': (e) => { const k = e.dataset.k; fecharFolha(); if (C.TIPOS[k].geom === 'divisa' && !S.v.imovel.perimetro) return toast('Defina primeiro o perímetro, no Cadastro.', true); if (naTela('mapa')) comecarDesenho(k); else { S.desenhar = k; ir(rota('mapa')); } },
@@ -310,7 +321,7 @@ const A = {
     if (!(await salvarI(it))) return; S.itens.push(it); if (S.v.naoExiste[d.tipo]) { delete S.v.naoExiste[d.tipo]; await salvarV(); }
     S.q[it.id] = 0; fimDesenho(); ir(`#/v/${S.v.id}/item/${it.id}`);
   },
-  async resp(e) { const it = itemAtual(), n = S.q[it.id], p = C.ativas(it.tipo, it.dados)[n]; if (await responder(it, p, e.dataset.o)) { if (C.ehOutro(p, e.dataset.o)) { telaItem(it.id); $('#outro')?.focus(); return; } S.q[it.id] = n + 1; telaItem(it.id); } },
+  async resp(e) { const it = itemAtual(), n = S.q[it.id], p = C.ativas(it.tipo, it.dados)[n]; if (p.id === 'olhar') it.dados._olharEm = new Date().toISOString(); if (await responder(it, p, e.dataset.o)) { if (C.ehOutro(p, e.dataset.o)) { telaItem(it.id); $('#outro')?.focus(); return; } S.q[it.id] = n + 1; telaItem(it.id); } },
   async fonte(e) { const it = itemAtual(), p = C.ativas(it.tipo, it.dados)[S.q[it.id]], v = { ...(it.dados[p.id] || {}) }, f = e.dataset.f; if (f in v) delete v[f]; else v[f] = C.FONTES.find((x) => x.id === f).opcoes.length ? '' : 'presente'; const y = scrollY; await responder(it, p, Object.keys(v).length ? v : null); telaItem(it.id); scrollTo(0, y); },
   async cuidado(e) { const it = itemAtual(), p = C.ativas(it.tipo, it.dados)[S.q[it.id]]; const y = scrollY; await responder(it, p, { ...it.dados[p.id], [e.dataset.f]: e.dataset.k }); telaItem(it.id); scrollTo(0, y); },
   async 'sem-fontes'() { const it = itemAtual(), n = S.q[it.id]; if (await responder(it, C.ativas(it.tipo, it.dados)[n], {})) { S.q[it.id] = n + 1; telaItem(it.id); } },
@@ -320,7 +331,7 @@ const A = {
   'abrir-pergunta': (e) => { const it = S.itens.find((i) => i.id === e.dataset.i); S.q[it.id] = C.ativas(it.tipo, it.dados).findIndex((p) => p.id === e.dataset.q); ir(`#/v/${S.v.id}/item/${it.id}`); },
   pergunta: (e) => { const it = itemAtual(); S.q[it.id] = Number(e.dataset.n); telaItem(it.id); },
   continuar: () => { const it = itemAtual(), f = C.emBranco(it.tipo, it.dados)[0]; S.q[it.id] = C.ativas(it.tipo, it.dados).findIndex((p) => p.id === f.id); telaItem(it.id); },
-  async copiar(e) { const it = itemAtual(), o = S.itens.find((i) => i.id === e.dataset.i); const { obs, _ns, nome, ...d } = structuredClone(o.dados); it.dados = d; it.copiadoDe = o.id; if (await salvarI(it)) { S.q[it.id] = 'resumo'; telaItem(it.id); toast('Respostas copiadas. Confira uma a uma.'); } },
+  async copiar(e) { const it = itemAtual(), o = S.itens.find((i) => i.id === e.dataset.i); const { obs, _ns, nome, olhar, _olharEm, ...d } = structuredClone(o.dados); it.dados = d; it.copiadoDe = o.id; if (await salvarI(it)) { S.q[it.id] = 'resumo'; telaItem(it.id); toast('Respostas copiadas. Confira uma a uma.'); } },
   async foto(e) {
     const it = itemAtual(), pos = posAtual(), antes = await lerCampo(); if (!antes) return; const f = await escolher('image/*', !!e.dataset.c); if (!f) return;
     try {
@@ -380,7 +391,7 @@ async function prepararOffline() {
   try {
     [S.medidas, S.risco, S.regras, S.mf] = await Promise.all([fetch('data/plano.json').then((r) => r.json()), fetch('data/risco.json').then((r) => r.json()), fetch('data/regras.json').then((r) => r.json()), fetch('data/modulos-fiscais.json').then((r) => r.json()).then((x) => x.municipios)]);
     S.tecnico = (await db.config('tecnico')) || ''; S.precos = (await db.config('precos')) || {}; S.validacao = (await db.config('validacao')) || null; const t = await db.config('trilhaAtiva');
-    await render(); if (t && (await db.vistoria(t))) { await iniciarTrilha(t); ligarGPS(eventoGPS); toast('A gravação da trilha foi retomada.'); }
+    S.aberto = true; await render(); if (t && (await db.vistoria(t))) { await iniciarTrilha(t); ligarGPS(eventoGPS); toast('A gravação da trilha foi retomada.'); }
     prepararOffline().catch(() => { S.pronto = false; if (!S.v) render(); });
   } catch (e) { console.error(e); app.innerHTML = `<p class="carregando">Não foi possível abrir o app: ${esc(e.message)}</p>`; }
 })();

@@ -47,13 +47,16 @@ export const db = {
   salvarPontoTrilha: (p) => tx('trilha', 'readwrite', (s) => s.put(p)),
   mapa: (id) => tx('mapas', 'readonly', (s) => s.get(id)),
   // do menos para o mais detalhado
-  mapas: async (id) => (await Promise.all([id, id + ':orto'].map((x) => tx('mapas', 'readonly', (s) => s.get(x))))).filter(Boolean),
+  mapas: async (id) => (await Promise.all([id, id + ':sp', id + ':orto'].map((x) => tx('mapas', 'readonly', (s) => s.get(x))))).filter(Boolean),
+  pecas: (id) => tx('mapas', 'readonly', (s) => s.getAll(IDBKeyRange.bound(id + ':p:', id + ':p:\uffff'))),
+  // troca a foto do Estado de uma vez: se o download falhar no meio, a anterior continua valendo
+  trocarEstado: (id, geral, novas) => tx('mapas', 'readwrite', (s) => { s.delete(IDBKeyRange.bound(id + ':p:', id + ':p:\uffff')); novas.forEach((p, n) => s.put({ id: `${id}:p:${n}`, ...p })); return s.put({ id: id + ':sp', ...geral }); }),
   excluirMapa: (id) => tx('mapas', 'readwrite', (s) => s.delete(id)),
   salvarMapa: (m) => tx('mapas', 'readwrite', (s) => s.put(m)),
   config: async (id) => (await tx('config', 'readonly', (s) => s.get(id)))?.valor,
   setConfig: (id, valor) => tx('config', 'readwrite', (s) => s.put({ id, valor })),
   excluirVistoria: (id) => tx(['vistorias', 'itens', 'fotos', 'trilha', 'mapas'], 'readwrite', (v, ...r) => {
-    v.delete(id); r[3].delete(id); r[3].delete(id + ':orto');
+    v.delete(id); r[3].delete(id); r[3].delete(id + ':orto'); r[3].delete(id + ':sp'); r[3].delete(IDBKeyRange.bound(id + ':p:', id + ':p:\uffff'));
     for (const s of r.slice(0, 3)) s.index('vistoriaId').openKeyCursor(id).onsuccess = (e) => { const c = e.target.result; if (c) { s.delete(c.primaryKey); c.continue(); } };
   }),
   // Restaura um backup inteiro de uma vez; se algo falhar, nada muda.

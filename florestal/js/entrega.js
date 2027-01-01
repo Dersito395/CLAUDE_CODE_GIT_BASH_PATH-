@@ -23,7 +23,7 @@ const nivelTxt = (p) => (p ? `${selo(p.t.nivel)}${p.t.nivel === D.NV ? `<small>e
 function total(S, m) { let min = 0, max = 0, orc = 0; for (const a of m.sel) { const c = PL.custo(a, m.p.reg[a.id], S.precos); if (c?.max !== undefined) { min += c.min; max += c.max; if (c.falta?.length) orc++; } else if (c) orc++; } return { min, max, orc }; }
 
 export function telaPlano(x) {
-  if (!x.naTela('plano')) return; const { S, app, topo, linhaTopo, rota } = x, m = montar(x), hoje = D.diagnosticar(S.v, S.itens, S.risco, 'hoje'), c = total(S, m), hj = hojeISO(), feitas = m.sel.filter((a) => a.sit === 'feita').length;
+  if (!x.naTela('plano')) return; x.marcarVisto(); const { S, app, topo, linhaTopo, rota } = x, m = montar(x), hoje = D.diagnosticar(S.v, S.itens, S.risco, 'hoje'), c = total(S, m), hj = hojeISO(), feitas = m.sel.filter((a) => a.sit === 'feita').length;
   app.innerHTML = `${topo('Plano de ação', linhaTopo(), rota('risco'))}<section class="corpo">${x.avisoUso()}
   <div class="tres">${[['Hoje', hoje], ['Pior da seca', m.base], ['Depois do plano', m.depois]].map(([n, d]) => `<div><span>${n}</span>${nivelTxt(PL.piorTalhao(d))}</div>`).join('')}</div><p class="mudo">Pior talhão em cada cenário. "Depois" supõe as ações marcadas feitas e mantidas, na seca. O que depende do vizinho não é somado.</p>
   ${m.depois.talhoes.length > 1 ? `<details class="cartao"><summary><b>Ver por talhão</b></summary><table><tbody>${m.base.talhoes.map((t) => { const d = m.depois.talhoes.find((z) => z.item.id === t.item.id), n = (z) => (z.nivel === D.NV ? 'Não verif.' : z.nivel); return `<tr><td>${esc(C.tituloItem(t.item))}</td><td>${n(t)} → <b>${n(d)}</b></td></tr>`; }).join('')}</tbody></table></details>` : ''}
