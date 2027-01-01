@@ -54,6 +54,16 @@
 | Proposta separada, com aviso de livre escolha de fornecedor | Separa necessidade técnica de venda |
 | Cópia do resultado guardada a cada relatório | Saber o que foi entregue e com quais pesos |
 
+## Mapas legíveis (01/01/2027)
+
+| Decisão | Motivo |
+| --- | --- |
+| CBERS-4A de 2 m como fundo, com cores ajustadas pelo Sentinel | O Sentinel, de 10 m, vira borrão em fazenda pequena |
+| Ortofoto do drone por GeoTIFF | Detalhe de centímetros, da própria Fire Command, sem limite de uso |
+| Google, Esri e Mapbox fora do app | Pelas informações encontradas, os termos restringem guardar e usar sem internet |
+| No PDF, imagem grossa demais para a escala não entra | Mapa limpo é mais útil que borrão |
+| Mesmo código no mapa e no PDF (T, D, B, E, A, R, O) | Conferir o documento em campo |
+
 ## Falta você validar ou enviar
 
 **Documentos**

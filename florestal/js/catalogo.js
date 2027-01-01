@@ -124,3 +124,7 @@ export function tituloItem(i) {
   const s = { talhao: () => t('vegetacao'), trecho: () => t('vizinho.vegetacao') && `vizinho: ${t('vizinho.vegetacao')}`, bem: () => d.nome || t('tipo'), recurso: () => t('tipo') && `${d.quantidade ? d.quantidade + ' × ' : ''}${t('tipo')}`, agua: () => t('tipo'), rota: () => t('tipo'), ponto: () => t('assunto') }[i.tipo]();
   return i.tipo === 'talhao' || i.tipo === 'trecho' ? `${T.nome} ${i.numero}${s ? ' · ' + s : ''}` : s || `${T.nome} ${i.numero}`;
 }
+
+// Código curto usado no mapa e nos documentos: T1 talhão, D1 divisa, B1 pessoas e bens, E1 equipamento, A1 água, R1 rota, O1 observação.
+export const SIGLA = { talhao: 'T', trecho: 'D', bem: 'B', recurso: 'E', agua: 'A', rota: 'R', ponto: 'O' };
+export const codigo = (i) => SIGLA[i.tipo] + i.numero;

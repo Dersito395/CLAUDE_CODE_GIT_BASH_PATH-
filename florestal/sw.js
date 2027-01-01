@@ -1,8 +1,8 @@
 /* Fire Command Florestal: guarda o app inteiro para uso sem internet. Dados e mapas ficam no IndexedDB. */
-const VERSAO = 'fc-florestal-v7';
+const VERSAO = 'fc-florestal-v8';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './css/app.css', './lib/leaflet.css', './lib/leaflet.js', './lib/geotiff.js', './lib/jspdf.umd.min.js', './lib/jspdf.plugin.autotable.min.js',
   './js/app.js', './js/catalogo.js', './js/db.js', './js/exemplo.js', './js/exportar.js', './js/geo.js', './js/gps.js', './js/importar.js', './js/mapa.js', './js/entrega.js', './js/motor.js', './js/pdf.js', './js/plano.js', './js/risco.js', './js/satelite.js', './js/ui.js',
-  './data/regras.json', './data/risco.json', './data/plano.json', './data/modulos-fiscais.json', './img/logo.png', './img/icon-192.png', './img/icon-512.png'];
+  './data/regras.json', './data/risco.json', './data/plano.json', './data/cbers-sp.json', './data/modulos-fiscais.json', './img/logo.png', './img/icon-192.png', './img/icon-512.png'];
 // Outro app do mesmo site pode apagar este cache; por isso o app pede a conferência a cada abertura.
 async function completar() {
   const c = await caches.open(VERSAO); const falta = [];

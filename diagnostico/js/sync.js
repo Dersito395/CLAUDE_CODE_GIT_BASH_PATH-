@@ -74,12 +74,10 @@ export async function sincronizar(aoProgresso = () => {}) {
   const resumo = { enviados: 0, recebidos: 0, fotos: 0, excluidos: 0 };
 
   // 1) exclusões feitas offline
-  const excluidos = (await db.config('excluidos')) || [];
-  for (const id of excluidos) {
-    const { error } = await cliente.from('diagnosticos').delete().eq('id', id);
-    if (!error) resumo.excluidos++;
-  }
-  await db.setConfig('excluidos', []);
+  // (se o diagnóstico voltou ao aparelho por um backup, a exclusão deixa de valer)
+  const noAparelho = new Set((await db.listar()).map((d) => d.id));
+  const excluidos = ((await db.config('excluidos')) || []).filter((id) => !noAparelho.has(id));
+  for (const id of excluidos) await cliente.from('diagnosticos').delete().eq('id', id);
 
   // 2) envio dos diagnósticos alterados
   const enviadas = new Set((await db.config('fotosEnviadas')) || []);
@@ -120,8 +118,16 @@ export async function sincronizar(aoProgresso = () => {}) {
   aoProgresso('Buscando atualizações…');
   const { data: remotos, error } = await cliente.from('diagnosticos').select('id, atualizado_em');
   if (error) throw new Error('Falha ao listar diagnósticos: ' + error.message);
+  // A lista da nuvem confirma o que saiu mesmo. O que falhou continua na fila e não volta para o aparelho.
+  const naNuvem = new Set((remotos || []).map((r) => r.id));
+  const pendentes = new Set(excluidos.filter((id) => naNuvem.has(id)));
+  const resolvidos = new Set([...noAparelho, ...excluidos.filter((id) => !pendentes.has(id))]);
+  await db.setConfig('excluidos', ((await db.config('excluidos')) || []).filter((id) => !resolvidos.has(id)));
+  resumo.excluidos = excluidos.length - pendentes.size;
+  resumo.exclusoesPendentes = pendentes.size;
   const porId = new Map((await db.listar()).map((d) => [d.id, d]));
   for (const rm of remotos || []) {
+    if (pendentes.has(rm.id)) continue;
     const lc = porId.get(rm.id);
     if (lc && (lc.pendenteSync || new Date(lc.atualizadoEm) >= new Date(rm.atualizado_em))) continue;
     const { data: linha } = await cliente.from('diagnosticos').select('dados').eq('id', rm.id).single();
