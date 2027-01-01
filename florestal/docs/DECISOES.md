@@ -58,7 +58,10 @@
 
 | Decisão | Motivo |
 | --- | --- |
-| CBERS-4A de 2 m como fundo, com cores ajustadas pelo Sentinel | O Sentinel, de 10 m, vira borrão em fazenda pequena |
+| Foto aérea do Estado, de 25 cm, como fundo principal (02/01/2027) | 2 m ainda não bastava para apontar cerca, casa e carreador |
+| O técnico escolhe entre "Nítida" (2023/2024) e "Recente" (INPE) | A nítida não mostra mudança de cultura ou obra nova |
+| Fazenda grande guardada em até cerca de 120 pedaços, só os visíveis na tela | Não cabe inteira na memória do celular |
+| CBERS-4A de 2 m como imagem recente, com cores ajustadas pelo Sentinel | O Sentinel, de 10 m, vira borrão em fazenda pequena |
 | Ortofoto do drone por GeoTIFF | Detalhe de centímetros, da própria Fire Command, sem limite de uso |
 | Google, Esri e Mapbox fora do app | Pelas informações encontradas, os termos restringem guardar e usar sem internet |
 | No PDF, imagem grossa demais para a escala não entra | Mapa limpo é mais útil que borrão |

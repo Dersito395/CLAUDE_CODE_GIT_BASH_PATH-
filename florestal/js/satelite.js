@@ -78,6 +78,34 @@ export async function baixarDetalhe(lim, cobertura, base, aviso = () => {}) {
   throw falha;
 }
 
+// ---------- ortofoto oficial do Estado de São Paulo, 25 cm (IGC, IDE-SP) ----------
+const IGC = 'https://www.idesp.sp.gov.br/geoimage/idesp_raster/wms?service=WMS&version=1.1.1&request=GetMap&layers=ORTOFOTOS_SP_2023_2024&styles=&srs=EPSG:3857&format=image/jpeg', RT = 6378137, LADO = 1024, MAX_PECAS = 120;
+// A foto original é escura e apagada: clareia e realça para ler sob sol e no papel.
+const REALCE = Uint8ClampedArray.from({ length: 256 }, (_, v) => 255 * (v / 255) ** 0.8 * 1.06);
+function realcar(d) { let branco = 0; for (let k = 0; k < d.length; k += 4) { const a = d[k], b = d[k + 1], c = d[k + 2]; if (a > 252 && b > 252 && c > 252) branco++; const m = (a + b + c) / 3; for (let n = 0; n < 3; n++) d[k + n] = REALCE[Math.max(0, Math.min(255, Math.round(m + (d[k + n] - m) * 1.35)))]; } return branco / (d.length / 4); }
+// Guarda uma visão geral (até 4000 pontos) e, se a fazenda for maior que isso, também os pedaços em detalhe.
+export async function baixarEstado(lim, guardarPeca, aviso = () => {}) {
+  const A = area(lim, 500), k = 1 / Math.cos((A.lat * Math.PI) / 180), rad = Math.PI / 180, res = Math.max(0.25, Math.sqrt((A.larg * A.alt) / (MAX_PECAS * 0.85 * LADO * LADO))), lado = LADO * res * k;
+  const x0 = RT * A.o * rad, y1 = RT * my(A.n), nx = Math.ceil((RT * A.l * rad - x0) / lado), ny = Math.ceil((y1 - RT * my(A.s)) / lado), f = Math.min(1, 4000 / (Math.max(nx, ny) * LADO)), p = Math.floor(LADO * f), pecas = f < 0.85 ? nx * ny : 0;
+  const lon = (x) => x / RT / rad, lat = (y) => (Math.atan(Math.exp(y / RT)) * 360) / Math.PI - 90, g = document.createElement('canvas'); g.width = nx * p; g.height = ny * p; const gx = g.getContext('2d'); gx.imageSmoothingQuality = 'high';
+  let fila = 0, prontas = 0, vazio = 0, falha = null; aviso('Baixando a foto aérea do Estado, de 25 cm…');
+  const uma = async () => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = LADO; const cx = cv.getContext('2d', { willReadFrequently: true });
+    while (fila < nx * ny && !falha) {
+      const n = fila++, i = n % nx, j = (n / nx) | 0, b = [x0 + i * lado, y1 - (j + 1) * lado, x0 + (i + 1) * lado, y1 - j * lado];
+      try {
+        let bl; for (let t = 0; ; t++) { try { bl = await buscar(`${IGC}&width=${LADO}&height=${LADO}&bbox=${b.join(',')}`, 'blob'); if (!bl.type.startsWith('image/')) throw new Error('O servidor do Estado não devolveu a imagem'); break; } catch (e) { if (t >= 2) throw e; await new Promise((ok) => { setTimeout(ok, 800 * (t + 1)); }); } }
+        const im = await createImageBitmap(bl); cx.drawImage(im, 0, 0); im.close(); const d = cx.getImageData(0, 0, LADO, LADO); vazio += realcar(d.data); cx.putImageData(d, 0, 0); gx.drawImage(cv, i * p, j * p, p, p);
+        if (pecas) await guardarPeca(n, { blob: await new Promise((ok) => { cv.toBlob(ok, 'image/jpeg', 0.82); }), limites: [lon(b[0]), lat(b[1]), lon(b[2]), lat(b[3])] });
+        aviso(`Baixando a foto aérea do Estado… ${Math.round((++prontas / (nx * ny)) * 100)}%`);
+      } catch (e) { falha = e; }
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, uma)); if (falha) throw falha;
+  if (vazio / (nx * ny) > 0.2) throw new Error('O Estado não tem foto aérea completa desta área.');
+  const blob = await new Promise((ok) => { g.toBlob(ok, 'image/jpeg', 0.85); }); return { blob, limites: [lon(x0), lat(y1 - ny * lado), lon(x0 + nx * lado), lat(y1)], cena: 'ORTOFOTOS_SP_2023_2024', data: '2024-01-01T12:00:00Z', quando: '2023/2024', metros: +(res / (p / LADO)).toFixed(2), detalhe: +res.toFixed(2), pecas, credito: 'Ortofoto IGC-SP / IDE-SP', parcial: false };
+}
+
 // ---------- ortofoto do drone (GeoTIFF) ----------
 export async function importarOrtofoto(arquivo, aviso = () => {}) {
   aviso('Lendo a ortofoto…'); let tif; try { tif = await window.GeoTIFF.fromBlob(arquivo); } catch { throw new Error('O arquivo não é um GeoTIFF válido.'); }

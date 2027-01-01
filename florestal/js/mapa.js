@@ -13,7 +13,7 @@ export function fecharMapa() {
 }
 export async function abrirMapa(el, v, itens, { aoTocarItem, aoDesenhar, risco = null }) {
   fecharMapa(); avisar = aoDesenhar || (() => {});
-  const mapa = L.map(el, { zoomControl: false, zoomSnap: 0.25, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, attributionControl: true, maxZoom: 21, minZoom: 4, tap: false }); m = mapa; m.vid = v.id; window.__mapa = m;
+  const mapa = L.map(el, { zoomControl: false, zoomSnap: 0.25, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, attributionControl: true, maxZoom: 22, minZoom: 4, tap: false }); m = mapa; m.vid = v.id; window.__mapa = m;
   m.attributionControl.setPrefix(''); L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(m);
   cam = { trilha: L.layerGroup().addTo(m), per: L.layerGroup().addTo(m), itens: L.layerGroup().addTo(m), des: L.layerGroup().addTo(m) };
   const lim = G.limites([v.imovel.perimetro, ...itens.map((i) => i.geom)].filter(Boolean));
@@ -26,11 +26,20 @@ export async function abrirMapa(el, v, itens, { aoTocarItem, aoDesenhar, risco =
   desenharItens(v, itens, aoTocarItem, risco); if (!risco) mostrarPosicao();
   const [fundos, pts] = await Promise.all([db.mapas(v.id), db.trilha(v.id)]);
   if (m !== mapa) return; if (risco) pts.length = 0;
-  fundos.forEach((f, k) => { const u = URL.createObjectURL(f.blob), [o, s, l, n] = f.limites; urlFundo.push(u); L.imageOverlay(u, [[s, o], [n, l]], { zIndex: k + 1, attribution: creditoMapa(f) }).addTo(m); });
-  const seg = {}; pts.forEach((p) => (seg[p.seg] ||= []).push(ll(p.c)));
+  const sp = fundos.find((f) => f.id === v.id + ':sp'), recente = v.fundo === 'recente';
+  fundos.filter((f) => f !== sp || !recente).forEach((f) => { const k = fundos.indexOf(f) * 2; const u = URL.createObjectURL(f.blob), [o, s, l, n] = f.limites; urlFundo.push(u); L.imageOverlay(u, [[s, o], [n, l]], { zIndex: k + 1, attribution: sp && !recente && f !== sp ? creditoMapa(f).replace('Imagem CBERS-4A/WPM, ', '') : creditoMapa(f) }).addTo(m); });
+  if (sp?.pecas && !recente) pedacos(mapa, await db.pecas(v.id));
+  if (m !== mapa) return; const seg = {}; pts.forEach((p) => (seg[p.seg] ||= []).push(ll(p.c)));
   for (const [k, s] of Object.entries(seg)) linhaTrilha(k, s);
 }
-export const creditoMapa = (f) => `${f.credito || 'Contém dados Copernicus Sentinel'} · ${new Date(f.data).toLocaleDateString('pt-BR')}`;
+// Só os pedaços visíveis ficam na tela: uma fazenda grande não cabe na memória do celular.
+function pedacos(mapa, l) {
+  if (m !== mapa) return; const vis = new Map();
+  const ver = () => { if (m !== mapa) return; const b = mapa.getBounds().pad(0.15), longe = mapa.getZoom() < 16.5; l.forEach((p, n) => { const [o, s, e, t] = p.limites, q = !longe && b.intersects([[s, o], [t, e]]), c = vis.get(n); if (q && !c) { const u = URL.createObjectURL(p.blob); vis.set(n, { u, k: L.imageOverlay(u, [[s, o], [t, e]], { zIndex: 3 }).addTo(mapa) }); } else if (!q && c) { c.k.remove(); URL.revokeObjectURL(c.u); vis.delete(n); } }); };
+  mapa.on('moveend', ver); mapa.on('unload', () => vis.forEach((c) => URL.revokeObjectURL(c.u))); ver();
+}
+export const quandoMapa = (f) => f.quando || new Date(f.data).toLocaleDateString('pt-BR');
+export const creditoMapa = (f) => `${f.credito || 'Contém dados Copernicus Sentinel'} · ${quandoMapa(f)}`;
 const linhas = {};
 function linhaTrilha(seg, pts) { linhas[seg] = L.polyline(pts, { color: '#fff', weight: 3, opacity: 0.9, dashArray: '1 6', interactive: false }).addTo(cam.trilha); }
 export function novoPontoTrilha(p) { if (!m || m.vid !== p.vistoriaId) return; if (linhas[p.seg] && cam.trilha.hasLayer(linhas[p.seg])) linhas[p.seg].addLatLng(ll(p.c)); else linhaTrilha(p.seg, [ll(p.c)]); }
