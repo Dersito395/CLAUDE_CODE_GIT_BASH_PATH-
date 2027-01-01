@@ -285,7 +285,7 @@ export async function sincronizarSilencioso(mostrar = false) {
     if (S.D) await salvarAgora();
     const r = await nuvem.sincronizar((m) => mostrar && toast(m));
     if (r.regras) await carregarBase();
-    if (mostrar) toast(`Sincronizado: ${r.enviados} enviado(s), ${r.recebidos} recebido(s)`);
+    if (mostrar) toast(`Sincronizado: ${r.enviados} enviado(s), ${r.recebidos} recebido(s)${r.exclusoesPendentes ? `. ${r.exclusoesPendentes} exclusão(ões) ainda não aceita(s) pela nuvem; o app tentará de novo` : ''}`);
     if (!S.D) render();
   } catch (e) { if (mostrar) toast(e.message, true); }
 }
