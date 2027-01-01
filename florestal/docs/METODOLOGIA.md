@@ -103,6 +103,13 @@ O plano do exemplo: rebaixar o pasto, alargar o aceiro para 10 m limpos e contí
 - **Resposta sem informação vale zero.**
 - Parâmetros em `risco.json › campo`, todos **A VALIDAR**.
 
+### Plano de ação e cenário "depois" (Fase 3)
+- Cada ação muda respostas da vistoria numa cópia, e o motor recalcula. A vistoria original não é alterada.
+- O efeito do vizinho **não** é somado, porque não depende do cliente. Dado que falta continua faltando depois do plano.
+- **Ordem:** prioridade, proteção à vida (segunda saída primeiro), exigência legal e redução do risco. Quando todas as ações com efeito têm preço, ordena pela redução por real.
+- **Aceiro de referência:** 6 vezes a altura do combustível, entre 6 e 15 m. Com erosão ou terreno inclinado, indica roçada sem raspar o solo. É recomendação do modelo, **A VALIDAR**, e não exigência legal.
+- Medidas, alvos e pacotes de equipamento ficam em `data/plano.json`.
+
 ## 7. Nível da fazenda
 Mostrar sempre juntos: o pior talhão com pessoas, o pior talhão em geral e a distribuição por área. Nunca só a média.
 
