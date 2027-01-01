@@ -92,7 +92,16 @@ O plano do exemplo: rebaixar o pasto, alargar o aceiro para 10 m limpos e contí
 ## 6. Dado ausente e confiança
 - Falta de qualquer campo do cálculo → **"Não verificado"**, em cinza. Nunca "Baixo".
 - "Não existe aceiro" (vistoriado) é diferente de "aceiro não verificado".
-- Confiança (0–100%) = completude (60) + idade dos dados (20) + origem (20: medido em campo > drone > satélite > relato). Abaixo de 70%, o relatório sai como **preliminar**. Esta parte ainda não está no cálculo de referência.
+- Confiança (0–100%) = completude (60) + idade da visita (20: até 30 dias, cheio; até 90, metade) + evidência (20: registros com GPS ou foto). Abaixo de 70%, ou com área não verificada, fica **preliminar**.
+
+### Como o app aplica (Fase 2)
+- O cálculo roda duas vezes, com o que falta no **melhor** e no **pior** caso. Se o nível muda, o talhão sai "Não verificado", com a faixa possível ("entre Moderado e Crítico"). Se não muda, mostra o nível e o que falta. Sem os dados do **próprio talhão**, nunca fecha nível.
+- **Ligação no mapa:** trecho de divisa a até 60 m do talhão e bem a até 200 m. Cada talhão usa a própria vegetação do lado de dentro, porque um trecho pode passar por vários.
+- **Vizinho sem vegetação** (estrada, rio): a faísca cai direto na borda, reduzida pelo aceiro. Sem essa regra, a rodovia sumiria do cálculo.
+- **Pior da seca:** vegetação "muito seca" (mata e várzea, "seca"), com altura e quantidade vistas na visita. Ainda não simula o crescimento da cultura até lá.
+- **A própria vegetação** conta como bem que se perde.
+- **Resposta sem informação vale zero.**
+- Parâmetros em `risco.json › campo`, todos **A VALIDAR**.
 
 ## 7. Nível da fazenda
 Mostrar sempre juntos: o pior talhão com pessoas, o pior talhão em geral e a distribuição por área. Nunca só a média.

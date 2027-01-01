@@ -11,8 +11,8 @@ export function fecharMapa() {
   if (!m) return; visao[m.vid] = { c: m.getCenter(), z: m.getZoom() };
   m.stop(); m.remove(); m = null; desenho = null; eu = halo = null; if (urlFundo) URL.revokeObjectURL(urlFundo); urlFundo = null;
 }
-export async function abrirMapa(el, v, itens, { aoTocarItem, aoDesenhar }) {
-  fecharMapa(); avisar = aoDesenhar;
+export async function abrirMapa(el, v, itens, { aoTocarItem, aoDesenhar, risco = null }) {
+  fecharMapa(); avisar = aoDesenhar || (() => {});
   const mapa = L.map(el, { zoomControl: false, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, attributionControl: true, maxZoom: 20, minZoom: 4, tap: false }); m = mapa; m.vid = v.id; window.__mapa = m;
   m.attributionControl.setPrefix(''); L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(m);
   cam = { trilha: L.layerGroup().addTo(m), per: L.layerGroup().addTo(m), itens: L.layerGroup().addTo(m), des: L.layerGroup().addTo(m) };
@@ -21,9 +21,9 @@ export async function abrirMapa(el, v, itens, { aoTocarItem, aoDesenhar }) {
   else if (lim) m.fitBounds([[lim[1], lim[0]], [lim[3], lim[2]]], { padding: [30, 30], maxZoom: 17, animate: false });
   else if (gps.pos) m.setView(ll(gps.pos.c), 16, { animate: false }); else m.setView([-22.3, -49.9], 8, { animate: false });
   m.on('click', (e) => { if (desenho) tocar(gj(e.latlng)); });
-  desenharItens(v, itens, aoTocarItem); mostrarPosicao();
+  desenharItens(v, itens, aoTocarItem, risco); if (!risco) mostrarPosicao();
   const [fundo, pts] = await Promise.all([db.mapa(v.id), db.trilha(v.id)]);
-  if (m !== mapa) return;
+  if (m !== mapa) return; if (risco) pts.length = 0;
   if (fundo) { urlFundo = URL.createObjectURL(fundo.blob); const [o, s, l, n] = fundo.limites; L.imageOverlay(urlFundo, [[s, o], [n, l]], { attribution: `Contém dados Copernicus Sentinel · imagem de ${new Date(fundo.data).toLocaleDateString('pt-BR')}` }).addTo(m).bringToBack(); }
   const seg = {}; pts.forEach((p) => (seg[p.seg] ||= []).push(ll(p.c)));
   for (const [k, s] of Object.entries(seg)) linhaTrilha(k, s);
@@ -32,18 +32,19 @@ const linhas = {};
 function linhaTrilha(seg, pts) { linhas[seg] = L.polyline(pts, { color: '#fff', weight: 3, opacity: 0.9, dashArray: '1 6', interactive: false }).addTo(cam.trilha); }
 export function novoPontoTrilha(p) { if (!m || m.vid !== p.vistoriaId) return; if (linhas[p.seg] && cam.trilha.hasLayer(linhas[p.seg])) linhas[p.seg].addLatLng(ll(p.c)); else linhaTrilha(p.seg, [ll(p.c)]); }
 
-function desenharItens(v, itens, aoTocar) {
+function desenharItens(v, itens, aoTocar, risco) {
   const p = v.imovel.perimetro;
   if (p) {
     G.poligonos(p).forEach((pol) => L.polygon(pol.map((r) => r.map(ll)), { color: '#FFD23F', weight: 3, fill: false, interactive: false }).addTo(cam.per));
-    // o que falta percorrer aparece tracejado em vermelho
-    for (const f of G.cobertura(p, itens.filter((i) => i.tipo === 'trecho').map((i) => i.geom.coordinates)).faltas) L.polyline(f.coords.map(ll), { color: '#D8231B', weight: 5, dashArray: '2 10', interactive: false }).addTo(cam.per);
+    // o que falta percorrer aparece tracejado: vermelho na coleta, cinza no mapa de risco
+    for (const f of G.cobertura(p, itens.filter((i) => i.tipo === 'trecho').map((i) => i.geom.coordinates)).faltas) L.polyline(f.coords.map(ll), { color: risco ? '#6B7078' : '#D8231B', weight: 5, dashArray: '2 10', interactive: false }).addTo(cam.per);
   }
   for (const i of [...itens].sort((a, b) => 'talhao trecho'.indexOf(a.tipo) - 'talhao trecho'.indexOf(b.tipo))) {
-    const T = TIPOS[i.tipo], falta = faltam(i.tipo, i.dados).length; let c;
+    const T = TIPOS[i.tipo], falta = faltam(i.tipo, i.dados).length, z = risco?.(i); let c;
     if (i.geom.type === 'Point') c = L.marker(ll(i.geom.coordinates), { icon: L.divIcon({ className: '', iconSize: [36, 36], html: `<span class="pino${falta ? ' falta' : ''}" style="--c:${T.cor}">${T.nome[0]}</span>` }), title: tituloItem(i), alt: tituloItem(i) });
-    else if (i.geom.type === 'LineString') c = L.polyline(i.geom.coordinates.map(ll), { color: T.cor, weight: 8, opacity: 0.95 });
-    else c = L.polygon(i.geom.coordinates.map((r) => r.map(ll)), { color: T.cor, weight: 2, fillOpacity: 0.18, dashArray: falta ? '6 6' : null });
+    else if (i.geom.type === 'LineString') c = L.polyline(i.geom.coordinates.map(ll), { color: z?.cor || T.cor, weight: 8, opacity: 0.95, dashArray: z?.nv ? '4 12' : null });
+    else c = L.polygon(i.geom.coordinates.map((r) => r.map(ll)), z ? { color: '#fff', weight: 2, fillColor: z.cor, fillOpacity: 0.62, dashArray: z.nv ? '6 6' : null } : { color: T.cor, weight: 2, fillOpacity: 0.18, dashArray: falta ? '6 6' : null });
+    if (z && i.tipo === 'talhao') c.bindTooltip(z.rotulo, { permanent: true, direction: 'center', className: 'rot-risco' });
     c.on('click', (e) => { L.DomEvent.stop(e); if (desenho) tocar(gj(e.latlng)); else aoTocar(i.id); }).addTo(cam.itens);
   }
 }

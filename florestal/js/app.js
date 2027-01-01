@@ -8,8 +8,9 @@ import { importarArquivo } from './importar.js';
 import { baixarMapa } from './satelite.js';
 import * as X from './exportar.js';
 import { exemplo } from './exemplo.js';
+import { telaRisco, folhaTalhao, folhaTrecho, telaConformidade } from './risco.js';
 
-const S = { v: null, itens: [], tecnico: '', regras: null, mf: null, q: {}, pronto: null, novaVersao: null };
+const S = { v: null, itens: [], tecnico: '', regras: null, risco: null, cen: 'seca', mf: null, q: {}, pronto: null, novaVersao: null };
 const app = $('#app'), hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const ir = (h) => { if (location.hash === h) render(); else location.hash = h; };
 // Uma gravação que termina depois da troca de tela não pode redesenhar a tela antiga.
@@ -39,6 +40,7 @@ function pendencias() {
   for (const k of C.ESPERADOS) if (!S.itens.some((i) => i.tipo === k) && !S.v.naoExiste[k] && !(k === 'trecho' && c)) p.push({ t: `Nada registrado em ${C.TIPOS[k].plural}`, d: C.TIPOS[k].ajuda, h: rota('mapa'), nao: C.PODE_NAO_EXISTIR.includes(k) ? k : null });
   for (const i of S.itens) for (const [f, conf] of [[C.emBranco(i.tipo, i.dados)], [C.aConfirmar(i.tipo, i.dados), true]]) if (f.length) p.push({ conf, t: C.tituloItem(i), d: f.map((x) => C.detalheFalta(x, i.dados)).join(' · '), i: i.id, q: f[0].id });
   for (const [l, conf] of [[normasEmBranco()], [normas().filter((r) => !S.v.normas[r.id] && S.v.normasNS?.[r.id]), true]]) if (l.length) p.push({ conf, t: `Perguntas da norma (${l.length})`, d: l.map((r) => r.titulo).join(' · '), h: rota('normas') });
+  const cv = condVazias(); if (cv.length) p.push({ t: `Sobre a fazenda (${cv.length})`, d: cv.map((x) => x.texto).join(' · '), h: rota('normas') });
   return p;
 }
 // O que fazer depois de terminar um registro, na ordem do roteiro de campo.
@@ -47,9 +49,13 @@ function proximo() {
   if (!c) return { t: 'Definir o perímetro', h: rota('cadastro') };
   for (const k of C.ESPERADOS) if (k === 'trecho' ? c.faltas.length : !S.itens.some((i) => i.tipo === k) && !S.v.naoExiste[k]) return { t: C.TIPOS[k].nome, d: k };
   const i = S.itens.find((x) => C.emBranco(x.tipo, x.dados).length); if (i) return { t: `Completar ${C.TIPOS[i.tipo].nome.toLowerCase()} ${i.numero}`, h: `#/v/${S.v.id}/item/${i.id}` };
-  if (normasEmBranco().length) return { t: 'Perguntas da norma', h: rota('normas') };
-  return { t: 'Concluir vistoria', h: rota('pendencias') };
+  if (normasEmBranco().length || condVazias().length) return { t: 'Perguntas da norma', h: rota('normas') };
+  return { t: 'Ver o risco', h: rota('risco') };
 }
+// Perguntas gerais: definem o que é obrigatório e quanto tempo o socorro leva.
+const SN = [['sim', 'Sim'], ['nao', 'Não'], ['nao_sei', 'Não sei']];
+const CONDICOES = [{ id: 'afetado', texto: 'A fazenda já foi atingida por incêndio?', op: SN }, { id: 'areaRisco', texto: 'O órgão ambiental classificou o local como área de risco ou prioritária?', op: SN }, { id: 'usaFogo', texto: 'A fazenda usa fogo para prevenir incêndios (queima autorizada, aceiro queimado)?', op: SN }, { id: 'tempoBombeiros', texto: 'Quanto tempo os bombeiros levam até a fazenda?', op: [['ate_15', 'Até 15 min'], ['15_40', '15 a 40 min'], ['acima_40', 'Mais de 40 min'], ['nao_sei', 'Não sei']] }];
+const condVazias = () => CONDICOES.filter((x) => !S.v.condicoes?.[x.id]);
 const normasEmBranco = () => normas().filter((r) => !S.v.normas[r.id] && !S.v.normasNS?.[r.id]);
 function normas() {
   const p = porte(); if (!p) return [];
@@ -60,7 +66,7 @@ function normas() {
 const topo = (t, s, volta, extra = '') => `<header class="topo"><button class="bi" data-a="ir" data-h="${volta}" aria-label="Voltar">${ic('voltar')}</button><div class="tit"><b>${esc(t)}</b><span>${s}</span></div>${extra}</header>${S.v?.demo ? '<p class="demo">DEMONSTRAÇÃO · dados fictícios</p>' : ''}`;
 function abas(at) {
   const n = pendencias().filter((x) => !x.conf).length;
-  return `<nav class="abas">${[['mapa', 'mapa', 'Mapa'], ['lista', 'lista', 'Registros'], ['pendencias', 'alerta', 'Pendências'], ['mais', 'mais', 'Mais']].map(([r, i, t]) => `<a href="${rota(r)}" class="${at === r ? 'on' : ''}" ${at === r ? 'aria-current="page"' : ''}>${ic(i)}<span>${t}</span>${r === 'pendencias' && n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>`;
+  return `<nav class="abas">${[['mapa', 'mapa', 'Mapa'], ['lista', 'lista', 'Registros'], ['pendencias', 'alerta', 'Pendências'], ['risco', 'chama', 'Risco'], ['mais', 'mais', 'Mais']].map(([r, i, t]) => `<a href="${rota(r)}" class="${at === r ? 'on' : ''}" ${at === r ? 'aria-current="page"' : ''}>${ic(i)}<span>${t}</span>${r === 'pendencias' && n ? `<em>${n}</em>` : ''}</a>`).join('')}</nav>`;
 }
 const OB = '<i class="ob" title="obrigatório">*</i>', LEGENDA = `<p class="mudo">${OB} preenchimento obrigatório</p>`;
 const linhaTopo = () => `<i class="salvo">Salvo</i> · ${navigator.onLine ? 'com internet' : 'sem internet'}`;
@@ -192,7 +198,7 @@ function telaPendencias() {
   const p = pendencias(), c = cobre(), falta = p.filter((x) => !x.conf), conf = p.filter((x) => x.conf);
   const cartao = (x) => `<div class="cartao"><button class="limpo" ${x.i ? `data-a="abrir-pergunta" data-i="${x.i}" data-q="${x.q}"` : `data-a="ir" data-h="${x.h}"`}><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>${x.nao ? `<button class="btn" data-a="nao-existe" data-k="${x.nao}">Vistoriei: não existe</button>` : ''}</div>`;
   app.innerHTML = `${topo('Pendências', linhaTopo(), '#/')}<section class="corpo">${c ? `<p>Divisa vistoriada: <b>${metros(c.coberto)} de ${metros(c.total)}</b></p><div class="prog alta"><i style="width:${(c.coberto / c.total) * 100}%"></i></div>` : ''}
-  ${falta.length ? `<h2>Falta preencher <small>${falta.length}</small></h2>${falta.map(cartao).join('')}` : `<p class="estado ok">${conf.length ? 'Tudo foi preenchido.' : 'Vistoria completa.'} Faça o backup antes de sair da fazenda.</p><button class="btn prim largo" data-a="backup">Fazer backup</button>`}
+  ${falta.length ? `<h2>Falta preencher <small>${falta.length}</small></h2>${falta.map(cartao).join('')}` : `<p class="estado ok">${conf.length ? 'Tudo foi preenchido.' : 'Vistoria completa.'} Faça o backup antes de sair da fazenda.</p><button class="btn prim largo" data-a="backup">Fazer backup</button><button class="btn largo" data-a="ir" data-h="${rota('risco')}">Ver o risco</button>`}
   ${conf.length ? `<h2>Respondido "Não sei"</h2><p class="mudo">Você já respondeu. Se conseguir confirmar depois, toque para trocar. Se não, sairá como "não verificado" no diagnóstico, nunca como risco baixo.</p>${conf.map(cartao).join('')}` : ''}
   ${Object.keys(S.v.naoExiste).filter((k) => S.v.naoExiste[k]).map((k) => `<p class="mudo">${C.TIPOS[k].plural}: não existe. <button class="link" data-a="nao-existe" data-k="${k}">Desfazer</button></p>`).join('')}</section>${abas('pendencias')}`;
 }
@@ -200,7 +206,8 @@ function telaNormas(rolar) {
   if (!naTela('normas')) return;
   const l = normas(), p = porte(), branco = new Set(normasEmBranco().map((r) => r.id));
   app.innerHTML = `${topo('Perguntas da norma', linhaTopo(), rota('mais'))}<section class="corpo">${p ? `<p class="info">${p.nome} propriedade: ${l.length} perguntas. As regras ainda serão validadas pelo especialista; aqui só registramos as respostas.</p><p class="estado ${branco.size ? '' : 'ok'}">${branco.size ? `${branco.size} sem resposta, marcadas em laranja` : 'Todas respondidas'}</p>` : '<p class="info">Informe o município e o perímetro (ou a área) no cadastro para ver as perguntas certas para o tamanho da fazenda.</p>'}
-  ${l.map((r) => `<div class="cartao ${branco.has(r.id) ? 'branco' : ''}"><b>${esc(r.pergunta)} ${OB}</b><span class="mudo">${esc(r.titulo)} · ${esc(S.regras.fontes.find((f) => f.id === r.fonte)?.sigla || '')}${r.item ? ', ' + esc(r.item) : ''}</span><div class="seg">${[['sim', 'Sim'], ['nao', 'Não'], ['nao_sei', 'Não sei']].map(([k, t]) => `<button data-a="norma" data-i="${r.id}" data-k="${k}" class="${(S.v.normas[r.id] || (S.v.normasNS?.[r.id] ? 'nao_sei' : '')) === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('')}</section>`;
+  <h2>Sobre a fazenda</h2>${CONDICOES.map((x) => `<div class="cartao ${S.v.condicoes?.[x.id] ? '' : 'branco'}"><b>${x.texto} ${OB}</b><div class="seg">${x.op.map(([k, t]) => `<button data-a="condicao" data-i="${x.id}" data-k="${k}" class="${S.v.condicoes?.[x.id] === k ? 'on' : ''}" aria-pressed="${S.v.condicoes?.[x.id] === k}">${t}</button>`).join('')}</div></div>`).join('')}
+  ${l.length ? '<h2>Prevenção</h2>' : ''}${l.map((r) => `<div class="cartao ${branco.has(r.id) ? 'branco' : ''}"><b>${esc(r.pergunta)} ${OB}</b><span class="mudo">${esc(r.titulo)} · ${esc(S.regras.fontes.find((f) => f.id === r.fonte)?.sigla || '')}${r.item ? ', ' + esc(r.item) : ''}</span><div class="seg">${[['sim', 'Sim'], ['nao', 'Não'], ['nao_sei', 'Não sei']].map(([k, t]) => `<button data-a="norma" data-i="${r.id}" data-k="${k}" class="${(S.v.normas[r.id] || (S.v.normasNS?.[r.id] ? 'nao_sei' : '')) === k ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('')}</section>`;
   if (rolar && branco.size && branco.size < l.length) $('.cartao.branco').scrollIntoView({ block: 'center' });
 }
 async function telaMais() {
@@ -214,15 +221,18 @@ async function telaMais() {
   <h2>Excluir</h2><button class="btn perigo largo" data-a="excluir-vistoria">${ic('lixo')} Excluir esta vistoria</button></section>${abas('mais')}`;
 }
 
+// ---------- risco (Fase 2) ----------
+const ctx = () => ({ S, app, topo, abas, linhaTopo, rota, porte, normas, naTela });
+
 // ---------- rotas ----------
 let vez = 0;
 async function render() {
   const eu = ++vez, [, r, vid, tela, id] = location.hash.split('/'); fecharFolha(); document.body.classList.remove('desenhando');
-  if (tela !== 'mapa') M.fecharMapa();
+  if (tela !== 'mapa' && tela !== 'risco') M.fecharMapa();
   if (r !== 'v') return telaInicio();
   if (S.v?.id !== vid) { const v = await db.vistoria(vid), its = await db.itens(vid); if (eu !== vez) return; if (!v) return ir('#/'); S.v = v; S.itens = its; S.q = {}; }
-  if (['mapa', 'lista', 'pendencias'].includes(tela)) S.origem = tela;
-  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
+  if (['mapa', 'lista', 'pendencias', 'risco'].includes(tela)) S.origem = tela;
+  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, risco: () => telaRisco(ctx()), conformidade: () => telaConformidade(ctx()), pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
 }
 const escolher = (accept, camera) => new Promise((ok) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (camera) i.capture = 'environment'; i.style.display = 'none'; document.body.append(i); i.onchange = () => { ok(i.files[0]); i.remove(); }; i.oncancel = () => { ok(null); i.remove(); }; i.click(); });
 const itemAtual = () => S.itens.find((i) => i.id === location.hash.split('/')[4]);
@@ -307,6 +317,8 @@ const A = {
   async 'excluir-foto'(e) { const it = itemAtual(); if (!(await confirmar('Excluir a foto?', 'Não dá para desfazer.', 'Excluir', true))) return; it.fotos = it.fotos.filter((f) => f !== e.dataset.f); if (await salvarI(it)) await gravar(() => db.excluirFoto(e.dataset.f)); telaItem(it.id); },
   async 'excluir-item'() { const it = itemAtual(); if (!(await confirmar('Excluir este registro?', `${C.tituloItem(it)} sai do mapa e do diagnóstico.`, 'Excluir', true))) return; it.excluidoEm = new Date().toISOString(); if (await salvarI(it)) { S.itens = S.itens.filter((i) => i !== it); toast('Registro excluído.'); ir(rota(S.origem || 'mapa')); } },
   async 'nao-existe'(e) { const k = e.dataset.k; if (S.v.naoExiste[k]) delete S.v.naoExiste[k]; else S.v.naoExiste[k] = new Date().toISOString(); await salvarV(); telaPendencias(); },
+  async condicao(e) { (S.v.condicoes ||= {})[e.dataset.i] = e.dataset.k; const y = scrollY; await salvarV(); telaNormas(); scrollTo(0, y); },
+  cenario: (e) => { S.cen = e.dataset.k; telaRisco(ctx()); }, 'por-que': (e) => folhaTalhao(ctx(), e.dataset.i), 'por-que-trecho': (e) => folhaTrecho(ctx(), e.dataset.i),
   async norma(e) { const { i, k } = e.dataset; S.v.normasNS ||= {}; if (k === 'nao_sei') { delete S.v.normas[i]; S.v.normasNS[i] = true; } else { S.v.normas[i] = k; delete S.v.normasNS[i]; } const y = scrollY; await salvarV(); telaNormas(); scrollTo(0, y); },
   async backup() { try { toast('Preparando o backup…'); const v = S.v, marca = v.atualizadoEm, ult = [marca, ...S.itens.map((i) => i.atualizadoEm)].sort().at(-1); if (await X.entregar(await X.backup(v), X.nomeArquivo(v, 'json'))) { await db.setConfig('backups', { ...((await db.config('backups')) || {}), [v.id]: ult > new Date().toISOString() ? ult : new Date().toISOString() }); toast('Backup gerado. Guarde fora do aparelho.'); } } catch (e) { toast(`Backup falhou: ${e.message}`, true); } },
   kml: async () => X.entregar(await X.kml(S.v), X.nomeArquivo(S.v, 'kml')), geojson: async () => X.entregar(await X.geojson(S.v), X.nomeArquivo(S.v, 'geojson')),
@@ -348,7 +360,7 @@ async function prepararOffline() {
 }
 (async () => {
   try {
-    [S.regras, S.mf] = await Promise.all([fetch('data/regras.json').then((r) => r.json()), fetch('data/modulos-fiscais.json').then((r) => r.json()).then((x) => x.municipios)]);
+    [S.risco, S.regras, S.mf] = await Promise.all([fetch('data/risco.json').then((r) => r.json()), fetch('data/regras.json').then((r) => r.json()), fetch('data/modulos-fiscais.json').then((r) => r.json()).then((x) => x.municipios)]);
     S.tecnico = (await db.config('tecnico')) || ''; const t = await db.config('trilhaAtiva');
     await render(); if (t && (await db.vistoria(t))) { await iniciarTrilha(t); ligarGPS(eventoGPS); toast('A gravação da trilha foi retomada.'); }
     prepararOffline().catch(() => { S.pronto = false; if (!S.v) render(); });
