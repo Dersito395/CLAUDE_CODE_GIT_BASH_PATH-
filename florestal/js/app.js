@@ -10,6 +10,7 @@ import * as X from './exportar.js';
 import { exemplo } from './exemplo.js';
 import { telaRisco, folhaTalhao, folhaTrecho, telaConformidade } from './risco.js';
 import * as E from './entrega.js';
+import { telaPiloto, arquivoPiloto } from './piloto.js';
 
 const S = { v: null, itens: [], tecnico: '', regras: null, risco: null, medidas: null, precos: {}, validacao: null, cen: 'seca', mf: null, q: {}, pronto: null, novaVersao: null };
 const app = $('#app'), hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -219,6 +220,7 @@ async function telaMais() {
   <button class="cartao" data-a="satelite"><b>Imagem de satélite</b><span>${mapa ? `Guardada no aparelho · ${mapa.metros || 10} m por ponto · ${new Date(mapa.data).toLocaleDateString('pt-BR')}${(mapa.metros || 10) >= 10 ? ' · baixe de novo para ter mais detalhe' : ''}` : 'Baixe antes de ir a campo'}</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('plano')}"><b>Plano de ação</b><span>Prioridades, prazos, custos e cenário depois do plano</span></button>
   <button class="cartao" data-a="ir" data-h="${rota('documentos')}"><b>Documentos</b><span>Relatório, plano de emergência e proposta em PDF</span></button>
+  <button class="cartao" data-a="ir" data-h="${rota('piloto')}"><b>Piloto</b><span>Comparar o app com o seu olhar e contar o que falhou</span></button>
   <h2>Tirar os dados do aparelho</h2><p class="mudo">Os dados ficam só neste aparelho até você exportar. ${fs} foto${fs === 1 ? '' : 's'} nesta vistoria.${e?.usage ? ` O app usa ${num(e.usage / 1048576)} MB.` : ''}</p>
   <button class="btn prim largo" data-a="backup">Fazer backup completo</button><div class="linha"><button class="btn" data-a="kml">Exportar KML</button><button class="btn" data-a="geojson">Exportar GeoJSON</button></div>
   <h2>Excluir</h2><button class="btn perigo largo" data-a="excluir-vistoria">${ic('lixo')} Excluir esta vistoria</button></section>${abas('mais')}`;
@@ -226,7 +228,9 @@ async function telaMais() {
 
 // ---------- risco (Fase 2) ----------
 const avisoUso = () => (E.validado(S) ? '' : '<p class="alerta-validar"><b>Uso interno.</b> Pesos e regras ainda não foram validados por especialista. Não entregue este resultado ao cliente.</p>');
-const ctx = () => ({ S, app, topo, abas, linhaTopo, rota, porte, normas, naTela, avisoUso, OB });
+// Depois que o técnico vê o nível do app, a opinião dele deixa de ser independente.
+const marcarVisto = () => { if (!S.v.viuRiscoEm) { S.v.viuRiscoEm = new Date().toISOString(); salvarV(); } };
+const ctx = () => ({ S, app, topo, abas, linhaTopo, rota, porte, normas, naTela, avisoUso, OB, marcarVisto });
 
 // ---------- rotas ----------
 let vez = 0;
@@ -236,7 +240,7 @@ async function render() {
   if (r !== 'v') return telaInicio();
   if (S.v?.id !== vid) { const v = await db.vistoria(vid), its = await db.itens(vid); if (eu !== vez) return; if (!v) return ir('#/'); S.v = v; S.itens = its; S.q = {}; }
   if (['mapa', 'lista', 'pendencias', 'risco'].includes(tela)) S.origem = tela;
-  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, risco: () => telaRisco(ctx()), conformidade: () => telaConformidade(ctx()), plano: () => E.telaPlano(ctx()), precos: () => E.telaPrecos(ctx()), documentos: () => E.telaDocumentos(ctx()), validacao: () => E.telaValidacao(ctx()), pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
+  return ({ cadastro: telaCadastro, mapa: telaMapa, item: () => telaItem(id), lista: telaLista, risco: () => telaRisco(ctx()), conformidade: () => telaConformidade(ctx()), plano: () => E.telaPlano(ctx()), precos: () => E.telaPrecos(ctx()), documentos: () => E.telaDocumentos(ctx()), validacao: () => E.telaValidacao(ctx()), piloto: () => telaPiloto(ctx()), pendencias: telaPendencias, normas: () => telaNormas(true), mais: telaMais }[tela] || telaMapa)();
 }
 const escolher = (accept, camera) => new Promise((ok) => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; if (camera) i.capture = 'environment'; i.style.display = 'none'; document.body.append(i); i.onchange = () => { ok(i.files[0]); i.remove(); }; i.oncancel = () => { ok(null); i.remove(); }; i.click(); });
 const itemAtual = () => S.itens.find((i) => i.id === location.hash.split('/')[4]);
@@ -247,10 +251,12 @@ async function responder(it, p, val) { it.dados[p.id] = val; if (it.dados._ns) d
 const A = {
   // salva o que está digitado antes de sair; se for inválido, avisa e fica
   async ir(e) { if (naTela('item') && !(await lerCampo())) return; await descarregar(); ir(e.dataset.h); }, 'fechar-folha': fecharFolha,
+  async 'piloto-resp'(e) { (S.v.piloto ||= {})[e.dataset.i] = e.dataset.k; const y = scrollY; await salvarV(); telaPiloto(ctx()); scrollTo(0, y); },
+  'piloto-enviar': async () => { const { blob, nome } = arquivoPiloto(ctx()); if (await X.entregar(blob, nome)) toast('Resultado gerado, sem nomes nem localização.'); },
   async 'atualizar-app'() { if (naTela('item') && !(await lerCampo())) return; if ($('[data-v]')) { clearTimeout(espera); await salvarV(); } S.novaVersao.postMessage('atualizar'); },
   async nova() {
     if (!S.tecnico.trim()) { $('#tecnico').focus(); return toast('Informe o nome do técnico.', true); }
-    const t = new Date().toISOString(), v = { id: uid(), data: hoje(), tecnico: S.tecnico, anteriorId: null, criadoEm: t, cliente: { nome: '', telefone: '', consentimentoEm: null }, imovel: { nome: '', municipio: '', car: '', areaDeclarada: null, perimetro: null, origemPerimetro: '', culturas: [] }, naoExiste: {}, normas: {} };
+    const t = new Date().toISOString(), v = { id: uid(), data: hoje(), tecnico: S.tecnico, anteriorId: null, criadoEm: t, pilotoCego: true, cliente: { nome: '', telefone: '', consentimentoEm: null }, imovel: { nome: '', municipio: '', car: '', areaDeclarada: null, perimetro: null, origemPerimetro: '', culturas: [] }, naoExiste: {}, normas: {} };
     S.v = v; S.itens = []; S.q = {}; if (await salvarV()) ir(rota('cadastro')); navigator.storage?.persist?.();
   },
   async exemplo() { const { v, itens } = exemplo(S.tecnico || 'Demonstração'); if (await gravar(async () => { await db.salvarVistoria(v); for (const i of itens) await db.salvarItem(i); })) ir(`#/v/${v.id}/mapa`); },
@@ -310,7 +316,7 @@ const A = {
     if (!(await salvarI(it))) return; S.itens.push(it); if (S.v.naoExiste[d.tipo]) { delete S.v.naoExiste[d.tipo]; await salvarV(); }
     S.q[it.id] = 0; fimDesenho(); ir(`#/v/${S.v.id}/item/${it.id}`);
   },
-  async resp(e) { const it = itemAtual(), n = S.q[it.id], p = C.ativas(it.tipo, it.dados)[n]; if (await responder(it, p, e.dataset.o)) { if (C.ehOutro(p, e.dataset.o)) { telaItem(it.id); $('#outro')?.focus(); return; } S.q[it.id] = n + 1; telaItem(it.id); } },
+  async resp(e) { const it = itemAtual(), n = S.q[it.id], p = C.ativas(it.tipo, it.dados)[n]; if (p.id === 'olhar') it.dados._olharEm = new Date().toISOString(); if (await responder(it, p, e.dataset.o)) { if (C.ehOutro(p, e.dataset.o)) { telaItem(it.id); $('#outro')?.focus(); return; } S.q[it.id] = n + 1; telaItem(it.id); } },
   async fonte(e) { const it = itemAtual(), p = C.ativas(it.tipo, it.dados)[S.q[it.id]], v = { ...(it.dados[p.id] || {}) }, f = e.dataset.f; if (f in v) delete v[f]; else v[f] = C.FONTES.find((x) => x.id === f).opcoes.length ? '' : 'presente'; const y = scrollY; await responder(it, p, Object.keys(v).length ? v : null); telaItem(it.id); scrollTo(0, y); },
   async cuidado(e) { const it = itemAtual(), p = C.ativas(it.tipo, it.dados)[S.q[it.id]]; const y = scrollY; await responder(it, p, { ...it.dados[p.id], [e.dataset.f]: e.dataset.k }); telaItem(it.id); scrollTo(0, y); },
   async 'sem-fontes'() { const it = itemAtual(), n = S.q[it.id]; if (await responder(it, C.ativas(it.tipo, it.dados)[n], {})) { S.q[it.id] = n + 1; telaItem(it.id); } },
@@ -320,7 +326,7 @@ const A = {
   'abrir-pergunta': (e) => { const it = S.itens.find((i) => i.id === e.dataset.i); S.q[it.id] = C.ativas(it.tipo, it.dados).findIndex((p) => p.id === e.dataset.q); ir(`#/v/${S.v.id}/item/${it.id}`); },
   pergunta: (e) => { const it = itemAtual(); S.q[it.id] = Number(e.dataset.n); telaItem(it.id); },
   continuar: () => { const it = itemAtual(), f = C.emBranco(it.tipo, it.dados)[0]; S.q[it.id] = C.ativas(it.tipo, it.dados).findIndex((p) => p.id === f.id); telaItem(it.id); },
-  async copiar(e) { const it = itemAtual(), o = S.itens.find((i) => i.id === e.dataset.i); const { obs, _ns, nome, ...d } = structuredClone(o.dados); it.dados = d; it.copiadoDe = o.id; if (await salvarI(it)) { S.q[it.id] = 'resumo'; telaItem(it.id); toast('Respostas copiadas. Confira uma a uma.'); } },
+  async copiar(e) { const it = itemAtual(), o = S.itens.find((i) => i.id === e.dataset.i); const { obs, _ns, nome, olhar, _olharEm, ...d } = structuredClone(o.dados); it.dados = d; it.copiadoDe = o.id; if (await salvarI(it)) { S.q[it.id] = 'resumo'; telaItem(it.id); toast('Respostas copiadas. Confira uma a uma.'); } },
   async foto(e) {
     const it = itemAtual(), pos = posAtual(), antes = await lerCampo(); if (!antes) return; const f = await escolher('image/*', !!e.dataset.c); if (!f) return;
     try {

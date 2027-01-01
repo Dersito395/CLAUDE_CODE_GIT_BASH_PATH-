@@ -39,10 +39,12 @@ const obs = { id: 'obs', texto: 'Alguma observação?', tipo: 'texto', opcional:
 const queima = (k) => (d) => !['solo_exposto', 'construcoes'].includes(d[k]);
 const se = (ps, f) => ps.map((p) => ({ ...p, se: f }));
 
+// Nível dado pela pessoa, sem ver o do app. Não entra no cálculo: serve para ajustar os pesos no piloto.
+const OLHAR = { id: 'olhar', texto: 'Pelo seu olhar, qual o risco aqui no pior da seca?', dica: 'Responda antes de abrir a aba Risco. Não muda o resultado: serve para conferir se o app acerta.', tipo: 'opcoes', opcional: true, opcoes: ['Baixo', 'Moderado', 'Alto', 'Crítico'].map((n) => op(n, n)) };
 export const TIPOS = {
   talhao: { nome: 'Talhão', plural: 'Talhões', geom: 'area', cor: '#2E6B52', ajuda: 'Área com a mesma vegetação', perguntas: [
     { id: 'vegetacao', texto: 'O que há neste talhão?', tipo: 'opcoes', opcoes: VEGETACAO }, ...se([...COMBUSTIVEL], queima('vegetacao')), ...TERRENO, pFontes('O que pode começar um fogo aqui?'),
-    { id: 'erosao', texto: 'Há sinais de erosão?', dica: 'Onde há erosão, raspar o solo para fazer aceiro piora o problema.', tipo: 'opcoes', opcoes: EROSAO }, obs] },
+    { id: 'erosao', texto: 'Há sinais de erosão?', dica: 'Onde há erosão, raspar o solo para fazer aceiro piora o problema.', tipo: 'opcoes', opcoes: EROSAO }, OLHAR, obs] },
   trecho: { nome: 'Trecho de divisa', plural: 'Trechos de divisa', geom: 'divisa', cor: '#F47A1F', ajuda: 'Pedaço da divisa com a mesma situação', perguntas: [
     { id: 'vizinho.vegetacao', texto: 'O que há do lado do VIZINHO?', dica: 'Observe da divisa. Não entre sem autorização.', tipo: 'opcoes', opcoes: [...VEGETACAO, op('estrada', 'Estrada ou rodovia'), op('agua', 'Rio ou represa')] },
     ...se(pref('vizinho', [...COMBUSTIVEL, ...TERRENO]).map((q) => ({ ...q, texto: `Vizinho: ${q.texto[0].toLowerCase()}${q.texto.slice(1)}` })), (d) => !['solo_exposto', 'construcoes', 'estrada', 'agua'].includes(d['vizinho.vegetacao'])),

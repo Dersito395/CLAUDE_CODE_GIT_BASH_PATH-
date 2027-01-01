@@ -16,6 +16,7 @@ const lista = (l, max = 6) => `<ul>${l.slice(0, max).map((x) => `<li>${esc(x)}</
 
 export async function telaRisco(x) {
   if (!x.naTela('risco')) return; const { S, app, topo, abas, linhaTopo, rota, porte, normas } = x, d = calcular(x), B = S.risco, p = porte();
+  if (d.talhoes.some((t) => t.nivel !== D.NV)) x.marcarVisto();
   const cf = D.confianca(S.v, S.itens, B, normas().length, d.cobertura), con = p && D.conformidade(S.v, S.itens, S.regras, p.id), destaque = (t, r) => (t ? `<button class="cartao" data-a="por-que" data-i="${t.item.id}"><span>${r}</span><b>${esc(C.tituloItem(t.item))}</b>${selo(t.nivel)}<span class="mudo">${faixaTxt(t)}</span></button>` : '');
   app.innerHTML = `${topo('Risco', linhaTopo(), '#/')}<div id="mapa-risco"></div><section class="corpo">${x.avisoUso()}
   <div class="seg cen" role="group" aria-label="Cenário">${Object.entries(NOMECEN).map(([k, t]) => `<button data-a="cenario" data-k="${k}" class="${S.cen === k ? 'on' : ''}" aria-pressed="${S.cen === k}">${t}</button>`).join('')}</div>

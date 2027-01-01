@@ -16,7 +16,7 @@ App de vistoria de risco de incêndio em fazendas. Funciona sem internet. Coleta
 - Testado em Chromium, em tamanho de celular. **Falta testar em aparelhos reais**, Android e iPhone.
 
 ## Arquivos
-`js/app.js` telas · `motor.js` cálculo do risco · `risco.js` telas do risco · `plano.js` ações e simulação · `entrega.js` telas do plano e documentos · `pdf.js` PDFs · `mapa.js` mapa e desenho · `catalogo.js` perguntas · `geo.js` geometria · `importar.js` arquivos · `satelite.js` imagem · `gps.js` posição e trilha · `db.js` banco local · `exportar.js` backup, KML, GeoJSON · `sw.js` uso offline (**mude `VERSAO` a cada publicação**) · `data/` regras e pesos.
+`js/app.js` telas · `motor.js` cálculo do risco · `risco.js` telas do risco · `plano.js` ações e simulação · `entrega.js` telas do plano e documentos · `pdf.js` PDFs · `piloto.js` comparação do piloto · `mapa.js` mapa e desenho · `catalogo.js` perguntas · `geo.js` geometria · `importar.js` arquivos · `satelite.js` imagem · `gps.js` posição e trilha · `db.js` banco local · `exportar.js` backup, KML, GeoJSON · `sw.js` uso offline (**mude `VERSAO` a cada publicação**) · `data/` regras e pesos.
 
 ## Testes
 ```bash
@@ -33,5 +33,8 @@ node florestal/testes/risco.e2e.cjs
 ```
 ```bash
 node florestal/testes/entrega.e2e.cjs
+```
+```bash
+node florestal/testes/piloto.e2e.cjs
 ```
 O segundo faz uma vistoria inteira num navegador, com servidor desligado e o navegador encerrado à força no meio.

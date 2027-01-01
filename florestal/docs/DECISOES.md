@@ -64,6 +64,15 @@
 | No PDF, imagem grossa demais para a escala não entra | Mapa limpo é mais útil que borrão |
 | Mesmo código no mapa e no PDF (T, D, B, E, A, R, O) | Conferir o documento em campo |
 
+## Fase 4, preparação do piloto (02/01/2027)
+
+| Decisão | Motivo |
+| --- | --- |
+| O técnico dá o próprio nível por talhão, antes de ver o do app | Opinião dada depois de ver o resultado copia o resultado |
+| Vistorias anteriores à Versão 9 não entram na comparação | Não há como saber se o nível do app já tinha sido visto |
+| Arquivo do piloto sem nomes, textos da vistoria nem coordenadas | Pode ser enviado para análise sem expor o cliente |
+| Pesos só mudam com a resposta do especialista e as três fazendas | Ajustar por um caso só piora os outros |
+
 ## Falta você validar ou enviar
 
 **Documentos**
